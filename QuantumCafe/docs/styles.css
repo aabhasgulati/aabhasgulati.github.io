@@ -153,3 +153,22 @@ body.quarto-dark .quarto-listing th { color: var(--ink); border-color: var(--lin
 body.quarto-dark .nav-footer { background: var(--bg); }
 body.quarto-dark .quarto-title-banner { background: #1f2730 !important; color: var(--ink); }
 body.quarto-dark .quarto-title-banner .quarto-categories .quarto-category { border-color: var(--line); color: var(--muted); }
+
+/* Undigested Slop: list of AI-generated proofs */
+.slop-list ul { list-style: none; padding-left: 0; }
+.slop-list li { margin-bottom: 1.1rem; }
+.slop-meta { display: block; color: var(--muted); font-size: 0.88rem; }
+.slop-desc { display: block; }
+.slop-note {
+  margin: 0 0 1.8rem;
+  padding: 0.6rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+.slop-note p { margin: 0; }
+.slop-note p + p { margin-top: 0.5rem; }
+/* Proof pages: the date is shown in .slop-note, so hide Quarto's "Published" block */
+#title-block-header { padding-top: 2rem; }
+#title-block-header .quarto-title-meta { display: none !important; }

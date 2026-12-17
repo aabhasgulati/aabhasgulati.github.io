@@ -1,0 +1,8 @@
+# Options for every proof in this folder.
+# Accept \( \) and \[ \] math, which AI models often write, as well as $ $ and $$ $$.
+from: markdown+tex_math_single_backslash
+filters:
+  - ../slop.lua
+# Use the site's single centred column instead of Quarto's article sidebars.
+page-layout: full
+date-format: "D MMMM YYYY"

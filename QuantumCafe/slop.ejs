@@ -1,0 +1,11 @@
+<% if (items.length === 0) { %>
+*Nothing here yet.*
+<% } else { %>
+::: {.slop-list}
+<% for (const item of items) {
+  const meta = [item.date, item.model, item.status].filter(x => x);
+%>
+- [<%= item.title %>](<%- item.path %>)<% if (meta.length) { %> <span class="slop-meta"><%= meta.join(' · ') %></span><% } %><% if (item.description) { %> <span class="slop-desc"><%= item.description %></span><% } %>
+<% } %>
+:::
+<% } %>

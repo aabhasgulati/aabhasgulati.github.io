@@ -1,5 +1,7 @@
-# Simple workflow for deploying static content to Pages
-name: Deploy static content to Pages
+# Build the Quarto site in QuantumCafe/ and deploy it to GitHub Pages.
+# Runs on every push to main, so a proof uploaded to QuantumCafe/slop/
+# (even through the GitHub website) goes live without rendering locally.
+name: Build and deploy site to Pages
 
 on:
   push:
@@ -25,16 +27,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          # Same version as used locally, so the site looks the same.
+          version: 1.2.335
+
+      - name: Render site
+        run: quarto render QuantumCafe
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
           path: 'QuantumCafe/docs'
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-

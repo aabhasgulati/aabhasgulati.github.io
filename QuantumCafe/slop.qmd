@@ -1,0 +1,26 @@
+---
+title: ""
+pagetitle: "Undigested Slop"
+page-layout: custom
+description: "AI-generated proofs collected by Aabhas Gulati, posted as the models wrote them."
+listing:
+  id: slop-list
+  contents:
+    - "slop/*.md"
+    - "slop/*.qmd"
+  sort: "date desc"
+  template: slop.ejs
+  date-format: "D MMMM YYYY"
+  fields: [title, date, description, model, status]
+---
+
+::: {.page}
+
+# Undigested Slop
+
+This is a collection of undigested slop proofs and ideas that are free to use. I also provide the main idea of the prompt used to generate this proof. In general, there is no need to cite this. If you are able to derive _any_ interesting insights from anything, please shoot me an email at aabhasgulati7 AT gmail.com.
+
+::: {#slop-list}
+:::
+
+:::

@@ -3,6 +3,8 @@ project:
   output-dir: docs
   render:
     - "*.qmd"
+    - "slop/*.md"
+    - "slop/*.qmd"
     - "!posts/"
 
 website:
@@ -28,6 +30,8 @@ website:
         text: CV
       - href: blog.qmd
         text: Musings
+      - href: slop.qmd
+        text: Undigested Slop
   page-footer:
     center: "© 2026 Aabhas Gulati"
 
