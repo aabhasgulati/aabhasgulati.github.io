@@ -22,8 +22,6 @@ This is a collection of undigested slop proofs and ideas that are free to use. I
 
 I see these results as mathematical experiments with intuition.
 
-Each manuscript is available as full web text and a downloadable PDF. The revised drafts organize the arguments, distinguish external results from proofs given here, and keep conjectures explicit. The original PDFs remain available on each page. These are unrefereed drafts; the AI source is identified where known.
-
 ::: {#slop-list}
 :::
 
