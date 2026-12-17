@@ -2,34 +2,46 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://aabhasgulati.github.io/blog.html</loc>
-    <lastmod>2026-12-17T15:48:05.662Z</lastmod>
+    <lastmod>2026-12-17T16:00:27.383Z</lastmod>
   </url>
   <url>
     <loc>https://aabhasgulati.github.io/index.html</loc>
-    <lastmod>2026-12-17T15:48:06.102Z</lastmod>
+    <lastmod>2026-12-17T16:00:27.739Z</lastmod>
   </url>
   <url>
     <loc>https://aabhasgulati.github.io/research.html</loc>
-    <lastmod>2026-12-17T15:48:06.490Z</lastmod>
+    <lastmod>2026-12-17T16:00:28.199Z</lastmod>
   </url>
   <url>
     <loc>https://aabhasgulati.github.io/slop.html</loc>
-    <lastmod>2026-12-17T15:48:06.922Z</lastmod>
+    <lastmod>2026-12-17T16:00:28.703Z</lastmod>
   </url>
   <url>
     <loc>https://aabhasgulati.github.io/talks.html</loc>
-    <lastmod>2026-12-17T15:48:07.326Z</lastmod>
+    <lastmod>2026-12-17T16:00:29.043Z</lastmod>
+  </url>
+  <url>
+    <loc>https://aabhasgulati.github.io/slop/bosonic-ppt-maximal-schmidt.html</loc>
+    <lastmod>2026-12-17T16:00:29.395Z</lastmod>
   </url>
   <url>
     <loc>https://aabhasgulati.github.io/slop/copositive-cubics-not-spectrahedral.html</loc>
-    <lastmod>2026-12-17T15:48:07.694Z</lastmod>
+    <lastmod>2026-12-17T16:00:29.743Z</lastmod>
+  </url>
+  <url>
+    <loc>https://aabhasgulati.github.io/slop/pcp-no-sdp-lift.html</loc>
+    <lastmod>2026-12-17T16:00:30.123Z</lastmod>
   </url>
   <url>
     <loc>https://aabhasgulati.github.io/slop/ppt-compositions.html</loc>
-    <lastmod>2026-12-17T15:48:08.098Z</lastmod>
+    <lastmod>2026-12-17T16:00:30.559Z</lastmod>
   </url>
   <url>
     <loc>https://aabhasgulati.github.io/slop/separable-completion.html</loc>
-    <lastmod>2026-12-17T15:48:08.486Z</lastmod>
+    <lastmod>2026-12-17T16:00:30.899Z</lastmod>
+  </url>
+  <url>
+    <loc>https://aabhasgulati.github.io/slop/three-qubits-exact-sdp.html</loc>
+    <lastmod>2026-12-17T16:00:31.263Z</lastmod>
   </url>
 </urlset>

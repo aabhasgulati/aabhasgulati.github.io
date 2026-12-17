@@ -8,7 +8,10 @@
     "items": [
       "/slop/separable-completion.html",
       "/slop/ppt-compositions.html",
-      "/slop/copositive-cubics-not-spectrahedral.html"
+      "/slop/three-qubits-exact-sdp.html",
+      "/slop/pcp-no-sdp-lift.html",
+      "/slop/copositive-cubics-not-spectrahedral.html",
+      "/slop/bosonic-ppt-maximal-schmidt.html"
     ]
   }
 ]

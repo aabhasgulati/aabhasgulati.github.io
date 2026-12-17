@@ -49,11 +49,25 @@
     "text": "Seminars\n\nEntanglement in the Dicke subspace, QMATH group, University of Copenhagen (May 2026)\nEntanglement in the Dicke subspace, Séminaire QuantAlps, Institut Fourier, Grenoble (May 2026)\nEntanglement in the Dicke subspace, Séminaire LABRI, Bordeaux (May 2026)\nMultipartite entanglement in mixtures of Dicke states, GIQ Seminar, Universitat Autònoma de Barcelona (September 2025)\nMultipartite entanglement in diagonally symmetric states, Quantum Information and Thermodynamics group, TU Wien (August 2025)"
   },
   {
+    "objectID": "slop/bosonic-ppt-maximal-schmidt.html",
+    "href": "slop/bosonic-ppt-maximal-schmidt.html",
+    "title": "Bosonic PPT states with asymptotically maximal Schmidt number",
+    "section": "",
+    "text": "26 September 2026 · Written by an AI model, not by me.\n\nJohnston and Lovitz (arXiv:2609.11849) recently constructed PPT states on \\(\\mathbb{C}^d \\otimes \\mathbb{C}^d\\) with Schmidt number \\(d - \\lfloor \\sqrt{2d - 1} \\rfloor\\). These notes ask whether the same near-maximal scaling survives for bosonic states, i.e. states supported on \\(\\mathrm{Sym}^2(\\mathbb{C}^d)\\).\nTheorem. For every \\(d \\ge 3\\) there is a bosonic PPT state \\(\\rho_d\\) on \\(\\mathbb{C}^d \\otimes \\mathbb{C}^d\\) with \\[\\mathrm{SN}(\\rho_d) \\ \\ge\\ d - \\left\\lfloor \\frac{\\sqrt{16d - 7} - 1}{2} \\right\\rfloor = d - 2\\sqrt{d} + O(1),\\] so \\(\\mathrm{SN}(\\rho_d)/d \\to 1\\): Bose symmetry costs no asymptotic multiplicative loss.\nIn equal local dimension the Johnston–Lovitz reference state is already separable and supported on \\(\\mathrm{Sym}^2(\\mathbb{C}^d)\\). Perturbing it in a generic symmetric direction and replacing the ordinary determinantal variety by the variety of complex symmetric matrices of rank at most \\(r\\) gives the bound; the certificate is support-geometric rather than witness-based. The notes separate carefully what is inherited from Johnston–Lovitz and what is new, and list open directions.\nRead the PDF (11 pages)"
+  },
+  {
     "objectID": "slop/copositive-cubics-not-spectrahedral.html",
     "href": "slop/copositive-cubics-not-spectrahedral.html",
     "title": "Copositive \\(3 \\times 3 \\times 3\\) tensors are not a spectrahedral shadow",
     "section": "",
     "text": "3 October 2026 · Written by an AI model, not by me.\n\nLet \\(\\mathcal{C}_{3,3}\\) be the cone of homogeneous ternary cubics that are nonnegative on the nonnegative orthant, i.e. copositive symmetric \\(3 \\times 3 \\times 3\\) tensors.\nTheorem. \\(\\mathcal{C}_{3,3}\\) is not a spectrahedral shadow. There is no integer \\(r \\ge 1\\) for which every \\(f \\in \\mathcal{C}_{3,3}\\) has \\(f(x^{2r}, y^{2r}, z^{2r})\\) equal to a sum of squares.\nThe proof uses the Bodirsky–Kummer–Thom criterion and an explicit one-parameter family of copositive cubics \\(F_t\\), whose zero set changes at \\(t = 0\\). Over the field of real Puiseux series, with \\(t\\) infinitesimal, no even-power substitution of \\(F_t\\) is a sum of squares. As a corollary, copositive cubics in \\(n \\ge 3\\) variables are not a spectrahedral shadow either.\nRead the PDF (6 pages)"
+  },
+  {
+    "objectID": "slop/pcp-no-sdp-lift.html",
+    "href": "slop/pcp-no-sdp-lift.html",
+    "title": "PCP\\(_3\\) and PCP\\(_4\\) have no finite SDP lift",
+    "section": "",
+    "text": "5 October 2026 · Written by an AI model, not by me.\n\nA pair \\((A, B)\\) is pairwise completely positive if it is a conic sum of pairs \\(\\big((|u_i|^2 |v_j|^2)_{i,j},\\ zz^*\\big)\\) with \\(z = u \\odot v\\), \\(u, v \\in \\mathbb{C}^n\\). These pairs describe the separable states with conjugate local diagonal unitary invariance.\nTheorem. The cone \\(\\mathrm{PCP}_n\\) is not a spectrahedral shadow for any \\(n \\ge 3\\); in particular \\(\\mathrm{PCP}_3\\) and \\(\\mathrm{PCP}_4\\) have no finite SDP lift. Already the real section \\(\\{(A, B) \\in \\mathrm{PCP}_n : B \\text{ real}\\}\\) is not a spectrahedral shadow.\nThe real section is dual to a full cone of nonnegative biquadratic forms, so the Bodirsky–Kummer–Thom criterion applies. The proof gives an explicit Choi-type family \\(p_t\\) of nonnegative forms such that, for each power \\(d\\), \\(p_t(x^d, y^d)\\) fails to be a sum of squares for all small \\(t > 0\\). The argument is entirely over \\(\\mathbb{R}\\): limits of hypothetical SOS roots have rigid normal derivatives, which force a degree-\\(d\\) polynomial correction \\(\\lambda\\) that cannot satisfy three edge identities at once.\nRead the PDF (7 pages)"
   },
   {
     "objectID": "slop/ppt-compositions.html",
@@ -68,5 +82,12 @@
     "title": "Completion problems for separable quantum states: graph-theoretic characterizations",
     "section": "",
     "text": "22 November 2026 · Written by Claude, not by me.\n\nThe positive semidefinite completion problem is governed by chordal graphs (Grone–Johnson–Sá–Wolkowicz) and the completely positive one by block graphs (Drew–Johnson). These notes ask the same question for the cone of separable states, in three formulations: gluing reduced states along a hypergraph of parties, completing a density matrix specified on “rectangles” \\(\\mathbb{C}^I \\otimes \\mathbb{C}^J\\) of a product basis, and the diagonal-unitary-invariant sector.\nThe answers are complete in the first and third formulations and for several classes in the second; for general rectangle families there is a sufficient condition, conjectured to be necessary and checked numerically on small grids. The common message: the role of a vertex in the Drew–Johnson theorem is played by a single cell \\((i,k)\\) of the product basis.\nRead the PDF (16 pages)"
+  },
+  {
+    "objectID": "slop/three-qubits-exact-sdp.html",
+    "href": "slop/three-qubits-exact-sdp.html",
+    "title": "An exact SDP for three identical mixed qubits",
+    "section": "",
+    "text": "7 October 2026 · Written by an AI model, not by me.\n\nLet \\(\\rho(r) = \\tfrac12 (I + r \\cdot \\sigma)\\) be the qubit state with Bloch vector \\(r\\) in the ball \\(B^3\\), and let \\(K_3 = \\operatorname{conv}\\{\\rho(r)^{\\otimes 3} : r \\in B^3\\}\\), mixed states included. A permutation-invariant three-qubit operator is described by twenty real moments \\(y_\\alpha\\), \\(|\\alpha| \\le 3\\).\nTheorem. \\(K_3\\) is exactly \\(\\{ y_0 = 1,\\ \\mathcal{H}(y) \\succeq 0 \\}\\), where \\(\\mathcal{H}(y) = [L_y(m_a m_b\\, \\rho(r))]_{a,b=0}^{3}\\) is an \\(8 \\times 8\\) Hermitian block matrix with \\(m(r) = (1, r_1, r_2, r_3)\\). So \\(K_3\\) is a spectrahedron in its intrinsic coordinates; no fourth or auxiliary moments are needed.\nThe key step is an exact certificate: every real cubic \\(p \\ge 0\\) on \\(B^3\\) can be written as \\[p(r) = \\kappa\\,(1 - \\|r\\|^2) + \\sum_j v_j(r)^* \\rho(r)\\, v_j(r), \\qquad \\kappa \\ge 0,\\ v_j \\text{ affine}.\\] The proof reduces to cubics with a zero at the centre or a boundary zero with vanishing gradient, using Hildebrand’s representation of cubics on \\(S^2\\) (equivalently the \\(2 \\times 3\\) PPT theorem) and Hilbert’s theorem on ternary quartics. As a corollary, the ordinary order-two moment relaxation on the ball is also exact for cubics.\nRead the PDF (7 pages)"
   }
 ]
