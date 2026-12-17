@@ -85,27 +85,27 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="../index.html">
  <span class="menu-text">Home</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../research.html">
  <span class="menu-text">Research</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../talks.html">
  <span class="menu-text">Talks</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../AabhasGulati_CV.pdf">
  <span class="menu-text">CV</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../blog.html">
  <span class="menu-text">Musings</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../slop.html">
  <span class="menu-text">Undigested Slop</span></a>
-  </li>  
+  </li>
 </ul>
               <div class="quarto-toggle-container">
                   <a href="" class="quarto-color-scheme-toggle nav-link" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
@@ -118,13 +118,15 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
 <!-- main -->
 <main class="content column-page" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Bosonic PPT states with asymptotically maximal Schmidt number</h1>
+<p class="subtitle lead">AI-assisted research draft · revised 17 December 2026</p>
 </div>
 
 <div>
@@ -136,30 +138,182 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-title-meta">
 
-    
+
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">26 September 2026</p>
     </div>
   </div>
-  
-    
+
+
   </div>
-  
+
+<div>
+  <div class="abstract">
+    <div class="abstract-title">Abstract</div>
+    We adapt the perturbative construction of Johnston and Lovitz to states supported on the symmetric subspace of two identical local systems. In equal local dimension, their low-rank reference state is already separable and bosonic. Restricting the perturbation to complex symmetric coefficient matrices replaces the ordinary determinantal variety by its symmetric counterpart. The resulting states are PPT and have Schmidt number at least <span class="math inline">\(d-\lfloor(\sqrt{16d-7}-1)/2\rfloor=d-2\sqrt d+O(1)\)</span>. Their Schmidt number divided by local dimension therefore tends to one. The construction and the support argument are explicit; the spectral input is quoted from Johnston and Lovitz.
+  </div>
+</div>
 
 </header>
+<nav id="TOC" role="doc-toc">
+    <h2 id="toc-title">Contents</h2>
 
+  <ul>
+  <li><a href="#introduction" id="toc-introduction"><span class="toc-section-number">1</span>  Introduction</a></li>
+  <li><a href="#a-separable-bosonic-reference-state" id="toc-a-separable-bosonic-reference-state"><span class="toc-section-number">2</span>  A separable bosonic reference state</a></li>
+  <li><a href="#symmetric-low-rank-geometry" id="toc-symmetric-low-rank-geometry"><span class="toc-section-number">3</span>  Symmetric low-rank geometry</a></li>
+  <li><a href="#an-explicit-generic-perturbation" id="toc-an-explicit-generic-perturbation"><span class="toc-section-number">4</span>  An explicit generic perturbation</a></li>
+  <li><a href="#the-ppt-perturbation-and-its-schmidt-number" id="toc-the-ppt-perturbation-and-its-schmidt-number"><span class="toc-section-number">5</span>  The PPT perturbation and its Schmidt number</a></li>
+  <li><a href="#size-of-the-bound-and-limitations" id="toc-size-of-the-bound-and-limitations"><span class="toc-section-number">6</span>  Size of the bound and limitations</a></li>
+  <li><a href="#references" id="toc-references"><span class="toc-section-number">7</span>  References</a></li>
+  </ul>
+</nav>
 <div class="slop-note">
-<p>26 September 2026 · Written by an AI model, not by me.</p>
+<p>26 September 2026 · AI source: an AI model. Edited for exposition and proof structure. Status: <em>Edited research draft; not peer reviewed</em>.</p>
+<p>Revised: 2026-12-17.</p>
+<p><a href="bosonic-ppt-maximal-schmidt.pdf" class="pill">Download manuscript PDF</a> <a href="tex/bosonic-ppt-maximal-schmidt.tex">LaTeX source</a> · <a href="originals/bosonic-ppt-maximal-schmidt.pdf">Original PDF</a></p>
 </div>
-<p>Johnston and Lovitz (<a href="https://arxiv.org/abs/2609.11849">arXiv:2609.11849</a>) recently constructed PPT states on <span class="math inline">\(\mathbb{C}^d \otimes \mathbb{C}^d\)</span> with Schmidt number <span class="math inline">\(d - \lfloor \sqrt{2d - 1} \rfloor\)</span>. These notes ask whether the same near-maximal scaling survives for bosonic states, i.e.&nbsp;states supported on <span class="math inline">\(\mathrm{Sym}^2(\mathbb{C}^d)\)</span>.</p>
-<p><strong>Theorem.</strong> For every <span class="math inline">\(d \ge 3\)</span> there is a bosonic PPT state <span class="math inline">\(\rho_d\)</span> on <span class="math inline">\(\mathbb{C}^d \otimes \mathbb{C}^d\)</span> with <span class="math display">\[\mathrm{SN}(\rho_d) \ \ge\ d - \left\lfloor \frac{\sqrt{16d - 7} - 1}{2} \right\rfloor = d - 2\sqrt{d} + O(1),\]</span> so <span class="math inline">\(\mathrm{SN}(\rho_d)/d \to 1\)</span>: Bose symmetry costs no asymptotic multiplicative loss.</p>
-<p>In equal local dimension the Johnston–Lovitz reference state is already separable and supported on <span class="math inline">\(\mathrm{Sym}^2(\mathbb{C}^d)\)</span>. Perturbing it in a generic symmetric direction and replacing the ordinary determinantal variety by the variety of complex symmetric matrices of rank at most <span class="math inline">\(r\)</span> gives the bound; the certificate is support-geometric rather than witness-based. The notes separate carefully what is inherited from Johnston–Lovitz and what is new, and list open directions.</p>
-<p><a href="bosonic-ppt-maximal-schmidt.pdf" class="pill" target="_blank">Read the PDF (11 pages)</a></p>
-<object class="pdf-embed" data="bosonic-ppt-maximal-schmidt.pdf" type="application/pdf"></object>
+<section id="introduction" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<p>The Schmidt number of a bipartite state is the least integer <span class="math inline">\(r\)</span> for which it can be decomposed into pure states of Schmidt rank at most <span class="math inline">\(r\)</span>. It equals one precisely for separable states [4]. A state can have positive partial transpose (PPT) and still have large Schmidt number. Johnston and Lovitz [1] construct PPT states on <span class="math inline">\(\mathbb C^d\otimes\mathbb C^d\)</span> with Schmidt number at least <span class="math inline">\(d-\lfloor\sqrt{2d-1}\rfloor\)</span>.</p>
+<p>We ask whether asymptotically maximal Schmidt number remains possible under the bosonic support constraint. Let <span class="math inline">\(F\)</span> be the swap, <span class="math inline">\(P_+=(I+F)/2\)</span>, and write <span class="math inline">\(\Gamma=\operatorname{id}\otimes T\)</span>. A state is <em>bosonic</em> when <span class="math inline">\(P_+\rho P_+=\rho\)</span>, equivalently when its support is contained in <span class="math inline">\(\operatorname{Sym}^2(\mathbb C^d)\)</span>.</p>
+<p><strong>Theorem 1.</strong> For every integer <span class="math inline">\(d\ge3\)</span> there exists a state <span class="math inline">\(\rho_d\)</span> such that <span class="math display">\[
+\rho_d\succeq0,\qquad\operatorname{Tr}\rho_d=1,\qquad
+\rho_d^\Gamma\succeq0,\qquad P_+\rho_dP_+=\rho_d,
+\]</span> and <span class="math display">\[
+\operatorname{SN}(\rho_d)\ge
+B_d:=d-\left\lfloor\frac{\sqrt{16d-7}-1}{2}\right\rfloor.
+\]</span> In particular, <span class="math inline">\(B_d=d-2\sqrt d+O(1)\)</span> and <span class="math inline">\(\operatorname{SN}(\rho_d)/d\to1\)</span>.</p>
+<p>The proof uses the reference state and partial-transpose gap from [1]. The adaptation consists of observing its bosonic support in equal dimension, choosing a symmetric perturbation, and counting the codimension of symmetric low-rank matrices. This attribution separates the borrowed perturbation mechanism from the symmetric-subspace argument.</p>
+</section>
+<section id="a-separable-bosonic-reference-state" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="a-separable-bosonic-reference-state"><span class="header-section-number">2</span> A separable bosonic reference state</h2>
+<p>For <span class="math inline">\(s\ge0\)</span>, let <span class="math inline">\(V_s:\mathbb C^{s+1}\to\operatorname{Sym}^s(\mathbb C^2)\)</span> be the Dicke isometry <span class="math display">\[
+V_s|j\rangle=\binom{s}{j}^{-1/2}
+\sum_{\substack{x\in\{0,1\}^s\\|x|=j}}|x\rangle,
+\qquad j=0,\ldots,s,
+\]</span> and put <span class="math inline">\(P_s=V_sV_s^*\)</span>. Specializing [1, Lemma 4] to equal dimensions gives <span class="math display">\[
+\sigma_d=\frac{1}{2d-1}
+(V_{d-1}^*\otimes V_{d-1}^*)P_{2d-2}(V_{d-1}\otimes V_{d-1}). \tag{1}
+\]</span> The quoted spectral input is <span class="math display">\[
+\operatorname{rank}\sigma_d=2d-1,\qquad
+\lambda_{\min}(\sigma_d^\Gamma)=
+C_d:=\frac{1}{(2d-1)\binom{2d-2}{d-1}}&gt;0. \tag{2}
+\]</span> The partial-transpose spectrum underlying (2) is computed in [2].</p>
+<p><strong>Proposition 2.</strong> <span class="math inline">\(\sigma_d\)</span> is separable and bosonic.</p>
+<p><strong>Proof.</strong> The normalized symmetric projector has the Haar representation <span class="math display">\[
+\frac{P_{2d-2}}{2d-1}
+=\int |u\rangle\langle u|^{\otimes(2d-2)}\,d\mu(u),
+\]</span> where <span class="math inline">\(\mu\)</span> is Haar probability measure on unit vectors of <span class="math inline">\(\mathbb C^2\)</span>. Set <span class="math inline">\(x(u)=V_{d-1}^*u^{\otimes(d-1)}\)</span>. Substitution in (1) gives <span class="math display">\[
+\sigma_d=\int |x(u),x(u)\rangle\langle x(u),x(u)|\,d\mu(u).
+\]</span> Every integrand is a product projector supported on the symmetric subspace. <span class="math inline">\(\square\)</span></p>
+<p>Let <span class="math inline">\(L_d=\operatorname{im}\sigma_d\)</span>. It has dimension <span class="math inline">\(2d-1\)</span> and a basis with algebraic entries. Here and below, algebraic means algebraic over <span class="math inline">\(\mathbb Q\)</span>; it does not mean rational.</p>
+</section>
+<section id="symmetric-low-rank-geometry" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="symmetric-low-rank-geometry"><span class="header-section-number">3</span> Symmetric low-rank geometry</h2>
+<p>Identify <span class="math inline">\(\psi=\sum_{i,j}M_{ij}|i,j\rangle\)</span> with its coefficient matrix <span class="math inline">\(M\)</span>. Then <span class="math inline">\(\operatorname{SR}(\psi)=\operatorname{rank}M\)</span>, and <span class="math inline">\(\psi\)</span> is symmetric exactly when <span class="math inline">\(M=M^\top\)</span>. The ambient space of symmetric matrices has dimension <span class="math inline">\(N_d=d(d+1)/2\)</span>.</p>
+<p><strong>Lemma 3.</strong> For <span class="math inline">\(0\le r\le d\)</span>, the variety <span class="math display">\[
+D_r^{\mathrm{sym}}=\{M\in\operatorname{Sym}_d(\mathbb C):\operatorname{rank}M\le r\}
+\]</span> has dimension <span class="math inline">\(r(2d-r+1)/2\)</span> and codimension <span class="math inline">\((d-r)(d-r+1)/2\)</span>.</p>
+<p><strong>Proof.</strong> On the rank-<span class="math inline">\(r\)</span> chart with an invertible principal block, write <span class="math display">\[
+M=\begin{pmatrix}A&amp;B\\B^\top&amp;C\end{pmatrix},\qquad
+C=B^\top A^{-1}B.
+\]</span> The symmetric block <span class="math inline">\(A\)</span> contributes <span class="math inline">\(r(r+1)/2\)</span> parameters and <span class="math inline">\(B\)</span> contributes <span class="math inline">\(r(d-r)\)</span>. These charts cover the rank-<span class="math inline">\(r\)</span> stratum after choosing the principal indices. Alternatively, every complex symmetric rank-<span class="math inline">\(r\)</span> matrix has a factorization <span class="math inline">\(WW^\top\)</span> with <span class="math inline">\(W\)</span> of full column rank, which also shows that this stratum is dense in the rank-at-most-<span class="math inline">\(r\)</span> variety. The dimension is their sum, and subtraction from <span class="math inline">\(N_d\)</span> gives the codimension. <span class="math inline">\(\square\)</span></p>
+<p>Consider the Zariski closure <span class="math display">\[
+Z_{d,r}=\overline{L_d+D_r^{\mathrm{sym}}}^{\mathrm{Zar}}.
+\]</span> The addition map is polynomial, so <span class="math display">\[
+\dim Z_{d,r}\le2d-1+\frac{r(2d-r+1)}2.
+\]</span> It is therefore a proper subset of the symmetric ambient space whenever <span class="math display">\[
+\frac{(d-r)(d-r+1)}2&gt;2d-1. \tag{3}
+\]</span></p>
+<p><strong>Lemma 4.</strong> Assume (3), and choose a unit symmetric vector <span class="math inline">\(g\notin Z_{d,r}\)</span>. If <span class="math inline">\(w\in L_d\)</span> and <span class="math inline">\(\operatorname{SR}(w+zg)\le r\)</span>, then <span class="math inline">\(z=0\)</span>.</p>
+<p><strong>Proof.</strong> If <span class="math inline">\(z\ne0\)</span>, then <span class="math inline">\(g=(w+zg)/z-w/z\)</span> belongs to <span class="math inline">\(D_r^{\mathrm{sym}}+L_d\)</span>, a contradiction. In particular <span class="math inline">\(g\notin L_d\)</span>. <span class="math inline">\(\square\)</span></p>
+</section>
+<section id="an-explicit-generic-perturbation" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="an-explicit-generic-perturbation"><span class="header-section-number">4</span> An explicit generic perturbation</h2>
+<p>A generic symmetric vector suffices for existence. An explicit choice follows the algebraic-independence construction in [1, Lemma 5]. Put <span class="math inline">\(N=d(d+1)/2\)</span> and <span class="math inline">\(\theta=2^{1/N}\)</span>. Enumerate the upper-triangular entries by <span class="math inline">\(q=0,\ldots,N-1\)</span> and assign <span class="math display">\[
+(G_d)_{ij}=\exp(\theta^q),\qquad (G_d)_{ji}=(G_d)_{ij}.
+\]</span> These <span class="math inline">\(N\)</span> upper-triangular entries are algebraically independent over <span class="math inline">\(\overline{\mathbb Q}\)</span>. Indeed, Eisenstein’s criterion makes <span class="math inline">\(x^N-2\)</span> irreducible, so <span class="math inline">\(1,\theta,\ldots,\theta^{N-1}\)</span> are rationally independent. Distinct monomials in the exponentials become exponentials of distinct algebraic numbers. The Lindemann–Weierstrass theorem makes any nontrivial algebraic linear combination of those exponentials nonzero.</p>
+<p>Because <span class="math inline">\(L_d\)</span> has an algebraic basis and <span class="math inline">\(D_r^{\mathrm{sym}}\)</span> is defined by minors with integer coefficients, <span class="math inline">\(Z_{d,r}\)</span> is defined over <span class="math inline">\(\overline{\mathbb Q}\)</span>. Algebraic independence places <span class="math inline">\(G_d\)</span> outside this proper variety. Since <span class="math inline">\(Z_{d,r}\)</span> is a cone, normalization preserves that exclusion. Thus we may choose <span class="math display">\[
+g_d=\frac{\operatorname{vec}(G_d)}{\|G_d\|_F}.
+\]</span> The same argument applied to the determinant shows that <span class="math inline">\(g_d\)</span> itself has Schmidt rank <span class="math inline">\(d\)</span>.</p>
+</section>
+<section id="the-ppt-perturbation-and-its-schmidt-number" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="the-ppt-perturbation-and-its-schmidt-number"><span class="header-section-number">5</span> The PPT perturbation and its Schmidt number</h2>
+<p>Define <span class="math display">\[
+p_d=\frac{2C_d}{1+2C_d},\qquad
+\rho_{d,p}=(1-p)\sigma_d+p|g_d\rangle\langle g_d|,
+\qquad0&lt;p\le p_d. \tag{4}
+\]</span> The state is normalized, positive semidefinite, and bosonic.</p>
+<p><strong>Lemma 5.</strong> For every unit bipartite vector <span class="math inline">\(g\)</span>, <span class="math display">\[
+\lambda_{\min}\bigl((|g\rangle\langle g|)^\Gamma\bigr)\ge-\tfrac12.
+\]</span></p>
+<p><strong>Proof.</strong> If <span class="math inline">\(s_i\)</span> are its Schmidt coefficients, the negative eigenvalues are <span class="math inline">\(-s_is_j\)</span>, <span class="math inline">\(i\ne j\)</span>. The bound follows from <span class="math inline">\(2s_is_j\le s_i^2+s_j^2\le1\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>Combining this estimate with (2) gives <span class="math display">\[
+\lambda_{\min}(\rho_{d,p}^\Gamma)\ge(1-p)C_d-p/2\ge0.
+\]</span> It remains to show that the small perturbation forces high Schmidt number.</p>
+<p><strong>Proposition 6.</strong> Under condition (3), <span class="math inline">\(\operatorname{SN}(\rho_{d,p})&gt;r\)</span>.</p>
+<p><strong>Proof.</strong> Since both coefficients in (4) are positive, <span class="math display">\[
+\operatorname{supp}\rho_{d,p}=\operatorname{span}(L_d,g_d).
+\]</span> If <span class="math inline">\(\rho_{d,p}=\sum_j a_j|x_j\rangle\langle x_j|\)</span> with <span class="math inline">\(a_j&gt;0\)</span> and <span class="math inline">\(\operatorname{SR}(x_j)\le r\)</span>, every <span class="math inline">\(x_j\)</span> belongs to this support. Lemma 4 then forces every <span class="math inline">\(x_j\)</span> to belong to <span class="math inline">\(L_d\)</span>. Their projectors cannot have a support containing <span class="math inline">\(g_d\notin L_d\)</span>, a contradiction. <span class="math inline">\(\square\)</span></p>
+<p><strong>Proof of Theorem 1.</strong> Write <span class="math inline">\(q=d-r\)</span>. Condition (3) becomes <span class="math inline">\(q(q+1)&gt;4d-2\)</span>. Its least nonnegative integer solution is <span class="math display">\[
+q_d=\left\lfloor\frac{\sqrt{16d-7}-1}{2}\right\rfloor+1.
+\]</span> For <span class="math inline">\(d\ge4\)</span>, <span class="math inline">\(0\le d-q_d\le d\)</span>; Proposition 6 with <span class="math inline">\(r=d-q_d\)</span> yields <span class="math inline">\(\operatorname{SN}(\rho_{d,p})\ge r+1=B_d\)</span>. For <span class="math inline">\(d=3\)</span>, the stated bound is <span class="math inline">\(B_3=1\)</span> and any separable bosonic state proves it. This treats the small-dimensional endpoint without introducing a negative rank parameter. Finally, <span class="math inline">\(B_d=d-2\sqrt d+O(1)\)</span>, while every state has Schmidt number at most <span class="math inline">\(d\)</span>. <span class="math inline">\(\square\)</span></p>
+</section>
+<section id="size-of-the-bound-and-limitations" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="size-of-the-bound-and-limitations"><span class="header-section-number">6</span> Size of the bound and limitations</h2>
+<p>Some certified values are</p>
+<table class="table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(d\)</span></th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>12</th>
+<th>14</th>
+<th>16</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(B_d\)</span></td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>8</td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+<p>The first certified Schmidt number above two occurs at <span class="math inline">\(d=7\)</span>. The estimate is sufficient; it does not determine the exact Schmidt number of the constructed states. Relative to the unrestricted deficit <span class="math inline">\(\sqrt{2d}+O(1)\)</span> in [1], symmetry changes the certified square-root constant while preserving the limiting ratio one.</p>
+<p>The perturbation weight is small. Central-binomial asymptotics give <span class="math display">\[
+C_d=\Theta(4^{-d}d^{-1/2}),\qquad p_d\sim2C_d.
+\]</span> Thus the construction is an exact existence proof with poor numerical conditioning. A structured perturbation and a larger PPT weight would make concrete examples more useful.</p>
+<p>The support argument supplies no simple analytic Schmidt-number witness. Cone separation guarantees such a witness, but finding it explicitly is a separate problem. Sharper incidence geometry might also improve the dimension estimate for <span class="math inline">\(L_d+D_r^{\mathrm{sym}}\)</span>. No optimality claim for the <span class="math inline">\(2\sqrt d\)</span> deficit or literature-priority claim is made here.</p>
+</section>
+<section id="references" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="references"><span class="header-section-number">7</span> References</h2>
+<ol type="1">
+<li>N. Johnston and B. Lovitz, “PPT states of almost maximal Schmidt number,” preprint, 2026. Lemmas 4–5 and the perturbative construction. <a href="https://arxiv.org/abs/2609.11849">arXiv:2609.11849</a>.</li>
+<li>J. Louvet, E. Serrano-Ensastiga, T. Bastin, and J. Martin, “Nonequivalence between absolute separability and positive partial transposition in the symmetric subspace,” <em>Phys. Rev.&nbsp;A</em> <strong>111</strong> (2025), 042418. <a href="https://arxiv.org/abs/2411.16461">arXiv:2411.16461</a>.</li>
+<li>T. S. Cubitt, A. Montanaro, and A. Winter, “On the dimension of subspaces with bounded Schmidt rank,” <em>J. Math. Phys.</em> <strong>49</strong> (2008), 022107. <a href="https://arxiv.org/abs/0706.0705">arXiv:0706.0705</a>.</li>
+<li>B. M. Terhal and P. Horodecki, “Schmidt number for density matrices,” <em>Phys. Rev.&nbsp;A</em> <strong>61</strong> (2000), 040301(R). <a href="https://arxiv.org/abs/quant-ph/9911117">arXiv:quant-ph/9911117</a>.</li>
+</ol>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -181,7 +335,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       toggleBodyColorMode(bsSheetEl);
     }
   }
-  toggleBodyColorPrimary();  
+  toggleBodyColorPrimary();
   const disableStylesheet = (stylesheets) => {
     for (let i=0; i < stylesheets.length; i++) {
       const stylesheet = stylesheets[i];
@@ -227,7 +381,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       const toggle = toggles[i];
       if (toggle) {
         if (alternate) {
-          toggle.classList.add("alternate");     
+          toggle.classList.add("alternate");
         } else {
           toggle.classList.remove("alternate");
         }
@@ -241,13 +395,13 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       setTimeout(() => {
         window.scrollTo(0, 0);
         manageTransitions("body", true);
-      }, 40);  
+      }, 40);
     }
   }
-  const isFileUrl = () => { 
+  const isFileUrl = () => {
     return window.location.protocol === 'file:';
   }
-  const hasAlternateSentinel = () => {  
+  const hasAlternateSentinel = () => {
     let styleSentinel = getColorSchemeSentinel();
     if (styleSentinel !== null) {
       return styleSentinel === "alternate";
@@ -274,7 +428,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   let localAlternateSentinel = 'default';
   // Dark / light mode switch
   window.quartoToggleColorScheme = () => {
-    // Read the current dark / light value 
+    // Read the current dark / light value
     let toAlternate = !hasAlternateSentinel();
     toggleColorMode(toAlternate);
     setStyleSentinel(toAlternate);
@@ -323,11 +477,11 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       button.setAttribute("data-bs-toggle", "tooltip");
       button.setAttribute("data-bs-placement", "left");
       button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
+      tooltip = new bootstrap.Tooltip(button,
+        { trigger: "manual",
           customClass: "code-copy-button-tooltip",
           offset: [0, -8]});
-      tooltip.show();    
+      tooltip.show();
     }
     setTimeout(function() {
       if (tooltip) {
@@ -357,7 +511,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       theme: 'quarto',
       placement: 'bottom-start'
     };
-    window.tippy(el, config); 
+    window.tippy(el, config);
   }
   const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
   for (var i=0; i<noterefs.length; i++) {

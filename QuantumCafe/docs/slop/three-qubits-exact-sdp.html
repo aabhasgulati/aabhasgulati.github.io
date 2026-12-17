@@ -85,27 +85,27 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="../index.html">
  <span class="menu-text">Home</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../research.html">
  <span class="menu-text">Research</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../talks.html">
  <span class="menu-text">Talks</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../AabhasGulati_CV.pdf">
  <span class="menu-text">CV</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../blog.html">
  <span class="menu-text">Musings</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../slop.html">
  <span class="menu-text">Undigested Slop</span></a>
-  </li>  
+  </li>
 </ul>
               <div class="quarto-toggle-container">
                   <a href="" class="quarto-color-scheme-toggle nav-link" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
@@ -118,13 +118,15 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
 <!-- main -->
 <main class="content column-page" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">An exact SDP for three identical mixed qubits</h1>
+<p class="subtitle lead">AI-assisted research draft · revised 17 December 2026</p>
 </div>
 
 <div>
@@ -136,30 +138,172 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-title-meta">
 
-    
+
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">7 October 2026</p>
     </div>
   </div>
-  
-    
+
+
   </div>
-  
+
+<div>
+  <div class="abstract">
+    <div class="abstract-title">Abstract</div>
+    We give an exact semidefinite description of the convex hull of three identical copies of an arbitrary mixed qubit state. In the twenty moment coordinates of degree at most three on the Bloch ball, the body is described by normalization and one <span class="math inline">\(8\times8\)</span> Hermitian linear matrix inequality. The proof establishes a degree-bounded certificate for every cubic nonnegative on the ball, using Hildebrand’s representation on the two-sphere and Hilbert’s theorem on ternary quartics. It also shows that the ordinary order-two moment relaxation is exact for cubic objectives on the three-dimensional ball.
+  </div>
+</div>
 
 </header>
+<nav id="TOC" role="doc-toc">
+    <h2 id="toc-title">Contents</h2>
 
+  <ul>
+  <li><a href="#introduction-and-the-matrix-moment-criterion" id="toc-introduction-and-the-matrix-moment-criterion"><span class="toc-section-number">1</span>  Introduction and the matrix moment criterion</a></li>
+  <li><a href="#a-zero-at-the-centre" id="toc-a-zero-at-the-centre"><span class="toc-section-number">2</span>  A zero at the centre</a></li>
+  <li><a href="#moving-an-interior-zero" id="toc-moving-an-interior-zero"><span class="toc-section-number">3</span>  Moving an interior zero</a></li>
+  <li><a href="#a-tangent-plane-factorization" id="toc-a-tangent-plane-factorization"><span class="toc-section-number">4</span>  A tangent-plane factorization</a></li>
+  <li><a href="#a-boundary-zero-with-vanishing-gradient" id="toc-a-boundary-zero-with-vanishing-gradient"><span class="toc-section-number">5</span>  A boundary zero with vanishing gradient</a></li>
+  <li><a href="#exhausting-the-nonnegative-cubic-cone" id="toc-exhausting-the-nonnegative-cubic-cone"><span class="toc-section-number">6</span>  Exhausting the nonnegative cubic cone</a></li>
+  <li><a href="#exactness-of-the-moment-test" id="toc-exactness-of-the-moment-test"><span class="toc-section-number">7</span>  Exactness of the moment test</a></li>
+  <li><a href="#scope" id="toc-scope"><span class="toc-section-number">8</span>  Scope</a></li>
+  <li><a href="#references" id="toc-references"><span class="toc-section-number">9</span>  References</a></li>
+  </ul>
+</nav>
 <div class="slop-note">
-<p>7 October 2026 · Written by an AI model, not by me.</p>
+<p>7 October 2026 · AI source: an AI model. Edited for exposition and proof structure. Status: <em>Edited research draft; not peer reviewed</em>.</p>
+<p>Revised: 2026-12-17.</p>
+<p><a href="three-qubits-exact-sdp.pdf" class="pill">Download manuscript PDF</a> <a href="tex/three-qubits-exact-sdp.tex">LaTeX source</a> · <a href="originals/three-qubits-exact-sdp.pdf">Original PDF</a></p>
 </div>
-<p>Let <span class="math inline">\(\rho(r) = \tfrac12 (I + r \cdot \sigma)\)</span> be the qubit state with Bloch vector <span class="math inline">\(r\)</span> in the ball <span class="math inline">\(B^3\)</span>, and let <span class="math inline">\(K_3 = \operatorname{conv}\{\rho(r)^{\otimes 3} : r \in B^3\}\)</span>, mixed states included. A permutation-invariant three-qubit operator is described by twenty real moments <span class="math inline">\(y_\alpha\)</span>, <span class="math inline">\(|\alpha| \le 3\)</span>.</p>
-<p><strong>Theorem.</strong> <span class="math inline">\(K_3\)</span> is exactly <span class="math inline">\(\{ y_0 = 1,\ \mathcal{H}(y) \succeq 0 \}\)</span>, where <span class="math inline">\(\mathcal{H}(y) = [L_y(m_a m_b\, \rho(r))]_{a,b=0}^{3}\)</span> is an <span class="math inline">\(8 \times 8\)</span> Hermitian block matrix with <span class="math inline">\(m(r) = (1, r_1, r_2, r_3)\)</span>. So <span class="math inline">\(K_3\)</span> is a spectrahedron in its intrinsic coordinates; no fourth or auxiliary moments are needed.</p>
-<p>The key step is an exact certificate: every real cubic <span class="math inline">\(p \ge 0\)</span> on <span class="math inline">\(B^3\)</span> can be written as <span class="math display">\[p(r) = \kappa\,(1 - \|r\|^2) + \sum_j v_j(r)^* \rho(r)\, v_j(r), \qquad \kappa \ge 0,\ v_j \text{ affine}.\]</span> The proof reduces to cubics with a zero at the centre or a boundary zero with vanishing gradient, using Hildebrand’s representation of cubics on <span class="math inline">\(S^2\)</span> (equivalently the <span class="math inline">\(2 \times 3\)</span> PPT theorem) and Hilbert’s theorem on ternary quartics. As a corollary, the ordinary order-two moment relaxation on the ball is also exact for cubics.</p>
-<p><a href="three-qubits-exact-sdp.pdf" class="pill" target="_blank">Read the PDF (7 pages)</a></p>
-<object class="pdf-embed" data="three-qubits-exact-sdp.pdf" type="application/pdf"></object>
+<section id="introduction-and-the-matrix-moment-criterion" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="introduction-and-the-matrix-moment-criterion"><span class="header-section-number">1</span> Introduction and the matrix moment criterion</h2>
+<p>For <span class="math inline">\(r\in\mathbb R^3\)</span>, write <span class="math display">\[
+\rho(r)=\frac{I+r\cdot\sigma}{2}
+=\frac12\begin{pmatrix}1+r_3&amp;r_1-ir_2\\r_1+ir_2&amp;1-r_3\end{pmatrix},
+\qquad B^3=\{r:\|r\|\le1\},
+\]</span> where <span class="math inline">\(\sigma_1,\sigma_2,\sigma_3\)</span> are the Pauli matrices. We study <span class="math display">\[
+K_3=\operatorname{conv}\{\rho(r)^{\otimes3}:r\in B^3\}.
+\]</span> The full ball is used, so the generating qubit states may be mixed.</p>
+<p>A permutation-invariant Hermitian operator on three qubits has twenty real Pauli coefficients. These identify it linearly with moments <span class="math inline">\(y_\alpha\)</span>, <span class="math inline">\(|\alpha|\le3\)</span>, where <span class="math inline">\(\alpha\in\mathbb N^3\)</span>. For example, degree-one, degree-two, and degree-three moments are expectations of Pauli operators on one, two, and three distinct tensor factors. Repeated Pauli indices still refer to distinct factors. Trace normalization is <span class="math inline">\(y_0=1\)</span>.</p>
+<p>Let <span class="math inline">\(L_y(r^\alpha)=y_\alpha\)</span> and extend <span class="math inline">\(L_y\)</span> complex-linearly. Set <span class="math display">\[
+m(r)=(1,r_1,r_2,r_3)^\top,\qquad g(r)=1-\|r\|^2,
+\]</span> and define the Hermitian block matrix <span class="math display">\[
+\mathcal H(y)=\bigl[L_y(m_am_b\rho(r))\bigr]_{a,b=0}^3. \tag{1}
+\]</span> Each block has size two and involves only moments through degree three.</p>
+<p><strong>Theorem 1.</strong> In these coordinates, <span class="math display">\[
+K_3=\{y:y_0=1,\ \mathcal H(y)\succeq0\}.
+\]</span> Thus <span class="math inline">\(K_3\)</span> is a spectrahedron in its intrinsic coordinates. No fourth moments or auxiliary moments are needed. Realification gives an equivalent <span class="math inline">\(16\times16\)</span> real symmetric LMI.</p>
+<p>The polynomial certificate behind this statement is the following.</p>
+<p><strong>Theorem 2.</strong> Every real polynomial <span class="math inline">\(p\)</span> of degree at most three, nonnegative on <span class="math inline">\(B^3\)</span>, has a representation <span class="math display">\[
+p(r)=\kappa g(r)+\sum_jv_j(r)^*\rho(r)v_j(r),
+\qquad \kappa\ge0,\quad v_j:\mathbb R^3\to\mathbb C^2\text{ affine}. \tag{2}
+\]</span></p>
+<p>The converse is immediate because <span class="math inline">\(g\ge0\)</span> and <span class="math inline">\(\rho\succeq0\)</span> on the ball. We prove (2) by treating polynomials with an interior zero and those with a boundary zero of vanishing gradient.</p>
+</section>
+<section id="a-zero-at-the-centre" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="a-zero-at-the-centre"><span class="header-section-number">2</span> A zero at the centre</h2>
+<p>We use this factorized form of Hildebrand’s sphere representation [1, Corollary 3.4 and Theorem 4.1]: a cubic nonnegative on <span class="math inline">\(S^2\)</span>, pulled back by <span class="math inline">\(r_i=u^*\sigma_i u\)</span> with <span class="math inline">\(u\in\mathbb C^2\)</span> unit, is a sum of squared moduli of holomorphic homogeneous binary cubics and of polynomials of bidegree <span class="math inline">\((2,1)\)</span> in <span class="math inline">\((u,\bar u)\)</span>. This follows by factoring the positive semidefinite matrices of sizes four and six in that representation; its separability input is the <span class="math inline">\(2\times3\)</span> PPT theorem [2].</p>
+<p>Every holomorphic binary cubic factors into three linear forms over <span class="math inline">\(\mathbb C\)</span>. Conjugating one of those factors preserves its squared modulus and changes its bidegree to <span class="math inline">\((2,1)\)</span>. Thus all roots may be taken of that bidegree.</p>
+<p><strong>Lemma 3.</strong> If <span class="math inline">\(p=p_2+p_3\ge0\)</span> on the ball, with <span class="math inline">\(p_i\)</span> homogeneous of degree <span class="math inline">\(i\)</span>, then <span class="math display">\[
+p=\sum_jv_j^*\rho v_j
+\]</span> with <span class="math inline">\(v_j\)</span> complex linear and without a constant term.</p>
+<p><strong>Proof.</strong> Apply the sphere representation. The space of bidegree-<span class="math inline">\((2,1)\)</span> binary polynomials has complex dimension six and is spanned by <span class="math display">\[
+(u^*\sigma_i u)u_a,\qquad i=1,2,3,\quad a=1,2.
+\]</span> For example, writing <span class="math inline">\(u=(a,b)^\top\)</span>, the products with <span class="math inline">\(r_1,r_2\)</span> span <span class="math inline">\(a^2\bar b,ab\bar a,ab\bar b,b^2\bar a\)</span>; the products with <span class="math inline">\(r_3\)</span> supply <span class="math inline">\(a^2\bar a,b^2\bar b\)</span>. Each root is therefore <span class="math inline">\(v_j(r)^*u\)</span> for a linear two-vector <span class="math inline">\(v_j\)</span>. Since <span class="math inline">\(uu^*=\rho(r)\)</span> on the sphere, the squared modulus is <span class="math inline">\(v_j^*\rho v_j\)</span>.</p>
+<p>Both sides have only homogeneous parts of degrees two and three. Their equality on the sphere implies equality of the even and odd parts separately, and homogeneity extends each identity to all <span class="math inline">\(r\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>A nonnegative polynomial vanishing at the centre has zero constant and linear terms, so Lemma 3 covers that case.</p>
+</section>
+<section id="moving-an-interior-zero" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="moving-an-interior-zero"><span class="header-section-number">3</span> Moving an interior zero</h2>
+<p><strong>Lemma 4.</strong> If <span class="math inline">\(p\ge0\)</span> on <span class="math inline">\(B^3\)</span> and <span class="math inline">\(p(r_0)=0\)</span> for <span class="math inline">\(\|r_0\|&lt;1\)</span>, then <span class="math inline">\(p=\sum_jv_j^*\rho v_j\)</span> with affine <span class="math inline">\(v_j\)</span>.</p>
+<p><strong>Proof.</strong> Homogenize <span class="math inline">\(p\)</span> to the cubic <span class="math inline">\(F(s,r)=s^3p(r/s)\)</span>. It is nonnegative on the Lorentz cone <span class="math inline">\(s\ge\|r\|\)</span>, identified with positive semidefinite Hermitian matrices by <span class="math display">\[
+R(s,r)=\frac{sI+r\cdot\sigma}{2}.
+\]</span> Choose <span class="math inline">\(V=(I+r_0\cdot\sigma)^{1/2}\)</span>, so <span class="math inline">\(V(I/2)V^*=R(1,r_0)\)</span>. Congruence by <span class="math inline">\(V\)</span> induces a real linear Lorentz-cone automorphism <span class="math inline">\(\Phi\)</span> taking <span class="math inline">\((1,0)\)</span> to <span class="math inline">\((1,r_0)\)</span>. The polynomial <span class="math inline">\(F'=F\circ\Phi\)</span> has a zero at the interior point <span class="math inline">\((1,0)\)</span>, hence zero gradient there. Its <span class="math inline">\(s^3\)</span> and <span class="math inline">\(s^2r_i\)</span> terms vanish, leaving <span class="math display">\[
+F'(s,r)=sp_2(r)+p_3(r).
+\]</span> Lemma 3 and homogenization give <span class="math inline">\(F'=\sum_jw_j(r)^*R(s,r)w_j(r)\)</span> with linear <span class="math inline">\(w_j\)</span>. For <span class="math inline">\((s',r')=\Phi^{-1}(s,r)\)</span>, <span class="math display">\[
+R(s',r')=V^{-1}R(s,r)V^{-*}.
+\]</span> Substitute to obtain <span class="math display">\[
+F(s,r)=\sum_j\bigl(V^{-*}w_j(r')\bigr)^*R(s,r)\bigl(V^{-*}w_j(r')\bigr).
+\]</span> The vectors are linear in <span class="math inline">\((s,r)\)</span>, and become affine on setting <span class="math inline">\(s=1\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>The congruence preserves the degree of the matrix certificate. No additional linear multiplier has to be divided out.</p>
+</section>
+<section id="a-tangent-plane-factorization" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="a-tangent-plane-factorization"><span class="header-section-number">4</span> A tangent-plane factorization</h2>
+<p><strong>Lemma 5.</strong> Let <span class="math inline">\(Q(X,Y,U)\)</span> be a nonnegative homogeneous quadratic and <span class="math inline">\(F(X,Y,U)\)</span> a nonnegative homogeneous quartic satisfying <span class="math display">\[
+F(X,Y,0)=(X^2+Y^2)Q(X,Y,0).
+\]</span> With <span class="math inline">\(Z=X+iY\)</span>, there exist complex linear forms <span class="math inline">\(L_j,D_j\)</span> such that <span class="math display">\[
+F=\sum_j|ZL_j+UD_j|^2,\qquad Q=\sum_j|L_j|^2. \tag{3}
+\]</span></p>
+<p><strong>Proof.</strong> Hilbert’s ternary-quartic theorem gives <span class="math inline">\(F=\sum_k f_k^2\)</span> with real homogeneous quadratic roots. On <span class="math inline">\(U=0\)</span>, write the vector of roots as <span class="math inline">\(AX^2+BXY+CY^2\)</span>. Comparing coefficients in the plane identity gives <span class="math display">\[
+A\cdot B=C\cdot B,\qquad \|B\|^2=\|A-C\|^2.
+\]</span> Thus <span class="math inline">\(\alpha=(A-C)/2\)</span> and <span class="math inline">\(\beta=B/2\)</span> are orthogonal with equal norm. Put <span class="math inline">\(\gamma=(A+C)/2\)</span>. An orthogonal change of roots, after padding with zeros, makes <span class="math inline">\(\alpha=he_1\)</span>, <span class="math inline">\(\beta=he_2\)</span> if <span class="math inline">\(h&gt;0\)</span>. Combining the first two roots into <span class="math inline">\(f_1+if_2\)</span>, its plane restriction becomes <span class="math display">\[
+hZ^2+(\gamma_1+i\gamma_2)|Z|^2,
+\]</span> which is divisible by <span class="math inline">\(Z\)</span>. The remaining plane roots are <span class="math inline">\(\gamma_k|Z|^2\)</span>, also divisible by <span class="math inline">\(Z\)</span>. If <span class="math inline">\(h=0\)</span>, all roots have this latter form. Combining real squares into complex squared moduli preserves their sum.</p>
+<p>Consequently <span class="math inline">\(F=\sum_j|\widetilde f_j|^2\)</span> with <span class="math display">\[
+\widetilde f_j=ZL_j^0(X,Y)+UD_j^0(X,Y,U).
+\]</span> Cancelling <span class="math inline">\(|Z|^2\)</span> on the plane gives <span class="math inline">\(\sum_j|L_j^0|^2=Q(X,Y,0)\)</span>. Positivity of <span class="math inline">\(Q\)</span> extends this Gram representation: there are constants <span class="math inline">\(a_j\)</span>, with additional zero roots allowed, such that <span class="math inline">\(Q=\sum_j|L_j^0+Ua_j|^2\)</span>.</p>
+<p>Explicitly, identify real and imaginary parts of the <span class="math inline">\(L_j^0\)</span> with a real matrix <span class="math inline">\(T\)</span>. Write <span class="math inline">\(Q=v^\top T^\top Tv+2Ub^\top v+cU^2\)</span>, <span class="math inline">\(v=(X,Y)^\top\)</span>. Positivity gives <span class="math inline">\(b\in\operatorname{range}T^\top\)</span> and a solution <span class="math inline">\(T^\top a=b\)</span> with <span class="math inline">\(\|a\|^2\le c\)</span>. An extra zero component supplies equality. Finally set <span class="math inline">\(L_j=L_j^0+Ua_j\)</span> and <span class="math inline">\(D_j=D_j^0-Za_j\)</span>, proving (3). <span class="math inline">\(\square\)</span></p>
+</section>
+<section id="a-boundary-zero-with-vanishing-gradient" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="a-boundary-zero-with-vanishing-gradient"><span class="header-section-number">5</span> A boundary zero with vanishing gradient</h2>
+<p><strong>Lemma 6.</strong> If <span class="math inline">\(p\ge0\)</span> on <span class="math inline">\(B^3\)</span> and both <span class="math inline">\(p\)</span> and its full gradient vanish at a boundary point, then <span class="math inline">\(p=\sum_jv_j^*\rho v_j\)</span> with affine <span class="math inline">\(v_j\)</span>.</p>
+<p><strong>Proof.</strong> Rotate the zero to the north pole. Set <span class="math inline">\(X=r_1\)</span>, <span class="math inline">\(Y=r_2\)</span>, <span class="math inline">\(U=1-r_3\)</span>, so <span class="math display">\[
+g=2U-X^2-Y^2-U^2.
+\]</span> The zero value and gradient give <span class="math inline">\(p=Q+C\)</span> with <span class="math inline">\(Q,C\)</span> homogeneous of degrees two and three in <span class="math inline">\((X,Y,U)\)</span>. For a direction with <span class="math inline">\(U&gt;0\)</span>, small positive multiples lie in the ball, so <span class="math inline">\(Q\ge0\)</span> in that half-space. Evenness and continuity give <span class="math inline">\(Q\ge0\)</span> everywhere.</p>
+<p>The homogeneous quartic <span class="math display">\[
+F=(X^2+Y^2+U^2)Q+2UC
+\]</span> is also nonnegative. For <span class="math inline">\(w=(X,Y,U)\)</span> with <span class="math inline">\(U&gt;0\)</span>, its nonzero sphere intersection is <span class="math inline">\(tw\)</span> with <span class="math inline">\(t=2U/\|w\|^2\)</span>. The inequality <span class="math inline">\(p(tw)\ge0\)</span> gives <span class="math inline">\(F(w)\ge0\)</span>. Evenness and continuity cover the other directions. Moreover, <span class="math inline">\(F(X,Y,0)=(X^2+Y^2)Q(X,Y,0)\)</span>.</p>
+<p>Apply Lemma 5. Since <span class="math inline">\(2Up=F+gQ\)</span>, <span class="math display">\[
+2Up=\sum_j\bigl(|ZL_j+UD_j|^2+g|L_j|^2\bigr).
+\]</span> Using <span class="math inline">\(|Z|^2+g=U(2-U)\)</span>, expansion and polynomial cancellation give <span class="math display">\[
+p=\frac12\sum_j\bigl((2-U)|L_j|^2+2\operatorname{Re}(ZL_j\overline{D_j})+U|D_j|^2\bigr).
+\]</span> Equivalently, <span class="math display">\[
+p=\sum_j\binom{L_j}{D_j}^{\!*}
+\frac12\begin{pmatrix}2-U&amp;\bar Z\\Z&amp;U\end{pmatrix}
+\binom{L_j}{D_j}.
+\]</span> The middle matrix is <span class="math inline">\(\rho(r)\)</span>, and the linear forms in <span class="math inline">\((X,Y,U)\)</span> are affine in <span class="math inline">\(r\)</span>. Proper Bloch rotations are implemented by unitary congruences, which preserve this certificate. All cancellations were polynomial identities, so the formula also holds at <span class="math inline">\(U=0\)</span>. <span class="math inline">\(\square\)</span></p>
+</section>
+<section id="exhausting-the-nonnegative-cubic-cone" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="exhausting-the-nonnegative-cubic-cone"><span class="header-section-number">6</span> Exhausting the nonnegative cubic cone</h2>
+<p><strong>Proof of Theorem 2.</strong> Define <span class="math display">\[
+\kappa=\inf_{\|r\|&lt;1}\frac{p(r)}{g(r)},\qquad q=p-\kappa g.
+\]</span> We have <span class="math inline">\(0\le\kappa\le p(0)\)</span> and <span class="math inline">\(q\ge0\)</span> on the closed ball. There are interior points <span class="math inline">\(r_k\)</span> with <span class="math inline">\(q(r_k)/g(r_k)\to0\)</span>. Pass to a subsequence with <span class="math inline">\(r_k\to r_0\)</span>.</p>
+<p>If <span class="math inline">\(r_0\)</span> is interior, then <span class="math inline">\(q(r_0)=0\)</span> and Lemma 4 applies. If <span class="math inline">\(r_0\)</span> lies on the boundary, continuity forces <span class="math inline">\(q(r_0)=0\)</span>. Its tangential gradient vanishes, and its inward radial derivative is nonnegative. Suppose this derivative were <span class="math inline">\(a=-\nabla q(r_0)\cdot r_0&gt;0\)</span>. Uniformly for sphere points <span class="math inline">\(n\)</span> near <span class="math inline">\(r_0\)</span> and small <span class="math inline">\(t&gt;0\)</span>, continuity of the derivative and <span class="math inline">\(q(n)\ge0\)</span> give <span class="math display">\[
+q((1-t)n)\ge(a/2)t,\qquad g((1-t)n)=2t-t^2\le2t.
+\]</span> The ratio would be at least <span class="math inline">\(a/4\)</span>, contradicting the chosen sequence. Thus the full gradient vanishes and Lemma 6 applies. In either case <span class="math inline">\(q=\sum_jv_j^*\rho v_j\)</span>. Adding <span class="math inline">\(\kappa g\)</span> proves (2), including lower-degree and zero polynomials. <span class="math inline">\(\square\)</span></p>
+</section>
+<section id="exactness-of-the-moment-test" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="exactness-of-the-moment-test"><span class="header-section-number">7</span> Exactness of the moment test</h2>
+<p><strong>Proof of Theorem 1.</strong> A probability measure on the ball gives <span class="math inline">\(\mathcal H(y)\succeq0\)</span>, since the generating matrices <span class="math inline">\(m(r)m(r)^\top\otimes\rho(r)\)</span> are positive semidefinite.</p>
+<p>Conversely, the matrix condition implies <span class="math inline">\(L_y(g)\ge0\)</span> by the identity <span class="math display">\[
+g(r)=4\operatorname{Tr}\bigl((I-\rho(r))\rho(r)(I-\rho(r))\bigr). \tag{4}
+\]</span> Indeed, <span class="math inline">\(\rho(I-\rho)=gI/4\)</span> and <span class="math inline">\(\operatorname{Tr}(I-\rho)=1\)</span>. The columns of <span class="math inline">\(2(I-\rho)\)</span> express the right side as two affine-vector terms <span class="math inline">\(v^*\rho v\)</span>. For any affine <span class="math inline">\(v\)</span> with coefficient vector <span class="math inline">\(c\in\mathbb C^8\)</span>, equation (1) gives <span class="math display">\[
+L_y(v^*\rho v)=c^*\mathcal H(y)c\ge0.
+\]</span> Theorem 2 therefore makes <span class="math inline">\(L_y\)</span> nonnegative on every cubic nonnegative on the ball.</p>
+<p>The normalized degree-three moment body is the convex hull of the compact set <span class="math inline">\((r^\alpha)_{|\alpha|\le3}\)</span>, <span class="math inline">\(r\in B^3\)</span>, hence is compact. If <span class="math inline">\(y_0=1\)</span> lay outside it, separation would supply a cubic <span class="math inline">\(p\ge0\)</span> on the ball with <span class="math inline">\(L_y(p)&lt;0\)</span>. This is impossible. A finite atomic representing probability measure exists by Carathéodory’s theorem, and produces the required convex combination of <span class="math inline">\(\rho(r)^{\otimes3}\)</span>. <span class="math inline">\(\square\)</span></p>
+<p><strong>Corollary 7.</strong> Every cubic nonnegative on <span class="math inline">\(B^3\)</span> has a real SOS certificate <span class="math display">\[
+p=\sigma_0+g\sigma_1,\qquad\deg\sigma_0\le4,\quad\deg\sigma_1\le2.
+\]</span> Consequently, the ordinary order-two moment relaxation is exact for every cubic objective on <span class="math inline">\(B^3\)</span>.</p>
+<p><strong>Proof.</strong> The identity <span class="math inline">\(\rho-\rho^2=gI/4\)</span> converts (2) into <span class="math display">\[
+p=\sum_j\|\rho v_j\|^2+g\left(\kappa+\frac14\sum_j\|v_j\|^2\right).
+\]</span> Real and imaginary parts turn squared complex moduli into real sums of squares, with the displayed degree bounds. For optimization, apply this certificate to the objective minus its minimum; a point attaining that minimum gives the reverse inequality. <span class="math inline">\(\square\)</span></p>
+</section>
+<section id="scope" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="scope"><span class="header-section-number">8</span> Scope</h2>
+<p>The result concerns three identical mixed qubits. Permutation invariance of an operator is different from support in the bosonic subspace; the coordinate argument uses the former. The external inputs are Hildebrand’s sphere representation and Hilbert’s ternary-quartic theorem. The remaining coordinate changes, factorizations, and degree estimates are supplied above. The proof does not give a comparable LMI for four or more copies.</p>
+</section>
+<section id="references" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="references"><span class="header-section-number">9</span> References</h2>
+<ol type="1">
+<li>R. Hildebrand, “Semi-definite representations for sets of cubics on the 2-sphere,” <em>J. Optim. Theory Appl.</em> <strong>195</strong> (2022), 666–675. Corollary 3.4 and Theorem 4.1. <a href="https://arxiv.org/abs/2103.13270">arXiv:2103.13270</a>.</li>
+<li>M. Horodecki, P. Horodecki, and R. Horodecki, “Separability of mixed states: necessary and sufficient conditions,” <em>Phys. Lett. A</em> <strong>223</strong> (1996), 1–8. <a href="https://arxiv.org/abs/quant-ph/9605038">arXiv:quant-ph/9605038</a>.</li>
+<li>D. Hilbert, “Ueber die Darstellung definiter Formen als Summe von Formenquadraten,” <em>Math. Ann.</em> <strong>32</strong> (1888), 342–350. <a href="https://doi.org/10.1007/BF01443605">doi:10.1007/BF01443605</a>.</li>
+</ol>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -181,7 +325,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       toggleBodyColorMode(bsSheetEl);
     }
   }
-  toggleBodyColorPrimary();  
+  toggleBodyColorPrimary();
   const disableStylesheet = (stylesheets) => {
     for (let i=0; i < stylesheets.length; i++) {
       const stylesheet = stylesheets[i];
@@ -227,7 +371,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       const toggle = toggles[i];
       if (toggle) {
         if (alternate) {
-          toggle.classList.add("alternate");     
+          toggle.classList.add("alternate");
         } else {
           toggle.classList.remove("alternate");
         }
@@ -241,13 +385,13 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       setTimeout(() => {
         window.scrollTo(0, 0);
         manageTransitions("body", true);
-      }, 40);  
+      }, 40);
     }
   }
-  const isFileUrl = () => { 
+  const isFileUrl = () => {
     return window.location.protocol === 'file:';
   }
-  const hasAlternateSentinel = () => {  
+  const hasAlternateSentinel = () => {
     let styleSentinel = getColorSchemeSentinel();
     if (styleSentinel !== null) {
       return styleSentinel === "alternate";
@@ -274,7 +418,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   let localAlternateSentinel = 'default';
   // Dark / light mode switch
   window.quartoToggleColorScheme = () => {
-    // Read the current dark / light value 
+    // Read the current dark / light value
     let toAlternate = !hasAlternateSentinel();
     toggleColorMode(toAlternate);
     setStyleSentinel(toAlternate);
@@ -323,11 +467,11 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       button.setAttribute("data-bs-toggle", "tooltip");
       button.setAttribute("data-bs-placement", "left");
       button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
+      tooltip = new bootstrap.Tooltip(button,
+        { trigger: "manual",
           customClass: "code-copy-button-tooltip",
           offset: [0, -8]});
-      tooltip.show();    
+      tooltip.show();
     }
     setTimeout(function() {
       if (tooltip) {
@@ -357,7 +501,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       theme: 'quarto',
       placement: 'bottom-start'
     };
-    window.tippy(el, config); 
+    window.tippy(el, config);
   }
   const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
   for (var i=0; i<noterefs.length; i++) {

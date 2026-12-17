@@ -6,3 +6,10 @@ filters:
 # Use the site's single centred column instead of Quarto's article sidebars.
 page-layout: full
 date-format: "D MMMM YYYY"
+toc: true
+toc-title: "Contents"
+toc-location: body
+number-sections: true
+format:
+  html:
+    code-fold: false

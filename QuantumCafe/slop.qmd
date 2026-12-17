@@ -2,7 +2,7 @@
 title: ""
 pagetitle: "Undigested Slop"
 page-layout: custom
-description: "AI-generated proofs collected by Aabhas Gulati, posted as the models wrote them."
+description: "AI-assisted mathematical manuscripts, edited for readability, with full proofs, downloadable PDFs, and original drafts."
 listing:
   id: slop-list
   contents:
@@ -21,6 +21,8 @@ listing:
 This is a collection of undigested slop proofs and ideas that are free to use. I also provide the main idea of the prompt used to generate this proof. In general, there is no need to cite this. If you are able to derive _any_ interesting insights from anything, please shoot me an email at aabhasgulati7 AT gmail.com.
 
 I see these results as mathematical experiments with intuition.
+
+Each manuscript is available as full web text and a downloadable PDF. The revised drafts organize the arguments, distinguish external results from proofs given here, and keep conjectures explicit. The original PDFs remain available on each page. These are unrefereed drafts; the AI source is identified where known.
 
 ::: {#slop-list}
 :::

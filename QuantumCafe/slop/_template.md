@@ -16,7 +16,11 @@ How to add a proof to Undigested Slop:
    Files whose names start with _ (like this one) are not published.
 2. Fill in the fields above. model, status, prompt and description are optional.
    status is free text, for example "checked", "not checked", "has a gap in step 3".
-3. Paste the AI's answer below. Math can be written as $...$, $$...$$, \(...\) or \[...\].
+3. Paste the manuscript below. Use ## for section headings. Math can be written as
+   $...$, $$...$$, \(...\) or \[...\]. For an edited manuscript, add an abstract and
+   revised: YYYY-MM-DD above, preserve the original PDF in slop/originals/, and run
+   python3 scripts/build-manuscripts.py sqrt2-irrational from QuantumCafe/ to build
+   the matching PDF. The page links to both PDFs when revised is set.
 4. Commit and push to main, or upload the file through the GitHub website.
    GitHub rebuilds the site by itself and it is live within a few minutes
    (see the Actions tab). To preview locally first, run `quarto preview` in QuantumCafe/.

@@ -19,18 +19,37 @@ function Pandoc(doc)
   if date then
     note:extend({ pandoc.Str(date), pandoc.Str(" · ") })
   end
-  note:insert(pandoc.Str("Written by "))
+  note:insert(pandoc.Str("AI source: "))
   if model then
     note:insert(pandoc.Strong({ pandoc.Str(model) }))
   else
     note:insert(pandoc.Str("an AI model"))
   end
-  note:insert(pandoc.Str(", not by me."))
+  note:insert(pandoc.Str(". Edited for exposition and proof structure."))
   if status then
     note:extend({ pandoc.Space(), pandoc.Str("Status: "), pandoc.Emph({ pandoc.Str(status) }), pandoc.Str(".") })
   end
 
   local blocks = pandoc.List({ pandoc.Para(note) })
+
+  local revised = field(doc.meta, "revised")
+  if revised then
+    blocks:insert(pandoc.Para({ pandoc.Str("Revised: " .. revised .. ".") }))
+  end
+
+  local input = quarto.doc.input_file
+  if revised and input then
+    local stem = input:match("([^/]+)%.[^.]+$")
+    if stem then
+      blocks:insert(pandoc.Para({
+        pandoc.Link({ pandoc.Str("Download manuscript PDF") }, stem .. ".pdf", "", pandoc.Attr("", { "pill" })),
+        pandoc.Space(),
+        pandoc.Link({ pandoc.Str("LaTeX source") }, "tex/" .. stem .. ".tex"),
+        pandoc.Str(" · "),
+        pandoc.Link({ pandoc.Str("Original PDF") }, "originals/" .. stem .. ".pdf")
+      }))
+    end
+  end
 
   -- The main idea of the prompt, kept as written so math still renders.
   local prompt = doc.meta.prompt

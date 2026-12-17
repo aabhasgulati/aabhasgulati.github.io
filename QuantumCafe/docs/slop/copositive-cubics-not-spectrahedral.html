@@ -85,27 +85,27 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="../index.html">
  <span class="menu-text">Home</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../research.html">
  <span class="menu-text">Research</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../talks.html">
  <span class="menu-text">Talks</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../AabhasGulati_CV.pdf">
  <span class="menu-text">CV</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../blog.html">
  <span class="menu-text">Musings</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../slop.html">
  <span class="menu-text">Undigested Slop</span></a>
-  </li>  
+  </li>
 </ul>
               <div class="quarto-toggle-container">
                   <a href="" class="quarto-color-scheme-toggle nav-link" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
@@ -118,13 +118,15 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
 <!-- main -->
 <main class="content column-page" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Copositive <span class="math inline">\(3 \times 3 \times 3\)</span> tensors are not a spectrahedral shadow</h1>
+<p class="subtitle lead">AI-assisted research draft · revised 17 December 2026</p>
 </div>
 
 <div>
@@ -136,30 +138,143 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-title-meta">
 
-    
+
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">3 October 2026</p>
     </div>
   </div>
-  
-    
+
+
   </div>
-  
+
+<div>
+  <div class="abstract">
+    <div class="abstract-title">Abstract</div>
+    The cone of homogeneous ternary cubics nonnegative on the nonnegative orthant has no finite semidefinite lift. We prove this using an explicit one-parameter family of copositive cubics. Over the real Puiseux field, every even-power substitution of the family fails to be a sum of squares. The obstruction follows from valuations and divisibility along an irreducible hypersurface. The criterion of Bodirsky, Kummer, and Thom then implies nonrepresentability. Over the real numbers, each fixed exponent fails on a sufficiently small positive parameter interval.
+  </div>
+</div>
 
 </header>
+<nav id="TOC" role="doc-toc">
+    <h2 id="toc-title">Contents</h2>
 
+  <ul>
+  <li><a href="#introduction-and-main-result" id="toc-introduction-and-main-result"><span class="toc-section-number">1</span>  Introduction and main result</a></li>
+  <li><a href="#an-explicit-copositive-degeneration" id="toc-an-explicit-copositive-degeneration"><span class="toc-section-number">2</span>  An explicit copositive degeneration</a></li>
+  <li><a href="#valuations-and-divisibility" id="toc-valuations-and-divisibility"><span class="toc-section-number">3</span>  Valuations and divisibility</a></li>
+  <li><a href="#failure-of-every-even-power-over-the-puiseux-field" id="toc-failure-of-every-even-power-over-the-puiseux-field"><span class="toc-section-number">4</span>  Failure of every even power over the Puiseux field</a></li>
+  <li><a href="#nonrepresentability-and-real-parameter-intervals" id="toc-nonrepresentability-and-real-parameter-intervals"><span class="toc-section-number">5</span>  Nonrepresentability and real parameter intervals</a></li>
+  <li><a href="#scope-of-the-obstruction" id="toc-scope-of-the-obstruction"><span class="toc-section-number">6</span>  Scope of the obstruction</a></li>
+  <li><a href="#references" id="toc-references"><span class="toc-section-number">7</span>  References</a></li>
+  </ul>
+</nav>
 <div class="slop-note">
-<p>3 October 2026 · Written by an AI model, not by me.</p>
+<p>3 October 2026 · AI source: an AI model. Edited for exposition and proof structure. Status: <em>Edited research draft; not peer reviewed</em>.</p>
+<p>Revised: 2026-12-17.</p>
+<p><a href="copositive-cubics-not-spectrahedral.pdf" class="pill">Download manuscript PDF</a> <a href="tex/copositive-cubics-not-spectrahedral.tex">LaTeX source</a> · <a href="originals/copositive-cubics-not-spectrahedral.pdf">Original PDF</a></p>
 </div>
-<p>Let <span class="math inline">\(\mathcal{C}_{3,3}\)</span> be the cone of homogeneous ternary cubics that are nonnegative on the nonnegative orthant, i.e.&nbsp;copositive symmetric <span class="math inline">\(3 \times 3 \times 3\)</span> tensors.</p>
-<p><strong>Theorem.</strong> <span class="math inline">\(\mathcal{C}_{3,3}\)</span> is not a spectrahedral shadow. There is no integer <span class="math inline">\(r \ge 1\)</span> for which every <span class="math inline">\(f \in \mathcal{C}_{3,3}\)</span> has <span class="math inline">\(f(x^{2r}, y^{2r}, z^{2r})\)</span> equal to a sum of squares.</p>
-<p>The proof uses the Bodirsky–Kummer–Thom criterion and an explicit one-parameter family of copositive cubics <span class="math inline">\(F_t\)</span>, whose zero set changes at <span class="math inline">\(t = 0\)</span>. Over the field of real Puiseux series, with <span class="math inline">\(t\)</span> infinitesimal, no even-power substitution of <span class="math inline">\(F_t\)</span> is a sum of squares. As a corollary, copositive cubics in <span class="math inline">\(n \ge 3\)</span> variables are not a spectrahedral shadow either.</p>
-<p><a href="copositive-cubics-not-spectrahedral.pdf" class="pill" target="_blank">Read the PDF (6 pages)</a></p>
-<object class="pdf-embed" data="copositive-cubics-not-spectrahedral.pdf" type="application/pdf"></object>
+<section id="introduction-and-main-result" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="introduction-and-main-result"><span class="header-section-number">1</span> Introduction and main result</h2>
+<p>A symmetric order-three tensor on <span class="math inline">\(\mathbb R^3\)</span> is identified with a homogeneous cubic in three variables. It is <em>copositive</em> when the cubic is nonnegative on the nonnegative orthant. We study its ten-dimensional coefficient cone <span class="math display">\[
+\mathcal C_{3,3}=\{f\in\mathbb R[X,Y,Z]_3:f(X,Y,Z)\ge0\text{ for }X,Y,Z\ge0\}.
+\]</span> Here the subscript denotes homogeneous degree three. A <em>spectrahedral shadow</em> is a linear image of a set defined by a finite linear matrix inequality. Thus the absence of such a representation rules out every finite semidefinite lift, regardless of auxiliary dimension.</p>
+<p><strong>Theorem 1.</strong> The cone <span class="math inline">\(\mathcal C_{3,3}\)</span> is not a spectrahedral shadow. There is no integer <span class="math inline">\(r\ge1\)</span> such that <span class="math inline">\(f(x^{2r},y^{2r},z^{2r})\)</span> is a sum of squares for every <span class="math inline">\(f\in\mathcal C_{3,3}\)</span>.</p>
+<p>The proof uses the following consequence of [1, Theorem 3.15 and Remark 3.16]. If <span class="math inline">\(S\)</span> is a finite monomial support and its full cone of globally nonnegative polynomials is a spectrahedral shadow, then, over every real closed field <span class="math inline">\(R\)</span>, each polynomial in that cone becomes a sum of squares after some common-variable power substitution. The exponent may initially depend on the polynomial. Consequently, a single polynomial over a real closed field that obstructs every exponent disproves representability.</p>
+<p>Take <span class="math inline">\(S_3=\{(a,b,c)\in\mathbb N^3:a+b+c=3\}\)</span>. The linear map <span class="math display">\[
+f(X,Y,Z)\longmapsto f(x^2,y^2,z^2)
+\]</span> identifies <span class="math inline">\(\mathcal C_{3,3}\)</span> with the full nonnegative cone supported in <span class="math inline">\(2S_3\)</span>. We will construct the required obstruction over the real Puiseux field. This is stronger than testing finitely many powers, and does not require a fixed ordinary real cubic to fail at all powers.</p>
+</section>
+<section id="an-explicit-copositive-degeneration" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="an-explicit-copositive-degeneration"><span class="header-section-number">2</span> An explicit copositive degeneration</h2>
+<p>Put <span class="math inline">\(L=2X-Y-Z\)</span> and define <span class="math display">\[
+\begin{aligned}
+F_t={}&amp;4XL^2+2tL\bigl(4X^2-4XY-(Y-Z)^2\bigr)\\
+&amp;-t^2(Y-Z)\bigl(12X^2-12XZ-5Y^2+2YZ+3Z^2\bigr)\\
+&amp;+t^3(4+t)Y(Y-Z)^2.
+\end{aligned} \tag{1}
+\]</span> Writing <span class="math inline">\(F_t=F_0+tF_1+O(t^2)\)</span> gives <span class="math display">\[
+F_0=4XL^2,\qquad
+F_1=2L\bigl(4X^2-4XY-(Y-Z)^2\bigr).
+\]</span> Both vanish on <span class="math inline">\(L=0\)</span>, whereas <span class="math display">\[
+F_0(0,Y,Z)=0,\qquad F_1(0,Y,Z)=2(Y-Z)^2(Y+Z). \tag{2}
+\]</span></p>
+<p><strong>Lemma 2.</strong> Over any ordered field, <span class="math inline">\(F_t\)</span> is nonnegative on the nonnegative orthant whenever <span class="math inline">\(t\ge0\)</span>.</p>
+<p><strong>Proof.</strong> Direct expansion gives <span class="math inline">\(\nabla F_t(1,1,1)=0\)</span> and <span class="math display">\[
+\begin{aligned}
+F_t(0,Y,Z)&amp;=t(Y-Z)^2\bigl[Y(t^3+4t^2+5t+2)+Z(3t+2)\bigr],\\
+F_t(X,0,Z)&amp;=(2X-Z)^2\bigl[4(1+t)X+t(2+3t)Z\bigr],\\
+F_t(X,Y,0)&amp;=(2X-(1+t)Y)^2\bigl[4(1+t)X+t(2+t)Y\bigr].
+\end{aligned} \tag{3}
+\]</span> Thus the cubic is nonnegative on the boundary of the orthant. Euler’s identity also gives <span class="math inline">\(F_t(1,1,1)=0\)</span>.</p>
+<p>Rescale any nonzero orthant point into the simplex <span class="math inline">\(\Delta=\{u\ge0:u_1+u_2+u_3=3\}\)</span>. A line through <span class="math inline">\(v=(1,1,1)\)</span> meets <span class="math inline">\(\Delta\)</span> in a segment parametrized by <span class="math inline">\(a\le s\le b\)</span> with <span class="math inline">\(a&lt;0&lt;b\)</span>. Since both the value and the directional derivative vanish at <span class="math inline">\(v\)</span>, the cubic along the line is <span class="math inline">\(s^2(A+Bs)\)</span>. The endpoint values imply <span class="math inline">\(A+Ba\ge0\)</span> and <span class="math inline">\(A+Bb\ge0\)</span>. Every intermediate value of the affine factor is a convex combination of these values, so the cubic is nonnegative throughout the segment. This proves nonnegativity on <span class="math inline">\(\Delta\)</span>, and homogeneity proves it on the orthant. Every step uses only ordered-field operations. <span class="math inline">\(\square\)</span></p>
+<p>For <span class="math inline">\(t&gt;0\)</span>, the boundary zeros include <span class="math inline">\((0,1,1)\)</span>, <span class="math inline">\((1,0,2)\)</span>, and <span class="math inline">\(((1+t)/2,1,0)\)</span>. At <span class="math inline">\(t=0\)</span>, the entire orthant slice <span class="math inline">\(L=0\)</span> consists of zeros. The proof exploits this change in the zero set.</p>
+</section>
+<section id="valuations-and-divisibility" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="valuations-and-divisibility"><span class="header-section-number">3</span> Valuations and divisibility</h2>
+<p>Let <span class="math display">\[
+K=\bigcup_{N\ge1}\mathbb R((t^{1/N}))
+\]</span> be the field of real formal Puiseux series, ordered by the first nonzero coefficient. It is real closed by the Newton–Puiseux theorem [2]. The series <span class="math inline">\(t\)</span> is positive and infinitesimal. For a series <span class="math inline">\(a\)</span>, let <span class="math inline">\(\operatorname{ord}(a)\)</span> denote its lowest exponent, with <span class="math inline">\(\operatorname{ord}(0)=+\infty\)</span>. For a polynomial over <span class="math inline">\(K\)</span>, use the minimum order of its finitely many coefficients.</p>
+<p>For finite sums of scalar or polynomial squares, <span class="math display">\[
+\operatorname{ord}\left(\sum_j a_j^2\right)=2\min_j\operatorname{ord}(a_j). \tag{4}
+\]</span> Indeed, the coefficient at the lowest possible order is a nonzero sum of squares over <span class="math inline">\(\mathbb R\)</span>, respectively over <span class="math inline">\(\mathbb R[x,y,z]\)</span>. Such a sum cannot cancel.</p>
+<p><strong>Lemma 3.</strong> For every integer <span class="math inline">\(m\ge1\)</span>, the polynomial <span class="math display">\[
+H_m=2x^m-y^m-z^m
+\]</span> is irreducible over <span class="math inline">\(\mathbb C\)</span>. If <span class="math inline">\(m\)</span> is even and a real polynomial <span class="math inline">\(q\)</span> vanishes on all real zeros of <span class="math inline">\(H_m\)</span>, then <span class="math inline">\(H_m\)</span> divides <span class="math inline">\(q\)</span>.</p>
+<p><strong>Proof.</strong> Choose <span class="math inline">\(\zeta\in\mathbb C\)</span> with <span class="math inline">\(\zeta^m=-1\)</span>. The prime <span class="math inline">\(y-\zeta z\)</span> divides <span class="math inline">\(y^m+z^m\)</span> exactly once. Eisenstein’s criterion in <span class="math inline">\(\mathbb C[y,z][x]\)</span>, followed by Gauss’s lemma, proves irreducibility.</p>
+<p>Divide <span class="math inline">\(q=H_mA+B\)</span> with <span class="math inline">\(\deg_xB&lt;m\)</span>. If <span class="math inline">\(B\ne0\)</span>, irreducibility gives coprimality in <span class="math inline">\(\mathbb R(y,z)[x]\)</span>. Clearing denominators in a Bézout identity yields <span class="math display">\[
+UH_m+VB=D(y,z),\qquad D\in\mathbb R[y,z]\setminus\{0\}.
+\]</span> For each real <span class="math inline">\(y,z&gt;0\)</span>, take <span class="math inline">\(x=((y^m+z^m)/2)^{1/m}&gt;0\)</span>. At this point <span class="math inline">\(H_m=q=B=0\)</span>, hence <span class="math inline">\(D(y,z)=0\)</span> on an open set. This is impossible for a nonzero polynomial. Therefore <span class="math inline">\(B=0\)</span>. <span class="math inline">\(\square\)</span></p>
+</section>
+<section id="failure-of-every-even-power-over-the-puiseux-field" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="failure-of-every-even-power-over-the-puiseux-field"><span class="header-section-number">4</span> Failure of every even power over the Puiseux field</h2>
+<p><strong>Proposition 4.</strong> For each integer <span class="math inline">\(r\ge1\)</span>, <span class="math display">\[
+F_t(x^{2r},y^{2r},z^{2r})\notin\operatorname{SOS}(K[x,y,z]).
+\]</span></p>
+<p><strong>Proof.</strong> Fix <span class="math inline">\(m=2r\)</span>, write <span class="math inline">\(H=H_m\)</span>, and set <span class="math inline">\(G_t=F_t(x^m,y^m,z^m)\)</span>. Equation (1) implies <span class="math display">\[
+G_t=4x^mH^2+tHA_m+O(t^2)
+\]</span> for a real polynomial <span class="math inline">\(A_m\)</span>. Suppose <span class="math inline">\(G_t=\sum_jQ_j^2\)</span> over <span class="math inline">\(K\)</span>. With a common denominator for the finitely many series coefficients, expand <span class="math display">\[
+Q_j=\sum_{\alpha\in(1/N)\mathbb Z}t^\alpha q_{j,\alpha}(x,y,z).
+\]</span> The exponents are bounded below. No boundedness of the roots as <span class="math inline">\(t\to0\)</span> is assumed.</p>
+<p>At any real point <span class="math inline">\(P\)</span> with <span class="math inline">\(H(P)=0\)</span>, we have <span class="math inline">\(\operatorname{ord}G_t(P)\ge2\)</span>. Equation (4) gives <span class="math inline">\(\operatorname{ord}Q_j(P)\ge1\)</span>, so <span class="math inline">\(q_{j,\alpha}(P)=0\)</span> for every <span class="math inline">\(\alpha&lt;1\)</span>. Lemma 3 therefore implies <span class="math display">\[
+H\mid q_{j,\alpha}\qquad(\alpha&lt;1). \tag{5}
+\]</span> On the other hand, restrict to <span class="math inline">\(x=0\)</span>. By (2), <span class="math display">\[
+G_t(0,y,z)=tE(y,z)+O(t^2),\qquad
+E=2(y^m-z^m)^2(y^m+z^m)\ne0.
+\]</span> The polynomial order is exactly one. Equation (4) gives <span class="math inline">\(\operatorname{ord}Q_j(0,y,z)\ge1/2\)</span>. Comparing the coefficient of <span class="math inline">\(t\)</span> gives <span class="math display">\[
+E=\sum_jq_{j,1/2}(0,y,z)^2. \tag{6}
+\]</span> Enlarge the common exponent denominator if needed; a missing coefficient contributes zero. There are no contributions from smaller exponents on this plane.</p>
+<p>By (5), every root on the right of (6) is divisible by <span class="math inline">\(H(0,y,z)=-(y^m+z^m)\)</span>. Thus <span class="math inline">\((y^m+z^m)^2\)</span> divides <span class="math inline">\(E\)</span>. But <span class="math inline">\(y^m+z^m\)</span> and <span class="math inline">\(y^m-z^m\)</span> are coprime: a common divisor would divide both <span class="math inline">\(2y^m\)</span> and <span class="math inline">\(2z^m\)</span>. The polynomial <span class="math inline">\(E\)</span> has only one factor <span class="math inline">\(y^m+z^m\)</span>, a contradiction. <span class="math inline">\(\square\)</span></p>
+</section>
+<section id="nonrepresentability-and-real-parameter-intervals" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="nonrepresentability-and-real-parameter-intervals"><span class="header-section-number">5</span> Nonrepresentability and real parameter intervals</h2>
+<p><strong>Proof of Theorem 1.</strong> Lemma 2 shows that <span class="math inline">\(F_t\)</span> is copositive over <span class="math inline">\(K\)</span>. Hence <span class="math inline">\(p(x,y,z)=F_t(x^2,y^2,z^2)\)</span> belongs to the nonnegative cone with support <span class="math inline">\(2S_3\)</span> over that real closed field. Proposition 4 excludes an SOS representation of <span class="math inline">\(p(x^d,y^d,z^d)\)</span> for every integer <span class="math inline">\(d\ge1\)</span>. The necessary condition in [1, Theorem 3.15] therefore fails, and <span class="math inline">\(\mathcal C_{3,3}\)</span> is not a spectrahedral shadow.</p>
+<p>If a uniform real exponent <span class="math inline">\(r\)</span> worked for all copositive cubics, a positive semidefinite Gram matrix for <span class="math inline">\(f(x^{2r},y^{2r},z^{2r})\)</span>, with linear coefficient matching, would give a finite semidefinite lift of <span class="math inline">\(\mathcal C_{3,3}\)</span>. This contradicts the preceding conclusion. <span class="math inline">\(\square\)</span></p>
+<p><strong>Corollary 5.</strong> For every integer <span class="math inline">\(r\ge1\)</span>, there exists <span class="math inline">\(\delta_r&gt;0\)</span> such that <span class="math display">\[
+0&lt;t&lt;\delta_r\quad\Longrightarrow\quad
+F_t(x^{2r},y^{2r},z^{2r})\notin\operatorname{SOS}(\mathbb R[x,y,z]).
+\]</span></p>
+<p><strong>Proof.</strong> For fixed <span class="math inline">\(r\)</span>, SOS membership is a first-order condition in <span class="math inline">\(t\)</span>: use a Gram matrix on the degree-<span class="math inline">\(3r\)</span> monomials, impose positive semidefiniteness by principal minors, and match coefficients. Homogeneous roots suffice because lowest- and highest-degree squares cannot cancel. The set of positive SOS parameters is therefore semialgebraic.</p>
+<p>If it accumulated at zero, its one-dimensional semialgebraic structure would give an interval <span class="math inline">\((0,\delta)\)</span> of SOS parameters. Real-closed-field transfer would make the same assertion true over <span class="math inline">\(K\)</span>. Its infinitesimal <span class="math inline">\(t\)</span> belongs to that interval, contradicting Proposition 4. <span class="math inline">\(\square\)</span></p>
+<p><strong>Corollary 6.</strong> The cone of copositive homogeneous cubics in <span class="math inline">\(n\)</span> variables is not a spectrahedral shadow for every <span class="math inline">\(n\ge3\)</span>.</p>
+<p><strong>Proof.</strong> The section of cubics depending only on the first three variables is <span class="math inline">\(\mathcal C_{3,3}\)</span>. Linear sections preserve spectrahedral-shadow representability. <span class="math inline">\(\square\)</span></p>
+<p>The same conclusion holds for nonsymmetric order-three tensors: copositivity depends only on symmetrization, and the symmetric tensors form a linear section.</p>
+</section>
+<section id="scope-of-the-obstruction" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="scope-of-the-obstruction"><span class="header-section-number">6</span> Scope of the obstruction</h2>
+<p>The real-parameter conclusion has quantifiers <span class="math inline">\(\forall r\,\exists\delta_r\,\forall t\in(0,\delta_r)\)</span>. No explicit bound on <span class="math inline">\(\delta_r\)</span> is obtained. The argument does not assert the existence of one positive real parameter that defeats every exponent. In particular, it does not decide whether each individual real copositive cubic eventually becomes SOS under some even-power substitution.</p>
+<p>There is also no conflict with semidefinite descriptions of special faces. Each <span class="math inline">\(F_t\)</span> has a stationary zero at <span class="math inline">\((1,1,1)\)</span>. For cubics with this prescribed zero, orthant nonnegativity reduces, by the line argument in Lemma 2, to nonnegativity of the three binary edge cubics. Those edge conditions have finite semidefinite representations. The BKT criterion concerns the full cone with a specified monomial support; it does not impose the same power-substitution representation on every face.</p>
+</section>
+<section id="references" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="references"><span class="header-section-number">7</span> References</h2>
+<ol type="1">
+<li>M. Bodirsky, M. Kummer, and A. Thom, “Spectrahedral shadows and completely positive maps on real closed fields,” <em>J. Eur. Math. Soc.</em> <strong>28</strong> (2026), 2233–2259. Theorem 3.15 and Remarks 3.16–3.17. <a href="https://doi.org/10.4171/JEMS/1509">doi:10.4171/JEMS/1509</a>.</li>
+<li>S. Basu, R. Pollack, and M.-F. Roy, <em>Algorithms in Real Algebraic Geometry</em>, second edition, Springer, 2006. Theorem 2.91.</li>
+</ol>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -181,7 +296,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       toggleBodyColorMode(bsSheetEl);
     }
   }
-  toggleBodyColorPrimary();  
+  toggleBodyColorPrimary();
   const disableStylesheet = (stylesheets) => {
     for (let i=0; i < stylesheets.length; i++) {
       const stylesheet = stylesheets[i];
@@ -227,7 +342,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       const toggle = toggles[i];
       if (toggle) {
         if (alternate) {
-          toggle.classList.add("alternate");     
+          toggle.classList.add("alternate");
         } else {
           toggle.classList.remove("alternate");
         }
@@ -241,13 +356,13 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       setTimeout(() => {
         window.scrollTo(0, 0);
         manageTransitions("body", true);
-      }, 40);  
+      }, 40);
     }
   }
-  const isFileUrl = () => { 
+  const isFileUrl = () => {
     return window.location.protocol === 'file:';
   }
-  const hasAlternateSentinel = () => {  
+  const hasAlternateSentinel = () => {
     let styleSentinel = getColorSchemeSentinel();
     if (styleSentinel !== null) {
       return styleSentinel === "alternate";
@@ -274,7 +389,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   let localAlternateSentinel = 'default';
   // Dark / light mode switch
   window.quartoToggleColorScheme = () => {
-    // Read the current dark / light value 
+    // Read the current dark / light value
     let toAlternate = !hasAlternateSentinel();
     toggleColorMode(toAlternate);
     setStyleSentinel(toAlternate);
@@ -323,11 +438,11 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       button.setAttribute("data-bs-toggle", "tooltip");
       button.setAttribute("data-bs-placement", "left");
       button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
+      tooltip = new bootstrap.Tooltip(button,
+        { trigger: "manual",
           customClass: "code-copy-button-tooltip",
           offset: [0, -8]});
-      tooltip.show();    
+      tooltip.show();
     }
     setTimeout(function() {
       if (tooltip) {
@@ -357,7 +472,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       theme: 'quarto',
       placement: 'bottom-start'
     };
-    window.tippy(el, config); 
+    window.tippy(el, config);
   }
   const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
   for (var i=0; i<noterefs.length; i++) {

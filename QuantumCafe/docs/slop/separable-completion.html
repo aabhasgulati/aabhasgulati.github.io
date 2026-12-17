@@ -9,7 +9,7 @@
 <meta name="dcterms.date" content="2026-11-22">
 <meta name="description" content="When does partial data, all of whose fully specified pieces are separable, always have a separable completion?">
 
-<title>Aabhas Gulati - Completion problems for separable quantum states: graph-theoretic characterizations</title>
+<title>Aabhas Gulati - Completion problems for separable quantum states</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -56,11 +56,11 @@ ul.task-list li input[type="checkbox"] {
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <link rel="stylesheet" href="../styles.css">
-<meta property="og:title" content="Aabhas Gulati - Completion problems for separable quantum states: graph-theoretic characterizations">
+<meta property="og:title" content="Aabhas Gulati - Completion problems for separable quantum states">
 <meta property="og:description" content="When does partial data, all of whose fully specified pieces are separable, always have a separable completion?">
 <meta property="og:image" content="https://aabhasgulati.github.io/profile.webp">
 <meta property="og:site-name" content="Aabhas Gulati">
-<meta name="twitter:title" content="Aabhas Gulati - Completion problems for separable quantum states: graph-theoretic characterizations">
+<meta name="twitter:title" content="Aabhas Gulati - Completion problems for separable quantum states">
 <meta name="twitter:description" content="When does partial data, all of whose fully specified pieces are separable, always have a separable completion?">
 <meta name="twitter:image" content="https://aabhasgulati.github.io/profile.webp">
 <meta name="twitter:card" content="summary">
@@ -85,27 +85,27 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="../index.html">
  <span class="menu-text">Home</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../research.html">
  <span class="menu-text">Research</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../talks.html">
  <span class="menu-text">Talks</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../AabhasGulati_CV.pdf">
  <span class="menu-text">CV</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../blog.html">
  <span class="menu-text">Musings</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../slop.html">
  <span class="menu-text">Undigested Slop</span></a>
-  </li>  
+  </li>
 </ul>
               <div class="quarto-toggle-container">
                   <a href="" class="quarto-color-scheme-toggle nav-link" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
@@ -118,13 +118,15 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
 <!-- main -->
 <main class="content column-page" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Completion problems for separable quantum states: graph-theoretic characterizations</h1>
+<h1 class="title">Completion problems for separable quantum states</h1>
+<p class="subtitle lead">AI-assisted research draft · revised 17 December 2026</p>
 </div>
 
 <div>
@@ -136,29 +138,288 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-title-meta">
 
-    
+
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">22 November 2026</p>
     </div>
   </div>
-  
-    
+
+
   </div>
-  
+
+<div>
+  <div class="abstract">
+    <div class="abstract-title">Abstract</div>
+    We study three completion problems for separable quantum states: extending reduced states on overlapping sets of parties, completing principal compressions on rectangles of a product basis, and completing pairwise completely positive pairs in the diagonal-unitary-invariant sector. For reduced states, universal extension is possible exactly for acyclic marginal hypergraphs whose repeated parties are classical. For rectangular compressions, we prove exact criteria for two rectangles, linear families, and strong-product graph patterns, together with a general constructive sufficient condition. For pairwise completely positive pairs, the completable graphs are exactly the block graphs; the PPT analogue instead requires chordality. The general rectangle characterization remains a conjecture.
+  </div>
+</div>
 
 </header>
+<nav id="TOC" role="doc-toc">
+    <h2 id="toc-title">Contents</h2>
 
+  <ul>
+  <li><a href="#introduction-and-organization" id="toc-introduction-and-organization"><span class="toc-section-number">1</span>  Introduction and organization</a></li>
+  <li><a href="#conventions" id="toc-conventions"><span class="toc-section-number">2</span>  Conventions</a></li>
+  <li><a href="#reduced-states-classical-separators-are-necessary" id="toc-reduced-states-classical-separators-are-necessary"><span class="toc-section-number">3</span>  Reduced states: classical separators are necessary</a></li>
+  <li><a href="#rectangular-compressions-and-three-gluing-lemmas" id="toc-rectangular-compressions-and-three-gluing-lemmas"><span class="toc-section-number">4</span>  Rectangular compressions and three gluing lemmas</a></li>
+  <li><a href="#two-obstructions-and-the-two-rectangle-theorem" id="toc-two-obstructions-and-the-two-rectangle-theorem"><span class="toc-section-number">5</span>  Two obstructions and the two-rectangle theorem</a></li>
+  <li><a href="#linear-families-and-product-patterns" id="toc-linear-families-and-product-patterns"><span class="toc-section-number">6</span>  Linear families and product patterns</a></li>
+  <li><a href="#general-gluing-orders-and-their-limitation" id="toc-general-gluing-orders-and-their-limitation"><span class="toc-section-number">7</span>  General gluing orders and their limitation</a></li>
+  <li><a href="#diagonal-unitary-invariant-states" id="toc-diagonal-unitary-invariant-states"><span class="toc-section-number">8</span>  Diagonal-unitary-invariant states</a></li>
+  <li><a href="#sparse-witnesses-and-duality" id="toc-sparse-witnesses-and-duality"><span class="toc-section-number">9</span>  Sparse witnesses and duality</a></li>
+  <li><a href="#evidence-and-open-problems" id="toc-evidence-and-open-problems"><span class="toc-section-number">10</span>  Evidence and open problems</a></li>
+  <li><a href="#references" id="toc-references"><span class="toc-section-number">11</span>  References</a></li>
+  </ul>
+</nav>
 <div class="slop-note">
-<p>22 November 2026 · Written by <strong>Claude</strong>, not by me.</p>
+<p>22 November 2026 · AI source: <strong>Claude</strong>. Edited for exposition and proof structure. Status: <em>Edited research draft; not peer reviewed</em>.</p>
+<p>Revised: 2026-12-17.</p>
+<p><a href="separable-completion.pdf" class="pill">Download manuscript PDF</a> <a href="tex/separable-completion.tex">LaTeX source</a> · <a href="originals/separable-completion.pdf">Original PDF</a></p>
 </div>
-<p>The positive semidefinite completion problem is governed by chordal graphs (Grone–Johnson–Sá–Wolkowicz) and the completely positive one by block graphs (Drew–Johnson). These notes ask the same question for the cone of separable states, in three formulations: gluing reduced states along a hypergraph of parties, completing a density matrix specified on “rectangles” <span class="math inline">\(\mathbb{C}^I \otimes \mathbb{C}^J\)</span> of a product basis, and the diagonal-unitary-invariant sector.</p>
-<p>The answers are complete in the first and third formulations and for several classes in the second; for general rectangle families there is a sufficient condition, conjectured to be necessary and checked numerically on small grids. The common message: the role of a <em>vertex</em> in the Drew–Johnson theorem is played by a single cell <span class="math inline">\((i,k)\)</span> of the product basis.</p>
-<p><a href="separable-completion.pdf" class="pill" target="_blank">Read the PDF (16 pages)</a></p>
-<object class="pdf-embed" data="separable-completion.pdf" type="application/pdf"></object>
+<section id="introduction-and-organization" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="introduction-and-organization"><span class="header-section-number">1</span> Introduction and organization</h2>
+<p>Classical matrix completion asks when every locally admissible partial matrix has a global completion in a specified cone. Positive semidefinite completion is governed by chordal graphs [1], while completely positive completion is governed by block graphs [2]. For separable quantum states, the answer depends on what the partial data represent.</p>
+<p>Navascués, Baccari, and Acín [7] study the entanglement marginal problem through convergent semidefinite hierarchies. Here the question is structural: which patterns allow every locally consistent admissible datum to extend? The witness formulation also connects with sparse positive semidefinite decompositions [8].</p>
+<p>This paper distinguishes three settings. Reduced states are related by partial trace; rectangular principal compressions are related by restriction to local coordinate subspaces; diagonal-unitary-invariant states are represented by a pair of matrices. These operations produce different completion problems and different graph criteria.</p>
+<p>The main results are as follows.</p>
+<table class="table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Data</th>
+<th>Exact criterion for universal completion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reduced states with classical and quantum parties</td>
+<td>Acyclic hypergraph; each quantum party appears at most once</td>
+</tr>
+<tr class="even">
+<td>Two rectangular compressions</td>
+<td>Disjoint; one shared cell; or an allowed one-dimensional overlap</td>
+</tr>
+<tr class="odd">
+<td>Rectangles sharing at most one cell pairwise</td>
+<td>Forests in both row and column incidence graphs, plus the box condition</td>
+</tr>
+<tr class="even">
+<td>Strong-product graph pattern</td>
+<td>Both factors cluster graphs; or one edgeless and the other chordal</td>
+</tr>
+<tr class="odd">
+<td>Pairwise completely positive pairs</td>
+<td>Block graphs</td>
+</tr>
+<tr class="even">
+<td>PPT pairs in the same invariant sector</td>
+<td>Chordal graphs</td>
+</tr>
+</tbody>
+</table>
+<p>For arbitrary rectangle families, an explicit gluing order gives a sufficient condition. Necessity remains open. Numerical evidence reported in the source notes is not used as a proof of that conjecture.</p>
+</section>
+<section id="conventions" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="conventions"><span class="header-section-number">2</span> Conventions</h2>
+<p>All spaces are finite-dimensional and complex unless stated otherwise. States are positive semidefinite and may be unnormalized; trace-one normalization is imposed only when needed. The separable cone is <span class="math display">\[
+\operatorname{SEP}_{m,n}
+=\operatorname{cone}\{(x\otimes y)(x\otimes y)^*:x\in\mathbb C^m,y\in\mathbb C^n\}.
+\]</span> A <em>cell</em> is an index <span class="math inline">\((i,k)\)</span> of the product basis. A <em>rectangle</em> is <span class="math inline">\(R=I\times J\)</span>, with both factors nonempty. It is <em>thin</em> if one factor is a singleton. For a state <span class="math inline">\(\rho\)</span>, <span class="math inline">\(\rho[R]\)</span> denotes its principal compression to <span class="math inline">\(\mathbb C^I\otimes\mathbb C^J\)</span>. On a thin rectangle, separability is simply positive semidefiniteness.</p>
+<p>We use that rectangular compression, zero-padding, partial trace, and local dephasing preserve separability. We also use the range property: if <span class="math inline">\(\rho=\sum_cv_cv_c^*\)</span>, then every <span class="math inline">\(v_c\)</span> lies in <span class="math inline">\(\operatorname{ran}\rho\)</span>. It follows by evaluating the identity on <span class="math inline">\(\ker\rho\)</span>.</p>
+<p>A hypergraph is <em>reduced</em> if no edge contains another, <em>conformal</em> if every clique of its primal graph lies in an edge, and <em>acyclic</em> if it is conformal with chordal primal graph. Equivalently, it admits a running-intersection order: each new edge meets the union of earlier edges inside a single earlier edge [4]. A <em>block graph</em> is a chordal graph whose maximal cliques meet pairwise in at most one vertex. A <em>cluster graph</em> is a disjoint union of cliques.</p>
+</section>
+<section id="reduced-states-classical-separators-are-necessary" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="reduced-states-classical-separators-are-necessary"><span class="header-section-number">3</span> Reduced states: classical separators are necessary</h2>
+<p>Let <span class="math inline">\(V=C\sqcup Q\)</span> be a set of parties, each of dimension at least two, with a chosen basis. Parties in <span class="math inline">\(C\)</span> are required to be classical, meaning that the states are unchanged by local dephasing in those bases. Let <span class="math inline">\(\mathcal H\)</span> be a reduced hypergraph on <span class="math inline">\(V\)</span>. A locally consistent family <span class="math inline">\((\rho_e)_{e\in\mathcal H}\)</span> has equal reduced states on every overlap, including equal traces.</p>
+<p><strong>Theorem 1.</strong> The following statements are equivalent:</p>
+<ol type="1">
+<li>Every locally consistent family has a global state extension.</li>
+<li>Every such family of fully separable states has a fully separable extension.</li>
+<li>Every such family of fully separable states has a state extension.</li>
+<li><span class="math inline">\(\mathcal H\)</span> is acyclic and every quantum party belongs to at most one edge.</li>
+</ol>
+<p><strong>Proof.</strong> Assume condition 4 and choose a running-intersection order. Every separator <span class="math inline">\(S\)</span> consists of classical parties. If a previously constructed state and the next marginal have decompositions <span class="math display">\[
+\tau=\sum_b|b\rangle\langle b|\otimes\alpha_b,\qquad
+\rho=\sum_b|b\rangle\langle b|\otimes\gamma_b,
+\quad\operatorname{Tr}\alpha_b=\operatorname{Tr}\gamma_b=\pi(b),
+\]</span> then <span class="math display">\[
+\widehat\tau=\sum_{\pi(b)&gt;0}\pi(b)^{-1}|b\rangle\langle b|
+\otimes\alpha_b\otimes\gamma_b \tag{1}
+\]</span> has both required reductions. Zero-weight blocks vanish. Induction constructs the extension. Conditioning on classical coordinates preserves full separability, so (1) also constructs a fully separable extension when all data are fully separable. The common zero-trace case gives the zero state.</p>
+<p>Conversely, universal extension even for diagonal states requires acyclicity by the classical marginal theorem of Vorob’ev [3,4]. Suppose the hypergraph is acyclic but a quantum party <span class="math inline">\(B\)</span> lies in two distinct edges <span class="math inline">\(e,f\)</span>. There are <span class="math inline">\(a\in e\setminus f\)</span> and <span class="math inline">\(c\in f\setminus e\)</span> not adjacent in the primal graph: otherwise <span class="math inline">\(e\cup f\)</span> would be a clique contained in an edge, contradicting reducedness and conformality.</p>
+<p>On qubit subspaces define <span class="math display">\[
+\omega_{aB}=\tfrac12(|00\rangle\langle00|+|11\rangle\langle11|),
+\]</span> <span class="math display">\[
+\omega_{Bc}=\tfrac12(|+\rangle\langle+|\otimes|0\rangle\langle0|
++|-\rangle\langle-|\otimes|1\rangle\langle1|).
+\]</span> Both are separable and have <span class="math inline">\(B\)</span> marginal <span class="math inline">\(I/2\)</span>. They have no common state extension. Indeed, the first reduction forces support on <span class="math inline">\(\operatorname{span}\{|00\rangle,|11\rangle\}\)</span> on <span class="math inline">\(aB\)</span>. Tracing out <span class="math inline">\(a\)</span> would make the <span class="math inline">\(Bc\)</span> reduction block diagonal in the computational basis of <span class="math inline">\(B\)</span>, whereas the displayed <span class="math inline">\(\omega_{Bc}\)</span> has off-diagonal block <span class="math inline">\(Z/4\ne0\)</span>.</p>
+<p>No hyperedge contains both <span class="math inline">\(a,c\)</span>. Assign to every edge the corresponding reduction of these consistent pair and singleton data on <span class="math inline">\(\{a,B,c\}\)</span>, tensoring pure zero states on other parties. This gives a locally consistent fully separable family, classical except possibly at <span class="math inline">\(B\)</span>, with no extension. Thus statement 3 forces condition 4. The remaining implications are immediate. <span class="math inline">\(\square\)</span></p>
+<p>When every party is quantum, universal extension therefore requires disjoint hyperedges. The counterexamples have no positive extension at all, so the same criterion holds for classes between fully separable states and all states, including PPT states.</p>
+</section>
+<section id="rectangular-compressions-and-three-gluing-lemmas" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="rectangular-compressions-and-three-gluing-lemmas"><span class="header-section-number">4</span> Rectangular compressions and three gluing lemmas</h2>
+<p>A <em>rectangle family</em> <span class="math inline">\(\mathcal R\)</span> is a finite collection of rectangles, none containing another. Its partial data consist of <span class="math inline">\(\sigma_R\in\operatorname{SEP}(R)\)</span> agreeing on all nonempty intersections. The family is <em>completable</em> if every such datum has <span class="math inline">\(\rho\in\operatorname{SEP}_{m,n}\)</span> with <span class="math inline">\(\rho[R]=\sigma_R\)</span>.</p>
+<p>Cells outside all rectangles have unspecified diagonal entries. This convention matters: completing an L-shaped family may require a positive diagonal at the missing corner.</p>
+<p><strong>Lemma 2 (restriction).</strong> Completability passes to a subgrid after replacing the restricted rectangles by their nonempty inclusion-maximal members.</p>
+<p><strong>Proof.</strong> Extend data from the subgrid to each original rectangle by zero-padding its specified restriction. Consistency makes this independent of the containing maximal restricted rectangle. Restrict any completion back to the subgrid. <span class="math inline">\(\square\)</span></p>
+<p><strong>Lemma 3 (gluing).</strong> Let <span class="math inline">\(B=P\times Q\)</span>, <span class="math inline">\(R=I\times J\)</span>, and suppose <span class="math inline">\(\rho'\in\operatorname{SEP}(B)\)</span> and <span class="math inline">\(\sigma\in\operatorname{SEP}(R)\)</span> agree on <span class="math inline">\(O=B\cap R\)</span>. They have a common separable extension if:</p>
+<ol type="1">
+<li><span class="math inline">\(O\)</span> is empty;</li>
+<li><span class="math inline">\(O\)</span> is one cell;</li>
+<li><span class="math inline">\(O\)</span> lies in a line containing all of <span class="math inline">\(B\)</span> or all of <span class="math inline">\(R\)</span>.</li>
+</ol>
+<p><strong>Proof.</strong> For empty overlap, add the zero-padded states. For a single cell <span class="math inline">\((i,k)\)</span>, write <span class="math display">\[
+\rho'=\sum_a(x_a\otimes y_a)(x_a\otimes y_a)^*,\qquad
+\sigma=\sum_b(u_b\otimes z_b)(u_b\otimes z_b)^*.
+\]</span> Let <span class="math inline">\(\alpha\)</span> be their common diagonal value at that cell. If <span class="math inline">\(\alpha=0\)</span>, zero-padding and adding again works. Otherwise define vectors on the unions of the local index sets by <span class="math display">\[
+x_{ab}(j)=\begin{cases}u_b(i)x_a(j),&amp;j\in P,\\x_a(i)u_b(j),&amp;j\in I,\end{cases}
+\]</span> <span class="math display">\[
+y_{ab}(\ell)=\begin{cases}z_b(k)y_a(\ell),&amp;\ell\in Q,\\y_a(k)z_b(\ell),&amp;\ell\in J.\end{cases}
+\]</span> The prescriptions agree on the overlaps. The state <span class="math display">\[
+\rho=\alpha^{-1}\sum_{a,b}(x_{ab}\otimes y_{ab})(x_{ab}\otimes y_{ab})^* \tag{2}
+\]</span> restricts to <span class="math inline">\(\rho'\)</span> and <span class="math inline">\(\sigma\)</span>, because the squared overlap coefficients sum to <span class="math inline">\(\alpha\)</span> on both sides.</p>
+<p>For the line case, suppose <span class="math inline">\(R=\{i\}\times J\)</span>. The <span class="math inline">\(i\)</span>th diagonal block <span class="math inline">\(T=\sum_a|x_a(i)|^2y_ay_a^*\)</span> of <span class="math inline">\(\rho'\)</span> agrees with the PSD matrix <span class="math inline">\(\sigma\)</span> on <span class="math inline">\(Q\cap J\)</span>. Two overlapping PSD blocks have a common PSD extension <span class="math inline">\(G\)</span> by [1]. Relative to new columns and old columns, it has the form <span class="math display">\[
+G=\begin{pmatrix}LTL^*+N&amp;LT\\TL^*&amp;T\end{pmatrix},\qquad N\succeq0.
+\]</span> This follows from the Schur-complement range condition, including singular <span class="math inline">\(T\)</span>. Replace each <span class="math inline">\(y_a\)</span> by <span class="math inline">\(\widehat y_a=(Ly_a,y_a)\)</span> and add <span class="math inline">\(e_ie_i^*\otimes(N\oplus0)\)</span>. The resulting separable state has the two required restrictions. The other orientations follow by symmetry. <span class="math inline">\(\square\)</span></p>
+<p>Let <span class="math inline">\(\Gamma(\mathcal R)\)</span> be the intersection graph of rectangles. For a collection <span class="math inline">\(\mathcal K\)</span>, put <span class="math display">\[
+\operatorname{box}(\mathcal K)=
+\left(\bigcup_{R\in\mathcal K}I_R\right)\times
+\left(\bigcup_{R\in\mathcal K}J_R\right).
+\]</span></p>
+<p><strong>Lemma 4 (rigidity).</strong> Suppose <span class="math inline">\(\Gamma(\mathcal K)\)</span> is connected and its data are consistent rank-one product projectors <span class="math inline">\((p_R\otimes q_R)(p_R\otimes q_R)^*\)</span> with no zero local entries. In any separable completion, each product summand is either zero on every rectangle or nonzero on every rectangle, with local restrictions proportional to <span class="math inline">\(p_R,q_R\)</span>. At least one summand has the second property. Consequently the completion has positive diagonal throughout <span class="math inline">\(\operatorname{box}(\mathcal K)\)</span>.</p>
+<p><strong>Proof.</strong> The range property forces each restricted product vector into the corresponding one-dimensional product span. If it is nonzero on one rectangle, it is nonzero at every cell there, hence on each intersecting rectangle. Connectivity propagates this property. A nonzero datum requires such a summand, whose two local vectors have no zeros on the unions of rows and columns. <span class="math inline">\(\square\)</span></p>
+<p><strong>Theorem 5 (component reduction).</strong> A family is completable exactly when every connected component is completable and the following <em>box condition</em> holds: the box of one component contains no cell of a rectangle in another component.</p>
+<p><strong>Proof.</strong> To force the box condition, assign all-ones product projectors on one component and zero data on all others. Lemma 4 forces positive diagonal on its box. Necessity for individual components follows by extending their data by zero. Conversely, complete each component inside its box, zero-pad, and add. The box condition prevents any summand from changing another component’s specified data. <span class="math inline">\(\square\)</span></p>
+</section>
+<section id="two-obstructions-and-the-two-rectangle-theorem" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="two-obstructions-and-the-two-rectangle-theorem"><span class="header-section-number">5</span> Two obstructions and the two-rectangle theorem</h2>
+<p>Write <span class="math inline">\(X=\bigl(\begin{smallmatrix}0&amp;1\\1&amp;0\end{smallmatrix}\bigr)\)</span> and <span class="math inline">\(Z=\operatorname{diag}(1,-1)\)</span>.</p>
+<p><strong>Proposition 6 (path times edge).</strong> The two rectangles <span class="math inline">\(\{1,2\}\times\{1,2\}\)</span> and <span class="math inline">\(\{2,3\}\times\{1,2\}\)</span> are not universally completable, even for PPT completions.</p>
+<p><strong>Proof.</strong> Prescribe, in row-block form, <span class="math display">\[
+\sigma_1=\tfrac12\begin{pmatrix}I&amp;Z\\Z&amp;I\end{pmatrix},\qquad
+\sigma_2=\tfrac12\begin{pmatrix}I&amp;X\\X&amp;I\end{pmatrix}.
+\]</span> Both are separable by using the eigenvectors of <span class="math inline">\(Z\)</span> and <span class="math inline">\(X\)</span>, respectively. A PSD completion has form <span class="math display">\[
+\tfrac12\begin{pmatrix}I&amp;Z&amp;C\\Z&amp;I&amp;X\\C^*&amp;X&amp;I\end{pmatrix}.
+\]</span> The Schur complement of the middle block is <span class="math inline">\(\tfrac12\bigl(\begin{smallmatrix}0&amp;C-ZX\\C^*-XZ&amp;0\end{smallmatrix}\bigr)\)</span>, so positivity forces <span class="math inline">\(C=ZX\)</span>. The resulting matrix is PSD, since it is the Gram matrix of the blocks <span class="math inline">\(Z,I,X\)</span>. Partial transpose changes <span class="math inline">\(C\)</span> to <span class="math inline">\(XZ\)</span>, yielding the same Schur complement with nonzero off-diagonal block <span class="math inline">\(XZ-ZX\)</span>. Hence the unique PSD completion is not PPT. <span class="math inline">\(\square\)</span></p>
+<p><strong>Proposition 7 (cross).</strong> The rectangles <span class="math inline">\(R_1=\{1,2\}\times\{1,2,3\}\)</span> and <span class="math inline">\(R_2=\{1,2,3\}\times\{1,2\}\)</span> are not universally separably completable.</p>
+<p><strong>Proof.</strong> For <span class="math inline">\(a=0,1,2\)</span>, put <span class="math display">\[
+t_a=(\cos(a\pi/3),\sin(a\pi/3))^\top,\qquad
+t'_a=(-\sin(a\pi/3),\cos(a\pi/3))^\top.
+\]</span> The six directions are pairwise nonparallel, and <span class="math display">\[
+\sum_a(t_at_a^\top)^{\otimes2}=\sum_a(t'_a(t'_a)^\top)^{\otimes2}.
+\]</span> Let <span class="math inline">\(y_a=(t_a,\eta_a)\)</span>, <span class="math inline">\(u_a=(t'_a,\eta_a)\)</span> with <span class="math inline">\((\eta_0,\eta_1,\eta_2)=(1,0,0)\)</span>. Both triples are linearly independent. The states <span class="math display">\[
+\sigma_1=\sum_a t_at_a^\top\otimes y_ay_a^\top,\qquad
+\sigma_2=\sum_a u_au_a^\top\otimes t'_a(t'_a)^\top
+\]</span> agree on the central <span class="math inline">\(2\times2\)</span> rectangle.</p>
+<p>The only product vectors in <span class="math inline">\(\operatorname{ran}\sigma_1\)</span> are multiples of <span class="math inline">\(t_a\otimes y_a\)</span>. Indeed, a linear combination has coefficient matrix <span class="math inline">\([t_0\ t_1\ t_2]\operatorname{diag}(c)[y_0\ y_1\ y_2]^\top\)</span>, whose rank is one only when exactly one <span class="math inline">\(c_a\)</span> is nonzero. The analogous statement holds for <span class="math inline">\(\sigma_2\)</span>. Any product summand of a completion that is nonzero on the overlap would therefore restrict both to a multiple of <span class="math inline">\(t_a\otimes t_a\)</span> and to a multiple of <span class="math inline">\(t'_b\otimes t'_b\)</span>. This is impossible. All summands would vanish on a nonzero overlap datum. <span class="math inline">\(\square\)</span></p>
+<p><strong>Theorem 8 (two rectangles).</strong> Two nonnested rectangles are completable exactly in the three cases of Lemma 3.</p>
+<p><strong>Proof.</strong> Sufficiency is Lemma 3. For necessity, if the overlap is one row with at least two columns and neither rectangle is thin in that row, choose one private row from each rectangle and two overlap columns. Restriction gives Proposition 6. The transposed case is identical. If the overlap has at least two rows and two columns, private rows on both sides, or private columns on both sides, again give Proposition 6. Otherwise nonnesting supplies a private row on one side and a private column on the other; two common rows and columns then give the cross of Proposition 7. Lemma 2 transfers each obstruction. <span class="math inline">\(\square\)</span></p>
+</section>
+<section id="linear-families-and-product-patterns" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="linear-families-and-product-patterns"><span class="header-section-number">6</span> Linear families and product patterns</h2>
+<p>A rectangle family is <em>linear</em> if any two rectangles share at most one cell. For a component <span class="math inline">\(\mathcal K\)</span>, let <span class="math inline">\(\operatorname{Inc}_X(\mathcal K)\)</span> be the bipartite graph between its rows and rectangles, with <span class="math inline">\(i\sim R\)</span> when <span class="math inline">\(i\in I_R\)</span>. Define <span class="math inline">\(\operatorname{Inc}_Y\)</span> using columns.</p>
+<p><strong>Theorem 9 (linear families).</strong> A linear family is completable exactly when the box condition holds and both incidence graphs of each component are forests.</p>
+<p><strong>Proof.</strong> By Theorem 5, treat one component. If its row incidence graph has a cycle <span class="math inline">\(i_1,R_1,i_2,R_2,\ldots,i_r,R_r,i_1\)</span>, assign rank-one data with all local entries equal to one except <span class="math inline">\(p_{R_1}(i_1)=-1\)</span>. Single-cell overlaps still have common diagonal one. Lemma 4 would supply a product vector satisfying all local ratios, but <span class="math display">\[
+\prod_{j=1}^r\frac{x(i_j)}{x(i_{j+1})}
+=\prod_{j=1}^r\frac{p_{R_j}(i_j)}{p_{R_j}(i_{j+1})}=-1,
+\]</span> whereas the left side telescopes to one. The column case is the same.</p>
+<p>Conversely, order the rectangles so that each prefix is connected. If a new rectangle meets an earlier one at <span class="math inline">\((i,k)\)</span>, it can have no second row in the earlier bounding box: a path through earlier rectangles would join the two rows in the row incidence graph, and the new rectangle would close a cycle. The column argument is identical. Its intersection with the earlier box is therefore exactly <span class="math inline">\((i,k)\)</span>. Repeated use of Lemma 3 constructs a completion. <span class="math inline">\(\square\)</span></p>
+<p>For graphs <span class="math inline">\(G_A,G_B\)</span>, the maximal cliques of the strong product <span class="math inline">\(G_A\boxtimes G_B\)</span> are products of maximal cliques. Use these rectangles as the specified family.</p>
+<p><strong>Theorem 10 (product patterns).</strong> Universal separable completion holds exactly when both factors are cluster graphs, or one factor is edgeless and the other chordal. The same criterion holds for universal PPT completion.</p>
+<p><strong>Proof.</strong> For two cluster graphs the specified rectangles are disjoint Cartesian blocks, so their direct sum completes the data. If <span class="math inline">\(G_A\)</span> is edgeless and <span class="math inline">\(G_B\)</span> chordal, complete each row’s partial PSD matrix by [1], obtaining <span class="math inline">\(\sum_ie_ie_i^*\otimes G_i\)</span>.</p>
+<p>If one graph has an induced three-vertex path and the other an edge, restriction gives Proposition 6. Thus, whenever both graphs have edges, both must be cluster graphs. If one is edgeless, a nonchordal other factor gives a PSD obstruction within one row. The same data obstruct PPT completion; in the admissible cases the constructions preserve the relevant cone. <span class="math inline">\(\square\)</span></p>
+<p>In particular, for blocks of size <span class="math inline">\(n\ge2\)</span> specified by a graph <span class="math inline">\(G\)</span> on the first subsystem, the criterion is that <span class="math inline">\(G\)</span> be a cluster graph. For <span class="math inline">\(n=1\)</span>, it is chordality. For <span class="math inline">\(N\)</span> parties the product-pattern criterion becomes: all graphs are cluster graphs, or all but one are edgeless and the remaining graph is chordal. The proof uses the same constructions and restricts unused parties to one basis coordinate.</p>
+</section>
+<section id="general-gluing-orders-and-their-limitation" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="general-gluing-orders-and-their-limitation"><span class="header-section-number">7</span> General gluing orders and their limitation</h2>
+<p>A <em>gluing order</em> <span class="math inline">\(R_1,\ldots,R_p\)</span> has the following property. For each new rectangle let <span class="math inline">\(B_{t-1}=\operatorname{box}(R_1,\ldots,R_{t-1})\)</span> and <span class="math inline">\(O_t=R_t\cap B_{t-1}\)</span>. Either <span class="math inline">\(O_t\)</span> is empty, or it is contained in an earlier rectangle and is one of the allowed overlaps of Lemma 3 between <span class="math inline">\(R_t\)</span> and <span class="math inline">\(B_{t-1}\)</span>.</p>
+<p><strong>Theorem 11.</strong> If the box condition holds and each component has a gluing order, the family is completable.</p>
+<p><strong>Proof.</strong> Inductively complete the first <span class="math inline">\(t-1\)</span> rectangles on <span class="math inline">\(B_{t-1}\)</span>. Containment of <span class="math inline">\(O_t\)</span> in one earlier rectangle guarantees agreement there with the next datum. Lemma 3 extends the completion. Finally use Theorem 5. <span class="math inline">\(\square\)</span></p>
+<p><strong>Conjecture 12.</strong> The sufficient condition in Theorem 11 is necessary for every rectangle family.</p>
+<p>The conjecture follows from the preceding theorems for two rectangles, linear families, and product patterns. For families in a single line, it reduces to acyclicity of the hypergraph of specified PSD blocks. Sufficiency follows from a running-intersection order and PSD gluing. A chordless cycle gives the usual PSD obstruction. If conformality fails, restrict to a minimal clique <span class="math inline">\(W\)</span> not contained in any edge. All proper subsets are covered, and the matrix <span class="math inline">\((|W|-1/2)I-\mathbf1\mathbf1^\top\)</span> has PSD proper principal submatrices but is not PSD.</p>
+<p>Pairwise gluing conditions alone are insufficient, even with an acyclic row-column hypergraph.</p>
+<p><strong>Proposition 13.</strong> On <span class="math inline">\([3]\times[4]\)</span>, the family <span class="math display">\[
+R_0=\{1\}\times\{1,2,3,4\},\quad
+R_1=\{1,2\}\times\{1,2\},\quad
+R_2=\{1,3\}\times\{3,4\}
+\]</span> is not completable, although every two-member subfamily is completable.</p>
+<p><strong>Proof.</strong> Prescribe <span class="math display">\[
+\begin{aligned}
+\sigma_1&amp;=e_1e_1^*\otimes f_1f_1^*+(e_1+e_2)(e_1+e_2)^*\otimes f_2f_2^*,\\
+\sigma_2&amp;=e_1e_1^*\otimes f_3f_3^*+(e_1+e_3)(e_1+e_3)^*\otimes f_4f_4^*,
+\end{aligned}
+\]</span> and on the thin rectangle prescribe <span class="math display">\[
+\sigma_0=\begin{pmatrix}I&amp;H\\H^*&amp;I\end{pmatrix},\qquad
+H=\frac1{\sqrt2}\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}.
+\]</span> These are consistent separable data; <span class="math inline">\(\sigma_0\succeq0\)</span> because <span class="math inline">\(H\)</span> is unitary. In a hypothetical completion <span class="math inline">\(\sum_c(x_c\otimes y_c)(x_c\otimes y_c)^*\)</span>, the range restrictions on <span class="math inline">\(R_1,R_2\)</span> imply that, for terms with <span class="math inline">\(x_c(1)\ne0\)</span>, each pair <span class="math inline">\((y_c(1),y_c(2))\)</span> and <span class="math inline">\((y_c(3),y_c(4))\)</span> has at most one nonzero entry. Put <span class="math inline">\(w_c=|x_c(1)|^2\)</span>.</p>
+<p>For <span class="math inline">\(i,j\in\{1,2\}\)</span> let <span class="math inline">\(T_{ij}\)</span> collect terms nonzero at both <span class="math inline">\(i\)</span> and <span class="math inline">\(2+j\)</span>, and put <span class="math inline">\(a_{ij}=\sum_{T_{ij}}w_c|y_c(i)|^2\)</span>, <span class="math inline">\(b_{ij}=\sum_{T_{ij}}w_c|y_c(2+j)|^2\)</span>. The sets <span class="math inline">\(T_{ij}\)</span> are disjoint, <span class="math inline">\(\sum_ja_{ij}\le1\)</span>, and <span class="math inline">\(\sum_ib_{ij}\le1\)</span>. Cauchy–Schwarz gives <span class="math display">\[
+|H_{ij}|\le\sqrt{a_{ij}b_{ij}}\le(a_{ij}+b_{ij})/2.
+\]</span> Summing yields <span class="math inline">\(2\sqrt2=\sum_{ij}|H_{ij}|\le2\)</span>, a contradiction. Pairwise completability follows from Lemma 3: the two thick rectangles are disjoint and each meets the thin one in an allowed line overlap. <span class="math inline">\(\square\)</span></p>
+<p>If a family covers the entire grid and is completable, the box condition forces each component’s covered cells to equal its box; these boxes partition the grid. Single-rectangle components and acyclic components in one line are sufficient. Under Conjecture 12 they would be the only possibilities: the last step of a gluing order covering a box can introduce no uncovered opposite corner, forcing a multi-rectangle component to lie in a line.</p>
+</section>
+<section id="diagonal-unitary-invariant-states" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="diagonal-unitary-invariant-states"><span class="header-section-number">8</span> Diagonal-unitary-invariant states</h2>
+<p>For <span class="math inline">\(A\ge0\)</span> entrywise and Hermitian <span class="math inline">\(B\)</span> with equal diagonal, define <span class="math display">\[
+\rho_{A,B}=\sum_{i,j}A_{ij}|ij\rangle\langle ij|
++\sum_{i\ne j}B_{ij}|ii\rangle\langle jj|.
+\]</span> These states are invariant under conjugate local diagonal unitaries. They are PSD exactly when <span class="math inline">\(B\succeq0\)</span>, PPT exactly when also <span class="math inline">\(A_{ij}A_{ji}\ge|B_{ij}|^2\)</span>, and separable exactly when <span class="math inline">\((A,B)\)</span> is pairwise completely positive [5,6]: <span class="math display">\[
+A=\sum_c|v_c|^2(|w_c|^2)^\top,\qquad
+B=\sum_c(v_c\odot w_c)(v_c\odot w_c)^*.
+\]</span> A graph-partial pair specifies <span class="math inline">\(A_{ii}=B_{ii}\)</span> and <span class="math inline">\(A_{ij},A_{ji},B_{ij}\)</span> on edges. Local admissibility is required on all cliques.</p>
+<p><strong>Theorem 14.</strong> The universally PCP-completable graphs are exactly the block graphs. The universally PPT-completable graphs are exactly the chordal graphs.</p>
+<p><strong>Proof.</strong> For a block graph, use the rectangles <span class="math inline">\(K\times K\)</span> over maximal cliques. Their intersections are single diagonal cells, their incidence graphs are forests, and component boxes are disjoint. Theorem 9 constructs a separable completion. Averaging over conjugate local diagonal unitaries fixes every specified block and returns a PCP completion.</p>
+<p>For necessity, a nonchordal graph contains an induced chordless cycle. Set <span class="math inline">\(A=1\)</span> on specified entries, <span class="math inline">\(B_{ii}=1\)</span>, and <span class="math inline">\(B_{ij}=1\)</span> on cycle edges except one with <span class="math inline">\(B_{ij}=-1\)</span>. Each edge pair is PCP, but <span class="math inline">\(B\)</span> has no PSD completion. A chordal non-block graph contains an induced diamond. On the diamond with missing edge <span class="math inline">\(14\)</span>, prescribe <span class="math display">\[
+A=\begin{pmatrix}1&amp;1&amp;1/2&amp;?\\1&amp;1&amp;2&amp;2\\2&amp;2&amp;1&amp;1\\?&amp;1/2&amp;1&amp;1\end{pmatrix},\qquad
+B=\begin{pmatrix}1&amp;1&amp;1&amp;?\\1&amp;1&amp;1&amp;1\\1&amp;1&amp;1&amp;1\\?&amp;1&amp;1&amp;1\end{pmatrix}. \tag{3}
+\]</span> On clique <span class="math inline">\(123\)</span>, <span class="math inline">\(A=a(1/a)^\top+\tfrac32E_{23}\)</span> with <span class="math inline">\(a=(1,1,2)\)</span>; on clique <span class="math inline">\(234\)</span>, the formula is <span class="math inline">\(a'(1/a')^\top+\tfrac32E_{21}\)</span> with <span class="math inline">\(a'=(2,1,1)\)</span>. The reciprocal is entrywise and the matrix units use each displayed clique’s local order. Each pair is PCP: the first term uses <span class="math inline">\(v=\sqrt a,w=1/\sqrt a\)</span>, and the extra off-diagonal coordinate term has <span class="math inline">\(B=0\)</span>.</p>
+<p>Any PSD completion of <span class="math inline">\(B\)</span> is <span class="math inline">\(\mathbf1\mathbf1^\top\)</span>, since its unit Gram vectors agree along every edge. In a PCP completion, the nonzero product vectors <span class="math inline">\(z_c=v_c\odot w_c\)</span> therefore equal <span class="math inline">\(\lambda_c\mathbf1\)</span>, with <span class="math inline">\(\sum_c|\lambda_c|^2=1\)</span>. Put <span class="math inline">\(a_c=|v_c|^2\)</span>. For the terms with <span class="math inline">\(\lambda_c\ne0\)</span>, <span class="math display">\[
+\widetilde A_{ij}\ge\mathbb E[a_c(i)/a_c(j)],
+\]</span> where the probabilities are <span class="math inline">\(|\lambda_c|^2\)</span>. Since <span class="math inline">\(A_{12}=A_{21}=1\)</span>, the inequality <span class="math inline">\(r+1/r\ge2\)</span> forces <span class="math inline">\(a_c(1)=a_c(2)\)</span> almost surely. Similarly <span class="math inline">\(a_c(3)=a_c(4)\)</span>. But <span class="math inline">\(A_{13}=A_{42}=1/2\)</span> would give <span class="math inline">\(\mathbb E[r]\le1/2\)</span> and <span class="math inline">\(\mathbb E[1/r]\le1/2\)</span>, contradicting their product being at least one. This proves the PCP obstruction. Necessity passes from induced subgraphs by zero-padding.</p>
+<p>For PPT sufficiency on a chordal graph, complete <span class="math inline">\(B\)</span> by [1] and set <span class="math inline">\(\widetilde A_{ij}=|\widetilde B_{ij}|\)</span> on nonedges. The cycle obstruction proves necessity. <span class="math inline">\(\square\)</span></p>
+<p>The diamond in (3) does have a PPT completion: take <span class="math inline">\(B=\mathbf1\mathbf1^\top\)</span> and <span class="math inline">\(A_{14}=A_{41}=1\)</span>. Thus its obstruction distinguishes separable from PPT completion.</p>
+</section>
+<section id="sparse-witnesses-and-duality" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="sparse-witnesses-and-duality"><span class="header-section-number">9</span> Sparse witnesses and duality</h2>
+<p>Let <span class="math inline">\(\operatorname{BP}(R)=\operatorname{SEP}(R)^*\)</span> be the block-positive cone. For a rectangle family let <span class="math inline">\(E(\mathcal R)=\bigcup_RR\times R\)</span> be the specified matrix positions.</p>
+<p><strong>Proposition 15.</strong> If <span class="math inline">\(\mathcal R\)</span> is completable, every block-positive matrix supported on <span class="math inline">\(E(\mathcal R)\)</span> is a sum of block-positive matrices supported on the individual rectangles. If the rectangles cover the grid, the converse holds.</p>
+<p><strong>Proof.</strong> Let <span class="math inline">\(\pi\)</span> restrict to specified positions, <span class="math inline">\(C=\pi(\operatorname{SEP})\)</span>, and <span class="math inline">\(P\)</span> be the cone of consistent locally separable data. Then <span class="math inline">\(C^*\)</span> consists of the sparse block-positive matrices, while <span class="math inline">\(P^*\)</span> is the sum of the embedded local block-positive cones.</p>
+<p>This sum is closed. On each local block-positive cone, trace is strictly positive on every nonzero element: it is a positive multiple of the average of the nonnegative product-vector quadratic form, and a zero average forces that form, hence the matrix, to vanish. Compactness of the unit-norm section gives a norm bound by trace. Thus a convergent sum has bounded summands and a convergent subsequence of decompositions.</p>
+<p>Completability says <span class="math inline">\(C=P\)</span>, which gives the decomposition by duality. Conversely, equality of the dual cones gives <span class="math inline">\(\overline C=P\)</span>. When all diagonal positions are specified, traces of any convergent sequence of completable data bound the traces, hence norms, of their positive completions. A subsequence converges in the closed separable cone, proving <span class="math inline">\(C\)</span> closed and therefore <span class="math inline">\(C=P\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>For product patterns, Theorem 10 therefore also characterizes when every sparse nonnegative bi-Hermitian form decomposes into nonnegative forms on products of cliques. The real-variable version follows by the same arguments with real product vectors. One explicit failure on a path is <span class="math display">\[
+\begin{aligned}
+p(x,y)&amp;=(x_1^2+x_2^2+x_3^2)(y_1^2+y_2^2)
+-2x_1x_2(y_1^2-y_2^2)-4x_2x_3y_1y_2\\
+&amp;=(x_1y_1-x_2y_1+x_3y_2)^2
++(x_1y_2+x_2y_2-x_3y_1)^2.
+\end{aligned}
+\]</span> It is nonnegative but cannot be a sum of nonnegative forms on the two row edges. Its block matrix has diagonal <span class="math inline">\(I\)</span> and edge blocks <span class="math inline">\(-Z,-X\)</span>. Pairing with the partial data in Proposition 6 gives <span class="math inline">\(\tfrac12(6-4-4)=-1\)</span>, whereas a local block-positive decomposition would give a nonnegative pairing.</p>
+</section>
+<section id="evidence-and-open-problems" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="evidence-and-open-problems"><span class="header-section-number">10</span> Evidence and open problems</h2>
+<p>The source notes report searches on small grids using PPT completion and higher separability relaxations. The enumeration code, solver settings, and certificates were not supplied with the website manuscripts. Those computations are therefore not invoked as theorems or as reproducible certificates here. The exact obstructions and constructions proved above stand independently of them.</p>
+<p>The main unresolved question is necessity in Conjecture 12. A solution would require a structural obstruction for every connected family without a gluing order. Further questions include a classification for PPT rectangular completion, data-dependent compatibility criteria on forbidden patterns, multipartite box families, and bounds on the number of product terms in the constructed completion. Formula (2) multiplies the lengths of its two input decompositions; whether a substantially shorter general gluing exists is open here.</p>
+</section>
+<section id="references" class="level2" data-number="11">
+<h2 data-number="11" class="anchored" data-anchor-id="references"><span class="header-section-number">11</span> References</h2>
+<ol type="1">
+<li>R. Grone, C. R. Johnson, E. M. Sá, and H. Wolkowicz, “Positive definite completions of partial Hermitian matrices,” <em>Linear Algebra Appl.</em> <strong>58</strong> (1984), 109–124. <a href="https://doi.org/10.1016/0024-3795(84)90207-6">doi:10.1016/0024-3795(84)90207-6</a>.</li>
+<li>J. H. Drew and C. R. Johnson, “The completely positive and doubly nonnegative completion problems,” <em>Linear Multilinear Algebra</em> <strong>44</strong> (1998), 85–92.</li>
+<li>N. N. Vorob’ev, “Consistent families of measures and their extensions,” <em>Theory Probab. Appl.</em> <strong>7</strong> (1962), 147–163. <a href="https://doi.org/10.1137/1107014">doi:10.1137/1107014</a>.</li>
+<li>C. Beeri, R. Fagin, D. Maier, and M. Yannakakis, “On the desirability of acyclic database schemes,” <em>J. ACM</em> <strong>30</strong> (1983), 479–513. <a href="https://doi.org/10.1145/2402.322389">doi:10.1145/2402.322389</a>.</li>
+<li>N. Johnston and O. MacLean, “Pairwise completely positive matrices and conjugate local diagonal unitary invariant quantum states,” <em>Electron. J. Linear Algebra</em> <strong>35</strong> (2019), 156–180. <a href="https://arxiv.org/abs/1807.06897">arXiv:1807.06897</a>.</li>
+<li>S. Singh and I. Nechita, “Diagonal unitary and orthogonal symmetries in quantum theory,” <em>Quantum</em> <strong>5</strong> (2021), 519. <a href="https://doi.org/10.22331/q-2021-08-09-519">doi:10.22331/q-2021-08-09-519</a>.</li>
+<li>M. Navascués, F. Baccari, and A. Acín, “Entanglement marginal problems,” <em>Quantum</em> <strong>5</strong> (2021), 589. <a href="https://doi.org/10.22331/q-2021-11-25-589">doi:10.22331/q-2021-11-25-589</a>.</li>
+<li>J. Agler, J. W. Helton, S. McCullough, and L. Rodman, “Positive semidefinite matrices with a given sparsity pattern,” <em>Linear Algebra Appl.</em> <strong>107</strong> (1988), 101–149.</li>
+</ol>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -180,7 +441,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       toggleBodyColorMode(bsSheetEl);
     }
   }
-  toggleBodyColorPrimary();  
+  toggleBodyColorPrimary();
   const disableStylesheet = (stylesheets) => {
     for (let i=0; i < stylesheets.length; i++) {
       const stylesheet = stylesheets[i];
@@ -226,7 +487,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       const toggle = toggles[i];
       if (toggle) {
         if (alternate) {
-          toggle.classList.add("alternate");     
+          toggle.classList.add("alternate");
         } else {
           toggle.classList.remove("alternate");
         }
@@ -240,13 +501,13 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       setTimeout(() => {
         window.scrollTo(0, 0);
         manageTransitions("body", true);
-      }, 40);  
+      }, 40);
     }
   }
-  const isFileUrl = () => { 
+  const isFileUrl = () => {
     return window.location.protocol === 'file:';
   }
-  const hasAlternateSentinel = () => {  
+  const hasAlternateSentinel = () => {
     let styleSentinel = getColorSchemeSentinel();
     if (styleSentinel !== null) {
       return styleSentinel === "alternate";
@@ -273,7 +534,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   let localAlternateSentinel = 'default';
   // Dark / light mode switch
   window.quartoToggleColorScheme = () => {
-    // Read the current dark / light value 
+    // Read the current dark / light value
     let toAlternate = !hasAlternateSentinel();
     toggleColorMode(toAlternate);
     setStyleSentinel(toAlternate);
@@ -322,11 +583,11 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       button.setAttribute("data-bs-toggle", "tooltip");
       button.setAttribute("data-bs-placement", "left");
       button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
+      tooltip = new bootstrap.Tooltip(button,
+        { trigger: "manual",
           customClass: "code-copy-button-tooltip",
           offset: [0, -8]});
-      tooltip.show();    
+      tooltip.show();
     }
     setTimeout(function() {
       if (tooltip) {
@@ -356,7 +617,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       theme: 'quarto',
       placement: 'bottom-start'
     };
-    window.tippy(el, config); 
+    window.tippy(el, config);
   }
   const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
   for (var i=0; i<noterefs.length; i++) {

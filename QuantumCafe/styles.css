@@ -169,6 +169,23 @@ body.quarto-dark .quarto-title-banner .quarto-categories .quarto-category { bord
 }
 .slop-note p { margin: 0; }
 .slop-note p + p { margin-top: 0.5rem; }
+/* Long manuscripts retain the site's reading width on small screens. */
+body:has(.slop-note) .math.display {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.35rem 0;
+}
+body:has(.slop-note) .abstract {
+  margin: 1.5rem 0;
+  line-height: 1.7;
+}
+body:has(.slop-note) #TOC {
+  padding: 0.8rem 1rem;
+  margin: 1.5rem 0;
+  background: var(--accent-soft);
+  border-radius: 6px;
+}
 /* Proof pages: the date is shown in .slop-note, so hide Quarto's "Published" block */
 #title-block-header { padding-top: 2rem; }
 body:has(.slop-note) #title-block-header .quarto-title-meta { display: none !important; }

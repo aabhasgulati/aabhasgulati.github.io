@@ -85,27 +85,27 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="../index.html">
  <span class="menu-text">Home</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../research.html">
  <span class="menu-text">Research</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../talks.html">
  <span class="menu-text">Talks</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../AabhasGulati_CV.pdf">
  <span class="menu-text">CV</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../blog.html">
  <span class="menu-text">Musings</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../slop.html">
  <span class="menu-text">Undigested Slop</span></a>
-  </li>  
+  </li>
 </ul>
               <div class="quarto-toggle-container">
                   <a href="" class="quarto-color-scheme-toggle nav-link" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
@@ -118,13 +118,15 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
 <!-- main -->
 <main class="content column-page" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Completely positive rank is not multiplicative under Kronecker products</h1>
+<p class="subtitle lead">AI-assisted research draft · revised 17 December 2026</p>
 </div>
 
 <div>
@@ -136,30 +138,202 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-title-meta">
 
-    
+
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">17 December 2026</p>
     </div>
   </div>
-  
-    
+
+
   </div>
-  
+
+<div>
+  <div class="abstract">
+    <div class="abstract-title">Abstract</div>
+    Completely positive rank is submultiplicative under Kronecker products, but equality need not hold. We exhibit matrices of orders four and two with cp-ranks four and two whose Kronecker product has cp-rank exactly seven. An explicit nonnegative factor proves the upper bound. The matching lower bound follows from the kernel, a zero block, and a rank constraint on two positive semidefinite block matrices. A direct sum gives a single matrix whose tensor square has strictly submultiplicative cp-rank, and whose asymptotic cp-rank is strictly smaller than its cp-rank.
+  </div>
+</div>
 
 </header>
+<nav id="TOC" role="doc-toc">
+    <h2 id="toc-title">Contents</h2>
 
+  <ul>
+  <li><a href="#introduction" id="toc-introduction"><span class="toc-section-number">1</span>  Introduction</a></li>
+  <li><a href="#the-individual-factors" id="toc-the-individual-factors"><span class="toc-section-number">2</span>  The individual factors</a></li>
+  <li><a href="#an-exact-seven-column-factor" id="toc-an-exact-seven-column-factor"><span class="toc-section-number">3</span>  An exact seven-column factor</a></li>
+  <li><a href="#why-six-columns-are-impossible" id="toc-why-six-columns-are-impossible"><span class="toc-section-number">4</span>  Why six columns are impossible</a></li>
+  <li><a href="#a-single-matrix-with-a-strict-tensor-square-inequality" id="toc-a-single-matrix-with-a-strict-tensor-square-inequality"><span class="toc-section-number">5</span>  A single matrix with a strict tensor-square inequality</a></li>
+  <li><a href="#support-graphs-and-shannon-capacity" id="toc-support-graphs-and-shannon-capacity"><span class="toc-section-number">6</span>  Support graphs and Shannon capacity</a></li>
+  <li><a href="#further-questions" id="toc-further-questions"><span class="toc-section-number">7</span>  Further questions</a></li>
+  <li><a href="#references" id="toc-references"><span class="toc-section-number">8</span>  References</a></li>
+  </ul>
+</nav>
 <div class="slop-note">
-<p>17 December 2026 · Written by <strong>ChatGPT</strong>, not by me.</p>
+<p>17 December 2026 · AI source: <strong>ChatGPT</strong>. Edited for exposition and proof structure. Status: <em>Edited research draft; not peer reviewed</em>.</p>
+<p>Revised: 2026-12-17.</p>
+<p><a href="cp-rank-nonmultiplicativity.pdf" class="pill">Download manuscript PDF</a> <a href="tex/cp-rank-nonmultiplicativity.tex">LaTeX source</a> · <a href="originals/cp-rank-nonmultiplicativity.pdf">Original PDF</a></p>
 </div>
-<p>The cp-rank <span class="math inline">\(\operatorname{cpr}(M)\)</span> of a completely positive matrix is the least number of columns in a nonnegative factorization <span class="math inline">\(M = UU^\top\)</span>. It is submultiplicative under Kronecker products, <span class="math inline">\(\operatorname{cpr}(A \otimes B) \le \operatorname{cpr}(A)\operatorname{cpr}(B)\)</span>, and exactly additive under direct sums.</p>
-<p><strong>Theorem.</strong> For <span class="math display">\[A = \begin{pmatrix} 6 &amp; 3 &amp; 3 &amp; 0 \\ 3 &amp; 5 &amp; 1 &amp; 3 \\ 3 &amp; 1 &amp; 5 &amp; 3 \\ 0 &amp; 3 &amp; 3 &amp; 6 \end{pmatrix}, \qquad B = \begin{pmatrix} 9 &amp; 7 \\ 7 &amp; 9 \end{pmatrix},\]</span> one has <span class="math inline">\(\operatorname{cpr}(A) = 4\)</span>, <span class="math inline">\(\operatorname{cpr}(B) = 2\)</span> and <span class="math inline">\(\operatorname{cpr}(A \otimes B) = 7 &lt; 8\)</span>.</p>
-<p>Both directions are exact: an explicit seven-column nonnegative factor with algebraic entries, and a lower bound from the kernel of <span class="math inline">\(A\)</span>, the zero pattern of <span class="math inline">\(A \otimes B\)</span> and a small positive-semidefinite block argument that uses the actual entries of <span class="math inline">\(B\)</span>. Taking <span class="math inline">\(C = A \oplus B\)</span> gives <span class="math inline">\(\operatorname{cpr}(C^{\otimes 2}) \le 34 &lt; 36 = \operatorname{cpr}(C)^2\)</span>, so the asymptotic cp-rank of <span class="math inline">\(C\)</span> is at most <span class="math inline">\(\sqrt{34} &lt; 6\)</span>. The manuscript also discusses the link to strong graph products and Shannon capacity.</p>
-<p><a href="cp-rank-nonmultiplicativity.pdf" class="pill" target="_blank">Read the PDF (7 pages)</a></p>
-<object class="pdf-embed" data="cp-rank-nonmultiplicativity.pdf" type="application/pdf"></object>
+<section id="introduction" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<p>A real symmetric matrix <span class="math inline">\(M\)</span> is <em>completely positive</em> if it admits a factorization <span class="math display">\[
+M=UU^\top,\qquad U\in\mathbb R_{\ge0}^{n\times r}.
+\]</span> The least possible number of columns <span class="math inline">\(r\)</span> is its completely positive rank, denoted <span class="math inline">\(\operatorname{cpr}(M)\)</span>; we set <span class="math inline">\(\operatorname{cpr}(0)=0\)</span> and write <span class="math inline">\(\mathcal{CP}_n\)</span> for the cone of completely positive matrices of order <span class="math inline">\(n\)</span>. Background on this cone and its factorizations can be found in [1,2].</p>
+<p>Tensoring two nonnegative factors gives <span class="math display">\[
+\operatorname{rank}(A)\operatorname{rank}(B)
+\le \operatorname{cpr}(A\otimes B)
+\le \operatorname{cpr}(A)\operatorname{cpr}(B).
+\]</span> Thus equality holds whenever both factors have cp-rank equal to ordinary rank. The example below shows that equality can fail as soon as one factor has a gap between these ranks.</p>
+<p><strong>Theorem 1 (strict submultiplicativity).</strong> Let <span class="math display">\[
+A=\begin{pmatrix}6&amp;3&amp;3&amp;0\\3&amp;5&amp;1&amp;3\\3&amp;1&amp;5&amp;3\\0&amp;3&amp;3&amp;6\end{pmatrix},
+\qquad B=\begin{pmatrix}9&amp;7\\7&amp;9\end{pmatrix}.
+\]</span> Then <span class="math display">\[
+\operatorname{cpr}(A)=4,\qquad
+\operatorname{cpr}(B)=2,\qquad
+\operatorname{cpr}(A\otimes B)=7.
+\]</span></p>
+<p>The proof is exact: it requires neither optimization software nor a numerical factorization. The lower bound uses the entries of <span class="math inline">\(B\)</span>, as well as the zero pattern of <span class="math inline">\(A\)</span>.</p>
+</section>
+<section id="the-individual-factors" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="the-individual-factors"><span class="header-section-number">2</span> The individual factors</h2>
+<p><strong>Lemma 2.</strong> The matrices in Theorem 1 have cp-ranks four and two.</p>
+<p><strong>Proof.</strong> The nonnegative factors <span class="math display">\[
+U=\begin{pmatrix}
+\sqrt3&amp;\sqrt3&amp;0&amp;0\\
+\sqrt3&amp;0&amp;\sqrt2&amp;0\\
+0&amp;\sqrt3&amp;1/\sqrt2&amp;\sqrt{3/2}\\
+0&amp;0&amp;3/\sqrt2&amp;\sqrt{3/2}
+\end{pmatrix},\qquad
+V=\begin{pmatrix}3&amp;0\\7/3&amp;4\sqrt2/3\end{pmatrix}
+\]</span> satisfy <span class="math inline">\(UU^\top=A\)</span> and <span class="math inline">\(VV^\top=B\)</span>. Since <span class="math inline">\(\det B=32\)</span>, ordinary rank proves that <span class="math inline">\(\operatorname{cpr}(B)=2\)</span>.</p>
+<p>Suppose <span class="math inline">\(A=WW^\top\)</span> for a nonnegative matrix with three columns, adding zero columns if necessary. Write <span class="math inline">\(w_i\)</span> for its rows. Because <span class="math inline">\(w_1\cdot w_4=0\)</span>, their nonempty supports are disjoint. At least one of these rows has just one nonzero coordinate. If that row is <span class="math inline">\(w_1\)</span>, its nonzero entry is <span class="math inline">\(\sqrt6\)</span>, and the corresponding entries of <span class="math inline">\(w_2,w_3\)</span> both equal <span class="math inline">\(3/\sqrt6\)</span>. This forces <span class="math display">\[
+A_{23}=w_2\cdot w_3\ge 9/6&gt;1,
+\]</span> a contradiction. The same argument applies to <span class="math inline">\(w_4\)</span>, using <span class="math inline">\(A_{42}=A_{43}=3\)</span>. Hence <span class="math inline">\(\operatorname{cpr}(A)=4\)</span>. <span class="math inline">\(\square\)</span></p>
+</section>
+<section id="an-exact-seven-column-factor" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="an-exact-seven-column-factor"><span class="header-section-number">3</span> An exact seven-column factor</h2>
+<p>Define <span class="math display">\[
+\begin{aligned}
+\xi&amp;=\frac{\sqrt{188+8\sqrt{46}}}{3},&amp;
+\eta&amp;=\frac{\sqrt{188-8\sqrt{46}}}{3},\\
+\zeta&amp;=\frac{\sqrt{55+8\sqrt{46}}}{3},&amp;
+\omega&amp;=\frac{\sqrt{55-8\sqrt{46}}}{3}.
+\end{aligned}
+\]</span> All four numbers are positive, and <span class="math display">\[
+\xi\eta=20,\qquad \zeta\omega=1,\qquad
+\xi^2+\omega^2=\eta^2+\zeta^2=27. \tag{1}
+\]</span> In the coordinate order <span class="math inline">\((1,1),(1,2),(2,1),(2,2),(3,1),(3,2),(4,1),(4,2)\)</span>, put <span class="math display">\[
+F=\begin{pmatrix}
+5&amp;5&amp;2&amp;0&amp;0&amp;0&amp;0\\
+3&amp;3&amp;6&amp;0&amp;0&amp;0&amp;0\\
+4&amp;1&amp;1&amp;\xi&amp;0&amp;0&amp;\omega\\
+3&amp;0&amp;3&amp;\eta&amp;\zeta&amp;0&amp;0\\
+1&amp;4&amp;1&amp;0&amp;\omega&amp;\xi&amp;0\\
+0&amp;3&amp;3&amp;0&amp;0&amp;\eta&amp;\zeta\\
+0&amp;0&amp;0&amp;\xi&amp;\omega&amp;\xi&amp;\omega\\
+0&amp;0&amp;0&amp;\eta&amp;\zeta&amp;\eta&amp;\zeta
+\end{pmatrix}.
+\]</span></p>
+<p><strong>Proposition 3.</strong> <span class="math inline">\(FF^\top=A\otimes B\)</span>. In particular, <span class="math inline">\(\operatorname{cpr}(A\otimes B)\le7\)</span>.</p>
+<p><strong>Proof.</strong> Let <span class="math inline">\(F_L\)</span> consist of the first three columns of <span class="math inline">\(F\)</span>, and write the remaining four columns as <span class="math inline">\(EQ\)</span>, where <span class="math display">\[
+E=\begin{pmatrix}
+0&amp;0&amp;0&amp;0\\0&amp;0&amp;0&amp;0\\1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\
+0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;1\\1&amp;0&amp;1&amp;0\\0&amp;1&amp;0&amp;1
+\end{pmatrix},\quad
+Q=\begin{pmatrix}\xi&amp;0&amp;0&amp;\omega\\\eta&amp;\zeta&amp;0&amp;0\\0&amp;\omega&amp;\xi&amp;0\\0&amp;0&amp;\eta&amp;\zeta\end{pmatrix}.
+\]</span> Equation (1) gives <span class="math display">\[
+QQ^\top=R:=\begin{pmatrix}27&amp;20&amp;0&amp;1\\20&amp;27&amp;1&amp;0\\0&amp;1&amp;27&amp;20\\1&amp;0&amp;20&amp;27\end{pmatrix}.
+\]</span> Integer matrix multiplication gives <span class="math inline">\(A\otimes B-F_LF_L^\top=ERE^\top\)</span>. Therefore <span class="math display">\[
+FF^\top=F_LF_L^\top+EQQ^\top E^\top=A\otimes B.
+\]</span> For example, the radical identities in (1) follow from <span class="math inline">\(188^2-64\cdot46=32400\)</span> and <span class="math inline">\(55^2-64\cdot46=81\)</span>, with positivity fixing the signs. <span class="math inline">\(\square\)</span></p>
+</section>
+<section id="why-six-columns-are-impossible" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="why-six-columns-are-impossible"><span class="header-section-number">4</span> Why six columns are impossible</h2>
+<p><strong>Proposition 4.</strong> Every nonnegative Gram factor of <span class="math inline">\(A\otimes B\)</span> has at least seven columns.</p>
+<p><strong>Proof.</strong> The vector <span class="math inline">\(z=(1,-1,-1,1)^\top\)</span> lies in <span class="math inline">\(\ker A\)</span>. Consider any factorization <span class="math display">\[
+A\otimes B=\sum_{j=1}^r v_jv_j^\top,
+\qquad v_j=(v_j^1,v_j^2,v_j^3,v_j^4),\quad v_j^i\in\mathbb R^2_{\ge0},
+\]</span> with all <span class="math inline">\(v_j\)</span> nonzero. The kernel vectors <span class="math inline">\(z\otimes e_a\)</span>, <span class="math inline">\(a=1,2\)</span>, give <span class="math display">\[
+v_j^1+v_j^4=v_j^2+v_j^3. \tag{2}
+\]</span> Indeed, the quadratic form evaluated on either kernel vector is a sum of real squares, so each square vanishes.</p>
+<p>The <span class="math inline">\((1,4)\)</span> block is zero. Its nonnegative summands <span class="math inline">\(v_j^1(v_j^4)^\top\)</span> must therefore vanish individually. Together with (2), this shows that each factor has exactly one of the forms <span class="math display">\[
+L(x,y)=(x+y,x,y,0),\qquad
+R(x,y)=(0,x,y,x+y),\qquad x,y\ge0.
+\]</span> A nonzero factor cannot belong to both types. Let <span class="math inline">\(r_L,r_R\)</span> be their numbers and form <span class="math display">\[
+S=\sum_L\binom{x}{y}\binom{x}{y}^{\!\top},\qquad
+T=\sum_R\binom{x}{y}\binom{x}{y}^{\!\top}.
+\]</span> Then <span class="math inline">\(r_L\ge\operatorname{rank}S\)</span> and <span class="math inline">\(r_R\ge\operatorname{rank}T\)</span>. Matching blocks of <span class="math inline">\(A\otimes B\)</span> gives <span class="math display">\[
+S=\begin{pmatrix}3B-X&amp;X\\X&amp;3B-X\end{pmatrix},\qquad
+T=\begin{pmatrix}2B+X&amp;B-X\\B-X&amp;2B+X\end{pmatrix}, \tag{3}
+\]</span> where <span class="math inline">\(X=X^\top\)</span> and <span class="math inline">\(0\le X\le B\)</span> entrywise. To see the symmetry, first define <span class="math inline">\(X=\sum_Lxy^\top\)</span>. The <span class="math inline">\((1,2)\)</span> and <span class="math inline">\((1,3)\)</span> block equations force <span class="math inline">\(X\)</span> to be symmetric. The total <span class="math inline">\((2,3)\)</span> block is <span class="math inline">\(B\)</span>, so the type-<span class="math inline">\(R\)</span> cross block equals <span class="math inline">\(B-X\)</span>.</p>
+<p>The orthogonal sum-and-difference change of variables diagonalizes (3), giving <span class="math display">\[
+\begin{aligned}
+\operatorname{rank}S&amp;=2+\operatorname{rank}(3B-2X),\\
+\operatorname{rank}T&amp;=2+\operatorname{rank}(B+2X).
+\end{aligned} \tag{4}
+\]</span> Both last matrices are positive semidefinite and have strictly positive entries. Thus each has rank at least one, so <span class="math inline">\(r\ge6\)</span>.</p>
+<p>If <span class="math inline">\(r\le6\)</span>, equality must hold throughout (4). Consequently <span class="math display">\[
+H:=3B-2X=hh^\top,\qquad K:=B+2X=kk^\top
+\]</span> for vectors <span class="math inline">\(h,k\ge0\)</span>. Moreover, <span class="math display">\[
+H+K=4B,\qquad 9\le H_{ii},K_{ii}\le27.
+\]</span> Write <span class="math inline">\(h_i=6\cos\theta_i\)</span> and <span class="math inline">\(k_i=6\sin\theta_i\)</span>. The diagonal bounds imply <span class="math inline">\(\pi/6\le\theta_i\le\pi/3\)</span>. The off-diagonal entry then gives the contradiction <span class="math display">\[
+28=h_1h_2+k_1k_2
+=36\cos(\theta_1-\theta_2)
+\ge18\sqrt3&gt;28.
+\]</span> Hence <span class="math inline">\(r\ge7\)</span>. Combined with Proposition 3 and Lemma 2, this proves Theorem 1. <span class="math inline">\(\square\)</span></p>
+</section>
+<section id="a-single-matrix-with-a-strict-tensor-square-inequality" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="a-single-matrix-with-a-strict-tensor-square-inequality"><span class="header-section-number">5</span> A single matrix with a strict tensor-square inequality</h2>
+<p><strong>Lemma 5 (direct sums).</strong> For completely positive <span class="math inline">\(M,N\)</span>, <span class="math display">\[
+\operatorname{cpr}(M\oplus N)=\operatorname{cpr}(M)+\operatorname{cpr}(N).
+\]</span></p>
+<p><strong>Proof.</strong> Block-diagonal factors prove the upper bound. In any nonnegative decomposition, write a factor vector as <span class="math inline">\((x_j,y_j)\)</span>. The zero off-diagonal block gives <span class="math inline">\(\sum_jx_jy_j^\top=0\)</span>. Each summand is nonnegative, so each nonzero factor belongs to just one block. The two blocks therefore require at least their individual cp-ranks. <span class="math inline">\(\square\)</span></p>
+<p><strong>Corollary 6.</strong> For <span class="math inline">\(C=A\oplus B\)</span>, <span class="math display">\[
+\operatorname{cpr}(C)=6,\qquad
+\operatorname{cpr}(C^{\otimes2})\le34&lt;36.
+\]</span></p>
+<p><strong>Proof.</strong> Up to simultaneous permutation of rows and columns, <span class="math display">\[
+C^{\otimes2}=(A\otimes A)\oplus(A\otimes B)\oplus(B\otimes A)\oplus(B\otimes B).
+\]</span> Apply Lemma 5, Theorem 1, and submultiplicativity to obtain <span class="math inline">\(16+7+7+4=34\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>For nonzero <span class="math inline">\(M\in\mathcal{CP}_n\)</span>, subadditivity of <span class="math inline">\(\log\operatorname{cpr}(M^{\otimes k})\)</span> implies, by Fekete’s lemma, that <span class="math display">\[
+\widetilde{\operatorname{cpr}}(M)
+:=\lim_{k\to\infty}\operatorname{cpr}(M^{\otimes k})^{1/k}
+=\inf_{k\ge1}\operatorname{cpr}(M^{\otimes k})^{1/k}.
+\]</span> Since <span class="math inline">\(\operatorname{rank}A=3\)</span> and <span class="math inline">\(\operatorname{rank}B=2\)</span>, the example satisfies <span class="math display">\[
+5=\operatorname{rank}C\le\widetilde{\operatorname{cpr}}(C)
+\le\sqrt{34}&lt;6=\operatorname{cpr}(C).
+\]</span> The value of the regularized rank between these bounds is undetermined here.</p>
+</section>
+<section id="support-graphs-and-shannon-capacity" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="support-graphs-and-shannon-capacity"><span class="header-section-number">6</span> Support graphs and Shannon capacity</h2>
+<p>For a completely positive matrix <span class="math inline">\(M\)</span> with positive diagonal, let <span class="math inline">\(G_M\)</span> join distinct indices <span class="math inline">\(i,j\)</span> precisely when <span class="math inline">\(M_{ij}&gt;0\)</span>. Positivity of the diagonal implies <span class="math display">\[
+G_{M\otimes N}=G_M\boxtimes G_N,
+\]</span> where <span class="math inline">\(\boxtimes\)</span> is the strong graph product.</p>
+<p>A precise capacity connection comes from the quantity <span class="math display">\[
+q(M)=\max\{r: XMX^\top=I_r\text{ for some }X\ge0\}.
+\]</span> In fact <span class="math inline">\(q(M)=\alpha(G_M)\)</span>. An independent set selects a positive diagonal principal submatrix, which can be rescaled to the identity. Conversely, select one positive coordinate in each row of a feasible <span class="math inline">\(X\)</span>. Vanishing off-diagonal entries of <span class="math inline">\(XMX^\top\)</span>, together with nonnegativity and the positive diagonal of <span class="math inline">\(M\)</span>, force the selected coordinates to be distinct and nonadjacent. Hence <span class="math display">\[
+\lim_{k\to\infty}q(M^{\otimes k})^{1/k}=\Theta(G_M),
+\]</span> the Shannon capacity; see [3] for its asymptotic spectral context.</p>
+<p>Here <span class="math inline">\(G_A\)</span> is <span class="math inline">\(K_4\)</span> with the edge <span class="math inline">\(14\)</span> removed and <span class="math inline">\(G_B=K_2\)</span>. These support graphs explain the product structure, but do not establish the rank gap: Proposition 4 also uses <span class="math inline">\(B_{11}=B_{22}=9\)</span> and <span class="math inline">\(B_{12}=7\)</span>. Moreover, <span class="math display">\[
+\Theta(G_M)\le\operatorname{rank}M\le\widetilde{\operatorname{cpr}}(M),
+\]</span> so the capacity lower bound does not improve the ordinary-rank bound for this example.</p>
+</section>
+<section id="further-questions" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="further-questions"><span class="header-section-number">7</span> Further questions</h2>
+<p>The example leaves open the exact asymptotic cp-rank of <span class="math inline">\(C\)</span>, the largest possible multiplicative gap, and whether smaller orders admit an equally explicit witness. Any comparison with other nonnegative factorization ranks requires a separate argument, since their admissible factorizations differ.</p>
+</section>
+<section id="references" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="references"><span class="header-section-number">8</span> References</h2>
+<ol type="1">
+<li>A. Berman and N. Shaked-Monderer, <em>Completely Positive Matrices</em>, World Scientific, 2003. <a href="https://doi.org/10.1142/5273">doi:10.1142/5273</a>.</li>
+<li>N. Shaked-Monderer, I. M. Bomze, F. Jarre, and W. Schachinger, “On the cp-rank and minimal cp factorizations of a completely positive matrix,” <em>SIAM J. Matrix Anal. Appl.</em> <strong>34</strong> (2013), 355–368. <a href="https://doi.org/10.1137/120885759">doi:10.1137/120885759</a>.</li>
+<li>J. Zuiddam, “The asymptotic spectrum of graphs and the Shannon capacity,” <em>Combinatorica</em> <strong>39</strong> (2019), 1173–1184. <a href="https://arxiv.org/abs/1807.00169">arXiv:1807.00169</a>.</li>
+</ol>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -181,7 +355,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       toggleBodyColorMode(bsSheetEl);
     }
   }
-  toggleBodyColorPrimary();  
+  toggleBodyColorPrimary();
   const disableStylesheet = (stylesheets) => {
     for (let i=0; i < stylesheets.length; i++) {
       const stylesheet = stylesheets[i];
@@ -227,7 +401,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       const toggle = toggles[i];
       if (toggle) {
         if (alternate) {
-          toggle.classList.add("alternate");     
+          toggle.classList.add("alternate");
         } else {
           toggle.classList.remove("alternate");
         }
@@ -241,13 +415,13 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       setTimeout(() => {
         window.scrollTo(0, 0);
         manageTransitions("body", true);
-      }, 40);  
+      }, 40);
     }
   }
-  const isFileUrl = () => { 
+  const isFileUrl = () => {
     return window.location.protocol === 'file:';
   }
-  const hasAlternateSentinel = () => {  
+  const hasAlternateSentinel = () => {
     let styleSentinel = getColorSchemeSentinel();
     if (styleSentinel !== null) {
       return styleSentinel === "alternate";
@@ -274,7 +448,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   let localAlternateSentinel = 'default';
   // Dark / light mode switch
   window.quartoToggleColorScheme = () => {
-    // Read the current dark / light value 
+    // Read the current dark / light value
     let toAlternate = !hasAlternateSentinel();
     toggleColorMode(toAlternate);
     setStyleSentinel(toAlternate);
@@ -323,11 +497,11 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       button.setAttribute("data-bs-toggle", "tooltip");
       button.setAttribute("data-bs-placement", "left");
       button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
+      tooltip = new bootstrap.Tooltip(button,
+        { trigger: "manual",
           customClass: "code-copy-button-tooltip",
           offset: [0, -8]});
-      tooltip.show();    
+      tooltip.show();
     }
     setTimeout(function() {
       if (tooltip) {
@@ -357,7 +531,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       theme: 'quarto',
       placement: 'bottom-start'
     };
-    window.tippy(el, config); 
+    window.tippy(el, config);
   }
   const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
   for (var i=0; i<noterefs.length; i++) {
