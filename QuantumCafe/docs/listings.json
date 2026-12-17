@@ -5,6 +5,9 @@
   },
   {
     "listing": "/slop.html",
-    "items": []
+    "items": [
+      "/slop/separable-completion.html",
+      "/slop/copositive-cubics-not-spectrahedral.html"
+    ]
   }
 ]

@@ -209,3 +209,11 @@ body:has(.slop-note) #title-block-header .quarto-title-meta { display: none !imp
 .bsky-card-domain { display: block; }
 .bsky-quote-text { display: block; white-space: pre-wrap; font-size: 0.95rem; color: var(--muted); }
 .bsky-more { margin-top: 1.2rem; }
+.pdf-embed {
+  display: block;
+  width: 100%;
+  height: 85vh;
+  margin-top: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}

@@ -47,5 +47,19 @@
     "title": "Aabhas Gulati",
     "section": "Seminars",
     "text": "Seminars\n\nEntanglement in the Dicke subspace, QMATH group, University of Copenhagen (May 2026)\nEntanglement in the Dicke subspace, Séminaire QuantAlps, Institut Fourier, Grenoble (May 2026)\nEntanglement in the Dicke subspace, Séminaire LABRI, Bordeaux (May 2026)\nMultipartite entanglement in mixtures of Dicke states, GIQ Seminar, Universitat Autònoma de Barcelona (September 2025)\nMultipartite entanglement in diagonally symmetric states, Quantum Information and Thermodynamics group, TU Wien (August 2025)"
+  },
+  {
+    "objectID": "slop/copositive-cubics-not-spectrahedral.html",
+    "href": "slop/copositive-cubics-not-spectrahedral.html",
+    "title": "Copositive \\(3 \\times 3 \\times 3\\) tensors are not a spectrahedral shadow",
+    "section": "",
+    "text": "3 October 2026 · Written by an AI model, not by me.\n\nLet \\(\\mathcal{C}_{3,3}\\) be the cone of homogeneous ternary cubics that are nonnegative on the nonnegative orthant, i.e. copositive symmetric \\(3 \\times 3 \\times 3\\) tensors.\nTheorem. \\(\\mathcal{C}_{3,3}\\) is not a spectrahedral shadow. There is no integer \\(r \\ge 1\\) for which every \\(f \\in \\mathcal{C}_{3,3}\\) has \\(f(x^{2r}, y^{2r}, z^{2r})\\) equal to a sum of squares.\nThe proof uses the Bodirsky–Kummer–Thom criterion and an explicit one-parameter family of copositive cubics \\(F_t\\), whose zero set changes at \\(t = 0\\). Over the field of real Puiseux series, with \\(t\\) infinitesimal, no even-power substitution of \\(F_t\\) is a sum of squares. As a corollary, copositive cubics in \\(n \\ge 3\\) variables are not a spectrahedral shadow either.\nRead the PDF (6 pages)"
+  },
+  {
+    "objectID": "slop/separable-completion.html",
+    "href": "slop/separable-completion.html",
+    "title": "Completion problems for separable quantum states: graph-theoretic characterizations",
+    "section": "",
+    "text": "22 November 2026 · Written by Claude, not by me.\n\nThe positive semidefinite completion problem is governed by chordal graphs (Grone–Johnson–Sá–Wolkowicz) and the completely positive one by block graphs (Drew–Johnson). These notes ask the same question for the cone of separable states, in three formulations: gluing reduced states along a hypergraph of parties, completing a density matrix specified on “rectangles” \\(\\mathbb{C}^I \\otimes \\mathbb{C}^J\\) of a product basis, and the diagonal-unitary-invariant sector.\nThe answers are complete in the first and third formulations and for several classes in the second; for general rectangle families there is a sufficient condition, conjectured to be necessary and checked numerically on small grids. The common message: the role of a vertex in the Drew–Johnson theorem is played by a single cell \\((i,k)\\) of the product basis.\nRead the PDF (16 pages)"
   }
 ]

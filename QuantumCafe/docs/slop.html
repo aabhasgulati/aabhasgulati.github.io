@@ -62,9 +62,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-title','listing-date','listing-description','listing-model','listing-status',{ data: ['index'] },{ data: ['categories'] }],
+      valueNames: ['listing-title','listing-date','listing-description','listing-model','listing-status',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] }],
       
-      searchColumns: [],
+      searchColumns: ["listing-from","listing-filters","listing-page-layout","listing-date-format","listing-title","listing-date","listing-description","listing-path","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-model"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -156,7 +156,12 @@ ul.task-list li input[type="checkbox"] {
 <h1>Undigested Slop</h1>
 <p>This is a collection of undigested slop proofs and ideas that are free to use. I also provide the main idea of the prompt used to generate this proof. In general, there is no need to cite this. If you are able to derive <em>any</em> interesting insights from anything, please shoot me an email at aabhasgulati7 AT gmail.com.</p>
 <div id="listing-slop-list" class="quarto-listing quarto-listing-container-custom">
-<p><em>Nothing here yet.</em></p>
+<div class="slop-list">
+<ul>
+<li><a href="./slop/separable-completion.html">Completion problems for separable quantum states: graph-theoretic characterizations</a> <span class="slop-meta">22 November 2026 · Claude</span> <span class="slop-desc">When does partial data, all of whose fully specified pieces are separable, always have a separable completion?</span></li>
+<li><a href="./slop/copositive-cubics-not-spectrahedral.html">Copositive <span class="math inline">\(3 \times 3 \times 3\)</span> tensors are not a spectrahedral shadow</a> <span class="slop-meta">3 October 2026</span> <span class="slop-desc">The cone of copositive ternary cubics has no semidefinite lift, via an infinitesimal degeneration over the Puiseux field.</span></li>
+</ul>
+</div>
 <div class="listing-no-matching d-none">
 No matching items
 </div>

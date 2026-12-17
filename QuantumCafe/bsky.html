@@ -1,3 +1,6 @@
+<!-- Included at the end of the Musings page (blog.qmd). Kept inside the page
+     rather than as a separate .js file so browsers never run an outdated copy. -->
+<script>
 // Shows Bluesky threads (several posts replying to each other) on the Musings page,
 // placed by date among the blog posts from musings/.
 // Threads are fetched live from Bluesky's public API whenever the page is opened,
@@ -210,3 +213,4 @@
     })
     .catch(showError);
 })();
+</script>
