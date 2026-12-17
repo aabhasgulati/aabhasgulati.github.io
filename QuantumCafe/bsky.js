@@ -1,18 +1,17 @@
-// Shows recent Bluesky posts on the Musings page.
+// Shows Bluesky threads (several posts replying to each other) on the Musings page.
 // Posts are fetched live from Bluesky's public API whenever the page is opened,
-// so new posts appear without rebuilding the site.
+// so new threads appear without rebuilding the site.
 (function () {
   const HANDLE = "aabhasgulati.bsky.social";
-  const LIMIT = 15;            // how many posts to show
-  const SHOW_REPOSTS = false;  // set to true to also show posts you reposted
+  const MIN_POSTS = 3;   // only show threads with at least this many posts
+  const LIMIT = 10;      // how many threads to show
+  const PAGES = 3;       // how far back to look, in pages of 100 posts
 
   const box = document.getElementById("bsky-feed");
   if (!box) return;
 
   const profileUrl = "https://bsky.app/profile/" + HANDLE;
-  const api = "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed" +
-    "?actor=" + encodeURIComponent(HANDLE) +
-    "&filter=posts_no_replies&limit=" + (SHOW_REPOSTS ? LIMIT : 50);
+  const API = "https://public.api.bsky.app/xrpc/";
 
   function el(tag, cls, text) {
     const e = document.createElement(tag);
@@ -112,42 +111,89 @@
     return null;
   }
 
-  function render(item) {
-    const post = item.post;
-    const url = postUrl(post);
-    const art = el("article", "bsky-post");
-    if (item.reason && item.reason.$type === "app.bsky.feed.defs#reasonRepost") {
-      art.append(el("div", "bsky-repost", "Reposted from " + (post.author.displayName || post.author.handle)));
+  function getJSON(method, params) {
+    const qs = new URLSearchParams(params).toString();
+    return fetch(API + method + "?" + qs).then(r => {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+  }
+
+  // Root posts of your threads, with how many of your posts each thread has.
+  async function findThreads() {
+    const roots = new Map();   // uri -> { post, count }
+    const replies = [];
+    let cursor;
+    for (let i = 0; i < PAGES; i++) {
+      const params = { actor: HANDLE, filter: "posts_and_author_threads", limit: 100 };
+      if (cursor) params.cursor = cursor;
+      const data = await getJSON("app.bsky.feed.getAuthorFeed", params);
+      for (const item of data.feed || []) {
+        if (item.reason || item.post.author.handle !== HANDLE) continue;
+        const reply = item.post.record.reply;
+        if (reply) replies.push(reply.root.uri);
+        else roots.set(item.post.uri, { post: item.post, count: 1 });
+      }
+      cursor = data.cursor;
+      if (!cursor) break;
     }
-    art.append(richText(post.record.text, post.record.facets));
-    const m = media(post.embed, url);
-    if (m) art.append(m);
+    for (const uri of replies) if (roots.has(uri)) roots.get(uri).count++;
+    return [...roots.values()]
+      .filter(t => t.count >= MIN_POSTS)
+      .sort((a, b) => b.post.record.createdAt.localeCompare(a.post.record.createdAt))
+      .slice(0, LIMIT);
+  }
+
+  // The thread's posts in order: follow your own replies down from the root.
+  async function threadPosts(root) {
+    const data = await getJSON("app.bsky.feed.getPostThread", { uri: root.uri, depth: 50, parentHeight: 0 });
+    const posts = [];
+    let node = data.thread;
+    while (node && node.post) {
+      posts.push(node.post);
+      node = (node.replies || [])
+        .filter(r => r.post && r.post.author.did === root.author.did)
+        .sort((a, b) => a.post.record.createdAt.localeCompare(b.post.record.createdAt))[0];
+    }
+    return posts;
+  }
+
+  function render(posts) {
+    const root = posts[0];
+    const url = postUrl(root);
+    const art = el("article", "bsky-post");
+    for (const post of posts) {
+      const part = el("div", "bsky-part");
+      part.append(richText(post.record.text, post.record.facets));
+      const m = media(post.embed, postUrl(post));
+      if (m) part.append(m);
+      art.append(part);
+    }
     const meta = el("div", "bsky-meta");
-    meta.append(link(url, formatDate(post.record.createdAt)));
+    meta.append(link(url, formatDate(root.record.createdAt) + " · " + posts.length + " posts · read on Bluesky"));
     art.append(meta);
     return art;
   }
 
-  fetch(api)
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(data => {
-      let feed = data.feed || [];
-      if (!SHOW_REPOSTS) feed = feed.filter(it => !it.reason);
-      feed = feed.slice(0, LIMIT);
+  function showError() {
+    box.textContent = "";
+    const p = el("p", null, "Could not load posts right now. ");
+    p.append(link(profileUrl, "Read them on Bluesky."));
+    box.append(p);
+  }
+
+  findThreads()
+    .then(threads => Promise.all(threads.map(t => threadPosts(t.post).catch(() => [t.post]))))
+    .then(threads => {
       box.textContent = "";
-      if (!feed.length) {
-        box.append(el("p", null, "No posts yet."));
+      if (!threads.length) {
+        box.append(el("p", null, "No threads yet."));
         return;
       }
-      for (const item of feed) box.append(render(item));
+      for (const posts of threads) box.append(render(posts));
       const more = el("p", "bsky-more");
       more.append(link(profileUrl, "More on Bluesky →"));
       box.append(more);
     })
-    .catch(() => {
-      box.textContent = "";
-      const p = el("p", null, "Could not load posts right now. ");
-      p.append(link(profileUrl, "Read them on Bluesky."));
-      box.append(p);
-    });
+    .catch(showError);
 })();

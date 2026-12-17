@@ -11,7 +11,7 @@ resources:
 
 # Musings
 
-Short thoughts from [Bluesky](https://bsky.app/profile/aabhasgulati.bsky.social){target="_blank"}.
+Longer threads from [Bluesky](https://bsky.app/profile/aabhasgulati.bsky.social){target="_blank"}.
 
 [Follow on Bluesky](https://bsky.app/profile/aabhasgulati.bsky.social){.pill target="_blank"}
 

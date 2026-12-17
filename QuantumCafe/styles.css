@@ -181,8 +181,8 @@ body.quarto-dark .quarto-title-banner .quarto-categories .quarto-category { bord
 }
 .bsky-post:first-child { border-top: 1px solid var(--line); }
 .bsky-text { white-space: pre-wrap; overflow-wrap: anywhere; }
-.bsky-repost, .bsky-meta, .bsky-card-domain { color: var(--muted); font-size: 0.85rem; }
-.bsky-repost { margin-bottom: 0.3rem; }
+.bsky-part + .bsky-part { margin-top: 0.9rem; }
+.bsky-meta, .bsky-card-domain { color: var(--muted); font-size: 0.85rem; }
 .bsky-meta { margin-top: 0.5rem; }
 .bsky-meta a { color: var(--muted); }
 .bsky-images { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
