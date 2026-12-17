@@ -1,5 +1,6 @@
-// Shows Bluesky threads (several posts replying to each other) on the Musings page.
-// Posts are fetched live from Bluesky's public API whenever the page is opened,
+// Shows Bluesky threads (several posts replying to each other) on the Musings page,
+// placed by date among the blog posts from musings/.
+// Threads are fetched live from Bluesky's public API whenever the page is opened,
 // so new threads appear without rebuilding the site.
 (function () {
   const HANDLE = "aabhasgulati.bsky.social";
@@ -7,8 +8,9 @@
   const LIMIT = 10;      // how many threads to show
   const PAGES = 3;       // how far back to look, in pages of 100 posts
 
-  const box = document.getElementById("bsky-feed");
-  if (!box) return;
+  const stream = document.getElementById("musings-stream");  // blog posts, newest first
+  const status = document.getElementById("bsky-status");
+  if (!stream || !status) return;
 
   const profileUrl = "https://bsky.app/profile/" + HANDLE;
   const API = "https://public.api.bsky.app/xrpc/";
@@ -162,6 +164,7 @@
     const root = posts[0];
     const url = postUrl(root);
     const art = el("article", "bsky-post");
+    art.dataset.time = Date.parse(root.record.createdAt);
     for (const post of posts) {
       const part = el("div", "bsky-part");
       part.append(richText(post.record.text, post.record.facets));
@@ -175,25 +178,35 @@
     return art;
   }
 
+  // Put a thread before the first item in the stream that is older than it.
+  function insertByDate(art) {
+    const time = Number(art.dataset.time);
+    for (const item of stream.children) {
+      const t = Number(item.dataset.time || item.dataset.listingDateSort);
+      if (t < time) { stream.insertBefore(art, item); return; }
+    }
+    stream.append(art);
+  }
+
   function showError() {
-    box.textContent = "";
-    const p = el("p", null, "Could not load posts right now. ");
+    status.textContent = "";
+    const p = el("p", null, "Could not load threads from Bluesky right now. ");
     p.append(link(profileUrl, "Read them on Bluesky."));
-    box.append(p);
+    status.append(p);
   }
 
   findThreads()
     .then(threads => Promise.all(threads.map(t => threadPosts(t.post).catch(() => [t.post]))))
     .then(threads => {
-      box.textContent = "";
-      if (!threads.length) {
-        box.append(el("p", null, "No threads yet."));
+      status.textContent = "";
+      for (const posts of threads) insertByDate(render(posts));
+      if (!stream.children.length) {
+        status.append(el("p", null, "Nothing here yet."));
         return;
       }
-      for (const posts of threads) box.append(render(posts));
       const more = el("p", "bsky-more");
       more.append(link(profileUrl, "More on Bluesky →"));
-      box.append(more);
+      status.append(more);
     })
     .catch(showError);
 })();

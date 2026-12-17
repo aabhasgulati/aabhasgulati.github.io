@@ -171,15 +171,23 @@ body.quarto-dark .quarto-title-banner .quarto-categories .quarto-category { bord
 .slop-note p + p { margin-top: 0.5rem; }
 /* Proof pages: the date is shown in .slop-note, so hide Quarto's "Published" block */
 #title-block-header { padding-top: 2rem; }
-#title-block-header .quarto-title-meta { display: none !important; }
+body:has(.slop-note) #title-block-header .quarto-title-meta { display: none !important; }
+/* Blog posts: show just the date, without Quarto's "Published" label */
+#title-block-header .quarto-title-meta-heading { display: none !important; }
+#title-block-header .quarto-title-meta-contents .date { color: var(--muted); }
 
 /* Musings: Bluesky posts */
-#bsky-feed { margin-top: 1.5rem; }
-.bsky-post {
+#musings-stream { margin-top: 1.5rem; }
+.bsky-post, .blog-item {
   padding: 1.1rem 0;
   border-bottom: 1px solid var(--line);
 }
-.bsky-post:first-child { border-top: 1px solid var(--line); }
+#musings-stream > :first-child { border-top: 1px solid var(--line); }
+.blog-item p { margin: 0; }
+.blog-meta, .blog-title, .blog-desc, .blog-read { display: block; }
+.blog-meta { color: var(--muted); font-size: 0.85rem; }
+.blog-title { font-family: Georgia, "Times New Roman", serif; font-size: 1.3rem; font-weight: 600; margin: 0.2rem 0 0.3rem; }
+.blog-read { margin-top: 0.4rem; font-size: 0.95rem; }
 .bsky-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 .bsky-part + .bsky-part { margin-top: 0.9rem; }
 .bsky-meta, .bsky-card-domain { color: var(--muted); font-size: 0.85rem; }

@@ -5,18 +5,30 @@ page-layout: custom
 description: "Musings by Aabhas Gulati on quantum information, entropy and resource theories."
 resources:
   - bsky.js
+listing:
+  id: musings-list
+  contents:
+    - "musings/*.md"
+    - "musings/*.qmd"
+  sort: "date desc"
+  template: musings.ejs
+  date-format: "D MMMM YYYY"
+  fields: [title, date, description]
 ---
 
 ::: {.page}
 
 # Musings
 
-Longer threads from [Bluesky](https://bsky.app/profile/aabhasgulati.bsky.social){target="_blank"}.
+Blog posts, and longer threads from [Bluesky](https://bsky.app/profile/aabhasgulati.bsky.social){target="_blank"}.
 
 [Follow on Bluesky](https://bsky.app/profile/aabhasgulati.bsky.social){.pill target="_blank"}
 
-::: {#bsky-feed}
-Loading posts… If nothing appears, [read them on Bluesky](https://bsky.app/profile/aabhasgulati.bsky.social){target="_blank"}.
+::: {#musings-list}
+:::
+
+::: {#bsky-status}
+Loading threads from Bluesky… If nothing appears, [read them on Bluesky](https://bsky.app/profile/aabhasgulati.bsky.social){target="_blank"}.
 :::
 
 ```{=html}

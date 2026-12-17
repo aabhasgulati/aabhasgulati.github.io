@@ -5,6 +5,8 @@ project:
     - "*.qmd"
     - "slop/*.md"
     - "slop/*.qmd"
+    - "musings/*.md"
+    - "musings/*.qmd"
     - "!posts/"
 
 website:

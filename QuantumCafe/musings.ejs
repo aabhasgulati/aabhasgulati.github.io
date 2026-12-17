@@ -1,0 +1,7 @@
+::: {#musings-stream}
+<% for (const item of items) { %>
+::: {.blog-item <%= metadataAttrs(item) %>}
+[Blog post · <%= item.date %>]{.blog-meta} [[<%= item.title %>](<%- item.path %>)]{.blog-title}<% if (item.description) { %> [<%= item.description %>]{.blog-desc}<% } %> [Read →](<%- item.path %>){.blog-read}
+:::
+<% } %>
+:::
