@@ -172,3 +172,32 @@ body.quarto-dark .quarto-title-banner .quarto-categories .quarto-category { bord
 /* Proof pages: the date is shown in .slop-note, so hide Quarto's "Published" block */
 #title-block-header { padding-top: 2rem; }
 #title-block-header .quarto-title-meta { display: none !important; }
+
+/* Musings: Bluesky posts */
+#bsky-feed { margin-top: 1.5rem; }
+.bsky-post {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.bsky-post:first-child { border-top: 1px solid var(--line); }
+.bsky-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.bsky-repost, .bsky-meta, .bsky-card-domain { color: var(--muted); font-size: 0.85rem; }
+.bsky-repost { margin-bottom: 0.3rem; }
+.bsky-meta { margin-top: 0.5rem; }
+.bsky-meta a { color: var(--muted); }
+.bsky-images { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
+.bsky-images a { border: none !important; }
+.bsky-images img { max-height: 280px; max-width: 100%; border-radius: 8px; border: 1px solid var(--line); }
+.bsky-card, .bsky-quote {
+  display: block;
+  margin-top: 0.7rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line) !important;
+  border-radius: 8px;
+  color: var(--ink);
+}
+.bsky-card:hover, .bsky-quote:hover { background: var(--accent-soft); color: var(--ink); }
+.bsky-card-title, .bsky-quote-author { display: block; font-weight: 500; }
+.bsky-card-domain { display: block; }
+.bsky-quote-text { display: block; white-space: pre-wrap; font-size: 0.95rem; color: var(--muted); }
+.bsky-more { margin-top: 1.2rem; }

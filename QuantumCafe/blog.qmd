@@ -3,12 +3,24 @@ title: ""
 pagetitle: "Musings"
 page-layout: custom
 description: "Musings by Aabhas Gulati on quantum information, entropy and resource theories."
+resources:
+  - bsky.js
 ---
 
 ::: {.page}
 
 # Musings
 
-More soon.
+Short thoughts from [Bluesky](https://bsky.app/profile/aabhasgulati.bsky.social){target="_blank"}.
+
+[Follow on Bluesky](https://bsky.app/profile/aabhasgulati.bsky.social){.pill target="_blank"}
+
+::: {#bsky-feed}
+Loading posts… If nothing appears, [read them on Bluesky](https://bsky.app/profile/aabhasgulati.bsky.social){target="_blank"}.
+:::
+
+```{=html}
+<script src="bsky.js"></script>
+```
 
 :::
