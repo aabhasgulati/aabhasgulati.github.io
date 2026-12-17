@@ -4,9 +4,7 @@ date: 2026-12-17
 model: ChatGPT
 description: Explicit $A \in \mathcal{CP}_4$, $B \in \mathcal{CP}_2$ with cp-ranks 4 and 2 but $\operatorname{cpr}(A \otimes B) = 7$
 revised: '2026-12-17'
-status: Edited research draft; not peer reviewed
 abstract: Completely positive rank is submultiplicative under Kronecker products, but equality need not hold. We exhibit matrices of orders four and two with cp-ranks four and two whose Kronecker product has cp-rank exactly seven. An explicit nonnegative factor proves the upper bound. The matching lower bound follows from the kernel, a zero block, and a rank constraint on two positive semidefinite block matrices. A direct sum gives a single matrix whose tensor square has strictly submultiplicative cp-rank, and whose asymptotic cp-rank is strictly smaller than its cp-rank.
-subtitle: AI-assisted research draft · revised 17 December 2026
 ---
 
 

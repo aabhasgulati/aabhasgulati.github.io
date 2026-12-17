@@ -4,9 +4,7 @@ date: 2026-11-22
 model: Claude
 description: When does partial data, all of whose fully specified pieces are separable, always have a separable completion?
 revised: '2026-12-17'
-status: Edited research draft; not peer reviewed
 abstract: 'We study three completion problems for separable quantum states: extending reduced states on overlapping sets of parties, completing principal compressions on rectangles of a product basis, and completing pairwise completely positive pairs in the diagonal-unitary-invariant sector. For reduced states, universal extension is possible exactly for acyclic marginal hypergraphs whose repeated parties are classical. For rectangular compressions, we prove exact criteria for two rectangles, linear families, and strong-product graph patterns, together with a general constructive sufficient condition. For pairwise completely positive pairs, the completable graphs are exactly the block graphs; the PPT analogue instead requires chordality. The general rectangle characterization remains a conjecture.'
-subtitle: AI-assisted research draft · revised 17 December 2026
 ---
 
 
@@ -29,7 +27,7 @@ The main results are as follows.
 | Pairwise completely positive pairs | Block graphs |
 | PPT pairs in the same invariant sector | Chordal graphs |
 
-For arbitrary rectangle families, an explicit gluing order gives a sufficient condition. Necessity remains open. Numerical evidence reported in the source notes is not used as a proof of that conjecture.
+For arbitrary rectangle families, an explicit gluing order gives a sufficient condition. Necessity remains open.
 
 ## Conventions
 
@@ -307,9 +305,7 @@ p(x,y)&=(x_1^2+x_2^2+x_3^2)(y_1^2+y_2^2)
 $$
 It is nonnegative but cannot be a sum of nonnegative forms on the two row edges. Its block matrix has diagonal $I$ and edge blocks $-Z,-X$. Pairing with the partial data in Proposition 6 gives $\tfrac12(6-4-4)=-1$, whereas a local block-positive decomposition would give a nonnegative pairing.
 
-## Evidence and open problems
-
-The source notes report searches on small grids using PPT completion and higher separability relaxations. The enumeration code, solver settings, and certificates were not supplied with the website manuscripts. Those computations are therefore not invoked as theorems or as reproducible certificates here. The exact obstructions and constructions proved above stand independently of them.
+## Open problems
 
 The main unresolved question is necessity in Conjecture 12. A solution would require a structural obstruction for every connected family without a gluing order. Further questions include a classification for PPT rectangular completion, data-dependent compatibility criteria on forbidden patterns, multipartite box families, and bounds on the number of product terms in the constructed completion. Formula (2) multiplies the lengths of its two input decompositions; whether a substantially shorter general gluing exists is open here.
 

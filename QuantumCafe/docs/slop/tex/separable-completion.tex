@@ -52,13 +52,6 @@
 \setcounter{secnumdepth}{5}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{microtype}
-\usepackage{fancyhdr}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small Research manuscript}
-\fancyhead[R]{\small Revised 17 December 2026}
-\fancyfoot[C]{\thepage}
-\setlength{\headheight}{14pt}
 \setlength{\emergencystretch}{3em}
 \AtBeginDocument{\hypersetup{breaklinks=true}\renewcommand{\abstractname}{Abstract}}
 \ifLuaTeX
@@ -77,13 +70,6 @@
   pdfcreator={LaTeX via pandoc}}
 
 \title{Completion problems for separable quantum states}
-\usepackage{etoolbox}
-\makeatletter
-\providecommand{\subtitle}[1]{% add subtitle to \maketitle
-  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
-}
-\makeatother
-\subtitle{AI-assisted research draft · revised 17 December 2026}
 \author{}
 \date{2026-11-22}
 
@@ -159,8 +145,7 @@ PPT pairs in the same invariant sector & Chordal graphs \\
 \end{longtable}
 
 For arbitrary rectangle families, an explicit gluing order gives a
-sufficient condition. Necessity remains open. Numerical evidence
-reported in the source notes is not used as a proof of that conjecture.
+sufficient condition. Necessity remains open.
 
 \hypertarget{conventions}{%
 \section{Conventions}\label{conventions}}
@@ -683,15 +668,8 @@ row edges. Its block matrix has diagonal \(I\) and edge blocks
 \(\tfrac12(6-4-4)=-1\), whereas a local block-positive decomposition
 would give a nonnegative pairing.
 
-\hypertarget{evidence-and-open-problems}{%
-\section{Evidence and open problems}\label{evidence-and-open-problems}}
-
-The source notes report searches on small grids using PPT completion and
-higher separability relaxations. The enumeration code, solver settings,
-and certificates were not supplied with the website manuscripts. Those
-computations are therefore not invoked as theorems or as reproducible
-certificates here. The exact obstructions and constructions proved above
-stand independently of them.
+\hypertarget{open-problems}{%
+\section{Open problems}\label{open-problems}}
 
 The main unresolved question is necessity in Conjecture 12. A solution
 would require a structural obstruction for every connected family

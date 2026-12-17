@@ -3,9 +3,7 @@ title: Copositive $3 \times 3 \times 3$ tensors are not a spectrahedral shadow
 date: 2026-10-03
 description: The cone of copositive ternary cubics has no semidefinite lift, via an infinitesimal degeneration over the Puiseux field.
 revised: '2026-12-17'
-status: Edited research draft; not peer reviewed
 abstract: The cone of homogeneous ternary cubics nonnegative on the nonnegative orthant has no finite semidefinite lift. We prove this using an explicit one-parameter family of copositive cubics. Over the real Puiseux field, every even-power substitution of the family fails to be a sum of squares. The obstruction follows from valuations and divisibility along an irreducible hypersurface. The criterion of Bodirsky, Kummer, and Thom then implies nonrepresentability. Over the real numbers, each fixed exponent fails on a sufficiently small positive parameter interval.
-subtitle: AI-assisted research draft · revised 17 December 2026
 ---
 
 

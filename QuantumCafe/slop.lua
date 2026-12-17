@@ -17,26 +17,21 @@ function Pandoc(doc)
 
   local note = pandoc.List()
   if date then
-    note:extend({ pandoc.Str(date), pandoc.Str(" · ") })
+    note:insert(pandoc.Str(date))
   end
-  note:insert(pandoc.Str("AI source: "))
   if model then
+    if date then note:insert(pandoc.Str(" · ")) end
     note:insert(pandoc.Strong({ pandoc.Str(model) }))
-  else
-    note:insert(pandoc.Str("an AI model"))
   end
-  note:insert(pandoc.Str(". Edited for exposition and proof structure."))
   if status then
-    note:extend({ pandoc.Space(), pandoc.Str("Status: "), pandoc.Emph({ pandoc.Str(status) }), pandoc.Str(".") })
+    if date or model then note:insert(pandoc.Str(" · ")) end
+    note:insert(pandoc.Emph({ pandoc.Str(status) }))
   end
 
-  local blocks = pandoc.List({ pandoc.Para(note) })
+  local blocks = pandoc.List()
+  if #note > 0 then blocks:insert(pandoc.Para(note)) end
 
   local revised = field(doc.meta, "revised")
-  if revised then
-    blocks:insert(pandoc.Para({ pandoc.Str("Revised: " .. revised .. ".") }))
-  end
-
   local input = quarto.doc.input_file
   if revised and input then
     local stem = input:match("([^/]+)%.[^.]+$")

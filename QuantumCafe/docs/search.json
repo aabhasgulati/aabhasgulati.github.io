@@ -53,7 +53,7 @@
     "href": "slop/bosonic-ppt-maximal-schmidt.html",
     "title": "Bosonic PPT states with asymptotically maximal Schmidt number",
     "section": "",
-    "text": "26 September 2026 · AI source: an AI model. Edited for exposition and proof structure. Status: Edited research draft; not peer reviewed.\nRevised: 2026-12-17.\nDownload manuscript PDF LaTeX source"
+    "text": "26 September 2026\nDownload manuscript PDF LaTeX source"
   },
   {
     "objectID": "slop/bosonic-ppt-maximal-schmidt.html#introduction",
@@ -109,7 +109,7 @@
     "href": "slop/copositive-cubics-not-spectrahedral.html",
     "title": "Copositive \\(3 \\times 3 \\times 3\\) tensors are not a spectrahedral shadow",
     "section": "",
-    "text": "3 October 2026 · AI source: an AI model. Edited for exposition and proof structure. Status: Edited research draft; not peer reviewed.\nRevised: 2026-12-17.\nDownload manuscript PDF LaTeX source"
+    "text": "3 October 2026\nDownload manuscript PDF LaTeX source"
   },
   {
     "objectID": "slop/copositive-cubics-not-spectrahedral.html#introduction-and-main-result",
@@ -165,7 +165,7 @@
     "href": "slop/cp-rank-nonmultiplicativity.html",
     "title": "Completely positive rank is not multiplicative under Kronecker products",
     "section": "",
-    "text": "17 December 2026 · AI source: ChatGPT. Edited for exposition and proof structure. Status: Edited research draft; not peer reviewed.\nRevised: 2026-12-17.\nDownload manuscript PDF LaTeX source"
+    "text": "17 December 2026 · ChatGPT\nDownload manuscript PDF LaTeX source"
   },
   {
     "objectID": "slop/cp-rank-nonmultiplicativity.html#introduction",
@@ -228,7 +228,7 @@
     "href": "slop/pcp-no-sdp-lift.html",
     "title": "PCP\\(_3\\) and PCP\\(_4\\) have no finite SDP lift",
     "section": "",
-    "text": "5 October 2026 · AI source: an AI model. Edited for exposition and proof structure. Status: Edited research draft; not peer reviewed.\nRevised: 2026-12-17.\nDownload manuscript PDF LaTeX source"
+    "text": "5 October 2026\nDownload manuscript PDF LaTeX source"
   },
   {
     "objectID": "slop/pcp-no-sdp-lift.html#introduction-and-main-result",
@@ -291,7 +291,7 @@
     "href": "slop/ppt-compositions.html",
     "title": "Compositions of PPT maps and semidefinite representability",
     "section": "",
-    "text": "13 November 2026 · AI source: Claude. Edited for exposition and proof structure. Status: Edited research draft; not peer reviewed.\nRevised: 2026-12-17.\nDownload manuscript PDF LaTeX source\nPrompt: Show that compositions of two PPT maps form a set that is not semidefinite representable."
+    "text": "13 November 2026 · Claude\nDownload manuscript PDF LaTeX source\nPrompt: Show that compositions of two PPT maps form a set that is not semidefinite representable."
   },
   {
     "objectID": "slop/ppt-compositions.html#introduction",
@@ -361,14 +361,14 @@
     "href": "slop/separable-completion.html",
     "title": "Completion problems for separable quantum states",
     "section": "",
-    "text": "22 November 2026 · AI source: Claude. Edited for exposition and proof structure. Status: Edited research draft; not peer reviewed.\nRevised: 2026-12-17.\nDownload manuscript PDF LaTeX source"
+    "text": "22 November 2026 · Claude\nDownload manuscript PDF LaTeX source"
   },
   {
     "objectID": "slop/separable-completion.html#introduction-and-organization",
     "href": "slop/separable-completion.html#introduction-and-organization",
     "title": "Completion problems for separable quantum states",
     "section": "1 Introduction and organization",
-    "text": "1 Introduction and organization\nClassical matrix completion asks when every locally admissible partial matrix has a global completion in a specified cone. Positive semidefinite completion is governed by chordal graphs [1], while completely positive completion is governed by block graphs [2]. For separable quantum states, the answer depends on what the partial data represent.\nNavascués, Baccari, and Acín [7] study the entanglement marginal problem through convergent semidefinite hierarchies. Here the question is structural: which patterns allow every locally consistent admissible datum to extend? The witness formulation also connects with sparse positive semidefinite decompositions [8].\nThis paper distinguishes three settings. Reduced states are related by partial trace; rectangular principal compressions are related by restriction to local coordinate subspaces; diagonal-unitary-invariant states are represented by a pair of matrices. These operations produce different completion problems and different graph criteria.\nThe main results are as follows.\n\n\n\n\n\n\n\nData\nExact criterion for universal completion\n\n\n\n\nReduced states with classical and quantum parties\nAcyclic hypergraph; each quantum party appears at most once\n\n\nTwo rectangular compressions\nDisjoint; one shared cell; or an allowed one-dimensional overlap\n\n\nRectangles sharing at most one cell pairwise\nForests in both row and column incidence graphs, plus the box condition\n\n\nStrong-product graph pattern\nBoth factors cluster graphs; or one edgeless and the other chordal\n\n\nPairwise completely positive pairs\nBlock graphs\n\n\nPPT pairs in the same invariant sector\nChordal graphs\n\n\n\nFor arbitrary rectangle families, an explicit gluing order gives a sufficient condition. Necessity remains open. Numerical evidence reported in the source notes is not used as a proof of that conjecture."
+    "text": "1 Introduction and organization\nClassical matrix completion asks when every locally admissible partial matrix has a global completion in a specified cone. Positive semidefinite completion is governed by chordal graphs [1], while completely positive completion is governed by block graphs [2]. For separable quantum states, the answer depends on what the partial data represent.\nNavascués, Baccari, and Acín [7] study the entanglement marginal problem through convergent semidefinite hierarchies. Here the question is structural: which patterns allow every locally consistent admissible datum to extend? The witness formulation also connects with sparse positive semidefinite decompositions [8].\nThis paper distinguishes three settings. Reduced states are related by partial trace; rectangular principal compressions are related by restriction to local coordinate subspaces; diagonal-unitary-invariant states are represented by a pair of matrices. These operations produce different completion problems and different graph criteria.\nThe main results are as follows.\n\n\n\n\n\n\n\nData\nExact criterion for universal completion\n\n\n\n\nReduced states with classical and quantum parties\nAcyclic hypergraph; each quantum party appears at most once\n\n\nTwo rectangular compressions\nDisjoint; one shared cell; or an allowed one-dimensional overlap\n\n\nRectangles sharing at most one cell pairwise\nForests in both row and column incidence graphs, plus the box condition\n\n\nStrong-product graph pattern\nBoth factors cluster graphs; or one edgeless and the other chordal\n\n\nPairwise completely positive pairs\nBlock graphs\n\n\nPPT pairs in the same invariant sector\nChordal graphs\n\n\n\nFor arbitrary rectangle families, an explicit gluing order gives a sufficient condition. Necessity remains open."
   },
   {
     "objectID": "slop/separable-completion.html#conventions",
@@ -427,11 +427,11 @@
     "text": "9 Sparse witnesses and duality\nLet \\(\\operatorname{BP}(R)=\\operatorname{SEP}(R)^*\\) be the block-positive cone. For a rectangle family let \\(E(\\mathcal R)=\\bigcup_RR\\times R\\) be the specified matrix positions.\nProposition 15. If \\(\\mathcal R\\) is completable, every block-positive matrix supported on \\(E(\\mathcal R)\\) is a sum of block-positive matrices supported on the individual rectangles. If the rectangles cover the grid, the converse holds.\nProof. Let \\(\\pi\\) restrict to specified positions, \\(C=\\pi(\\operatorname{SEP})\\), and \\(P\\) be the cone of consistent locally separable data. Then \\(C^*\\) consists of the sparse block-positive matrices, while \\(P^*\\) is the sum of the embedded local block-positive cones.\nThis sum is closed. On each local block-positive cone, trace is strictly positive on every nonzero element: it is a positive multiple of the average of the nonnegative product-vector quadratic form, and a zero average forces that form, hence the matrix, to vanish. Compactness of the unit-norm section gives a norm bound by trace. Thus a convergent sum has bounded summands and a convergent subsequence of decompositions.\nCompletability says \\(C=P\\), which gives the decomposition by duality. Conversely, equality of the dual cones gives \\(\\overline C=P\\). When all diagonal positions are specified, traces of any convergent sequence of completable data bound the traces, hence norms, of their positive completions. A subsequence converges in the closed separable cone, proving \\(C\\) closed and therefore \\(C=P\\). \\(\\square\\)\nFor product patterns, Theorem 10 therefore also characterizes when every sparse nonnegative bi-Hermitian form decomposes into nonnegative forms on products of cliques. The real-variable version follows by the same arguments with real product vectors. One explicit failure on a path is \\[\n\\begin{aligned}\np(x,y)&=(x_1^2+x_2^2+x_3^2)(y_1^2+y_2^2)\n-2x_1x_2(y_1^2-y_2^2)-4x_2x_3y_1y_2\\\\\n&=(x_1y_1-x_2y_1+x_3y_2)^2\n+(x_1y_2+x_2y_2-x_3y_1)^2.\n\\end{aligned}\n\\] It is nonnegative but cannot be a sum of nonnegative forms on the two row edges. Its block matrix has diagonal \\(I\\) and edge blocks \\(-Z,-X\\). Pairing with the partial data in Proposition 6 gives \\(\\tfrac12(6-4-4)=-1\\), whereas a local block-positive decomposition would give a nonnegative pairing."
   },
   {
-    "objectID": "slop/separable-completion.html#evidence-and-open-problems",
-    "href": "slop/separable-completion.html#evidence-and-open-problems",
+    "objectID": "slop/separable-completion.html#open-problems",
+    "href": "slop/separable-completion.html#open-problems",
     "title": "Completion problems for separable quantum states",
-    "section": "10 Evidence and open problems",
-    "text": "10 Evidence and open problems\nThe source notes report searches on small grids using PPT completion and higher separability relaxations. The enumeration code, solver settings, and certificates were not supplied with the website manuscripts. Those computations are therefore not invoked as theorems or as reproducible certificates here. The exact obstructions and constructions proved above stand independently of them.\nThe main unresolved question is necessity in Conjecture 12. A solution would require a structural obstruction for every connected family without a gluing order. Further questions include a classification for PPT rectangular completion, data-dependent compatibility criteria on forbidden patterns, multipartite box families, and bounds on the number of product terms in the constructed completion. Formula (2) multiplies the lengths of its two input decompositions; whether a substantially shorter general gluing exists is open here."
+    "section": "10 Open problems",
+    "text": "10 Open problems\nThe main unresolved question is necessity in Conjecture 12. A solution would require a structural obstruction for every connected family without a gluing order. Further questions include a classification for PPT rectangular completion, data-dependent compatibility criteria on forbidden patterns, multipartite box families, and bounds on the number of product terms in the constructed completion. Formula (2) multiplies the lengths of its two input decompositions; whether a substantially shorter general gluing exists is open here."
   },
   {
     "objectID": "slop/separable-completion.html#references",
@@ -445,7 +445,7 @@
     "href": "slop/three-qubits-exact-sdp.html",
     "title": "An exact SDP for three identical mixed qubits",
     "section": "",
-    "text": "7 October 2026 · AI source: an AI model. Edited for exposition and proof structure. Status: Edited research draft; not peer reviewed.\nRevised: 2026-12-17.\nDownload manuscript PDF LaTeX source"
+    "text": "7 October 2026\nDownload manuscript PDF LaTeX source"
   },
   {
     "objectID": "slop/three-qubits-exact-sdp.html#introduction-and-the-matrix-moment-criterion",

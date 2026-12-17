@@ -2,7 +2,7 @@
 
 All seven Undigested Slop entries now contain research manuscripts rather than PDF summaries. Each has an abstract, numbered sections, definitions, theorem statements, proofs, scope, and references. The website and PDFs use the same Markdown source. Standalone LaTeX exports are in `slop/tex/`; the earlier PDFs remain in Git history.
 
-These are edited research drafts. The revision includes an argument-level reading, checks of the central cited inputs, and exact algebraic verification of explicit certificates. It is not an independent referee report or an exhaustive priority search. Authorship, submission venue, and any venue-specific AI declaration have not been assigned on the user's behalf.
+The revision includes an argument-level reading, checks of the central cited inputs, and exact algebraic verification of explicit certificates. It is not an independent referee report or an exhaustive priority search.
 
 ## Changes by manuscript
 
@@ -39,6 +39,6 @@ quarto render QuantumCafe
 
 The verification script requires SymPy. It checks the exact cp-rank factors and kernel, copositive edge identities, PCP limiting/derivative identities for powers 1–4, qubit matrix and boundary identities, the completion cross and corrected diamond, the path's PPT obstruction, and bosonic integer rounding for dimensions 4–1000. Finite-power checks verify transcription; the manuscript proofs supply the all-exponent arguments.
 
-PDF generation requires Pandoc and pdflatex with standard AMS, Latin Modern, microtype, mathtools, fancyhdr, and hyperref packages. It runs two LaTeX passes and reports overfull boxes. Quarto uses the generated PDFs as static resources; the existing deployment workflow needs no TeX installation. Individual standalone `.tex` files may also be compiled directly with two pdflatex passes.
+PDF generation requires Pandoc and pdflatex with standard AMS, Latin Modern, microtype, mathtools, and hyperref packages. It runs two LaTeX passes and reports overfull boxes. Quarto uses the generated PDFs as static resources; the existing deployment workflow needs no TeX installation. Individual standalone `.tex` files may also be compiled directly with two pdflatex passes.
 
 The full website render and seven PDF builds passed. Exact certificate checks passed. Output/source agreement, section anchors, and manuscript download links are checked separately during the revision.

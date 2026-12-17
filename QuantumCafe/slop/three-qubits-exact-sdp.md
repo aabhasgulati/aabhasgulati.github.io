@@ -3,9 +3,7 @@ title: An exact SDP for three identical mixed qubits
 date: 2026-10-07
 description: The convex hull of $\rho^{\otimes 3}$ over the Bloch ball is a spectrahedron in its moment coordinates, cut out by one $8 \times 8$ Hermitian LMI.
 revised: '2026-12-17'
-status: Edited research draft; not peer reviewed
 abstract: We give an exact semidefinite description of the convex hull of three identical copies of an arbitrary mixed qubit state. In the twenty moment coordinates of degree at most three on the Bloch ball, the body is described by normalization and one $8\times8$ Hermitian linear matrix inequality. The proof establishes a degree-bounded certificate for every cubic nonnegative on the ball, using Hildebrand's representation on the two-sphere and Hilbert's theorem on ternary quartics. It also shows that the ordinary order-two moment relaxation is exact for cubic objectives on the three-dimensional ball.
-subtitle: AI-assisted research draft · revised 17 December 2026
 ---
 
 

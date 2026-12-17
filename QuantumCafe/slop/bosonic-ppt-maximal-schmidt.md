@@ -3,9 +3,7 @@ title: Bosonic PPT states with asymptotically maximal Schmidt number
 date: 2026-09-26
 description: A symmetric-subspace adaptation of the Johnston–Lovitz method gives bosonic PPT states on $\mathbb{C}^d \otimes \mathbb{C}^d$ with Schmidt number $d - 2\sqrt{d} + O(1)$
 revised: '2026-12-17'
-status: Edited research draft; not peer reviewed
 abstract: We adapt the perturbative construction of Johnston and Lovitz to states supported on the symmetric subspace of two identical local systems. In equal local dimension, their low-rank reference state is already separable and bosonic. Restricting the perturbation to complex symmetric coefficient matrices replaces the ordinary determinantal variety by its symmetric counterpart. The resulting states are PPT and have Schmidt number at least $d-\lfloor(\sqrt{16d-7}-1)/2\rfloor=d-2\sqrt d+O(1)$. Their Schmidt number divided by local dimension therefore tends to one. The construction and the support argument are explicit; the spectral input is quoted from Johnston and Lovitz.
-subtitle: AI-assisted research draft · revised 17 December 2026
 ---
 
 
