@@ -44,9 +44,7 @@ function Pandoc(doc)
       blocks:insert(pandoc.Para({
         pandoc.Link({ pandoc.Str("Download manuscript PDF") }, stem .. ".pdf", "", pandoc.Attr("", { "pill" })),
         pandoc.Space(),
-        pandoc.Link({ pandoc.Str("LaTeX source") }, "tex/" .. stem .. ".tex"),
-        pandoc.Str(" · "),
-        pandoc.Link({ pandoc.Str("Original PDF") }, "originals/" .. stem .. ".pdf")
+        pandoc.Link({ pandoc.Str("LaTeX source") }, "tex/" .. stem .. ".tex")
       }))
     end
   end

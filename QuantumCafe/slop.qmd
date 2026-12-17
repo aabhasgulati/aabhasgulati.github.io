@@ -2,7 +2,7 @@
 title: ""
 pagetitle: "Undigested Slop"
 page-layout: custom
-description: "AI-assisted mathematical manuscripts, edited for readability, with full proofs, downloadable PDFs, and original drafts."
+description: "AI-assisted mathematical manuscripts, edited for readability, with full proofs and downloadable PDFs."
 listing:
   id: slop-list
   contents:
