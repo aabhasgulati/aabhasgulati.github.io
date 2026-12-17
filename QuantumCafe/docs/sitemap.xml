@@ -2,46 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://aabhasgulati.github.io/blog.html</loc>
-    <lastmod>2026-12-17T16:00:27.383Z</lastmod>
+    <lastmod>2026-12-17T16:37:35.399Z</lastmod>
   </url>
   <url>
     <loc>https://aabhasgulati.github.io/index.html</loc>
-    <lastmod>2026-12-17T16:00:27.739Z</lastmod>
+    <lastmod>2026-12-17T16:37:36.703Z</lastmod>
   </url>
   <url>
     <loc>https://aabhasgulati.github.io/research.html</loc>
-    <lastmod>2026-12-17T16:00:28.199Z</lastmod>
+    <lastmod>2026-12-17T16:37:37.252Z</lastmod>
   </url>
   <url>
     <loc>https://aabhasgulati.github.io/slop.html</loc>
-    <lastmod>2026-12-17T16:00:28.703Z</lastmod>
+    <lastmod>2026-12-17T16:37:37.888Z</lastmod>
   </url>
   <url>
     <loc>https://aabhasgulati.github.io/talks.html</loc>
-    <lastmod>2026-12-17T16:00:29.043Z</lastmod>
+    <lastmod>2026-12-17T16:37:38.320Z</lastmod>
   </url>
   <url>
     <loc>https://aabhasgulati.github.io/slop/bosonic-ppt-maximal-schmidt.html</loc>
-    <lastmod>2026-12-17T16:00:29.395Z</lastmod>
+    <lastmod>2026-12-17T16:37:38.812Z</lastmod>
   </url>
   <url>
     <loc>https://aabhasgulati.github.io/slop/copositive-cubics-not-spectrahedral.html</loc>
-    <lastmod>2026-12-17T16:00:29.743Z</lastmod>
+    <lastmod>2026-12-17T16:37:39.320Z</lastmod>
+  </url>
+  <url>
+    <loc>https://aabhasgulati.github.io/slop/cp-rank-nonmultiplicativity.html</loc>
+    <lastmod>2026-12-17T16:37:39.808Z</lastmod>
   </url>
   <url>
     <loc>https://aabhasgulati.github.io/slop/pcp-no-sdp-lift.html</loc>
-    <lastmod>2026-12-17T16:00:30.123Z</lastmod>
+    <lastmod>2026-12-17T16:37:40.388Z</lastmod>
   </url>
   <url>
     <loc>https://aabhasgulati.github.io/slop/ppt-compositions.html</loc>
-    <lastmod>2026-12-17T16:00:30.559Z</lastmod>
+    <lastmod>2026-12-17T16:37:41.016Z</lastmod>
   </url>
   <url>
     <loc>https://aabhasgulati.github.io/slop/separable-completion.html</loc>
-    <lastmod>2026-12-17T16:00:30.899Z</lastmod>
+    <lastmod>2026-12-17T16:37:41.536Z</lastmod>
   </url>
   <url>
     <loc>https://aabhasgulati.github.io/slop/three-qubits-exact-sdp.html</loc>
-    <lastmod>2026-12-17T16:00:31.263Z</lastmod>
+    <lastmod>2026-12-17T16:37:42.028Z</lastmod>
   </url>
 </urlset>

@@ -6,6 +6,7 @@
   {
     "listing": "/slop.html",
     "items": [
+      "/slop/cp-rank-nonmultiplicativity.html",
       "/slop/separable-completion.html",
       "/slop/ppt-compositions.html",
       "/slop/three-qubits-exact-sdp.html",

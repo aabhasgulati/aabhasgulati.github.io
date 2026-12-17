@@ -63,6 +63,13 @@
     "text": "3 October 2026 · Written by an AI model, not by me.\n\nLet \\(\\mathcal{C}_{3,3}\\) be the cone of homogeneous ternary cubics that are nonnegative on the nonnegative orthant, i.e. copositive symmetric \\(3 \\times 3 \\times 3\\) tensors.\nTheorem. \\(\\mathcal{C}_{3,3}\\) is not a spectrahedral shadow. There is no integer \\(r \\ge 1\\) for which every \\(f \\in \\mathcal{C}_{3,3}\\) has \\(f(x^{2r}, y^{2r}, z^{2r})\\) equal to a sum of squares.\nThe proof uses the Bodirsky–Kummer–Thom criterion and an explicit one-parameter family of copositive cubics \\(F_t\\), whose zero set changes at \\(t = 0\\). Over the field of real Puiseux series, with \\(t\\) infinitesimal, no even-power substitution of \\(F_t\\) is a sum of squares. As a corollary, copositive cubics in \\(n \\ge 3\\) variables are not a spectrahedral shadow either.\nRead the PDF (6 pages)"
   },
   {
+    "objectID": "slop/cp-rank-nonmultiplicativity.html",
+    "href": "slop/cp-rank-nonmultiplicativity.html",
+    "title": "Completely positive rank is not multiplicative under Kronecker products",
+    "section": "",
+    "text": "17 December 2026 · Written by ChatGPT, not by me.\n\nThe cp-rank \\(\\operatorname{cpr}(M)\\) of a completely positive matrix is the least number of columns in a nonnegative factorization \\(M = UU^\\top\\). It is submultiplicative under Kronecker products, \\(\\operatorname{cpr}(A \\otimes B) \\le \\operatorname{cpr}(A)\\operatorname{cpr}(B)\\), and exactly additive under direct sums.\nTheorem. For \\[A = \\begin{pmatrix} 6 & 3 & 3 & 0 \\\\ 3 & 5 & 1 & 3 \\\\ 3 & 1 & 5 & 3 \\\\ 0 & 3 & 3 & 6 \\end{pmatrix}, \\qquad B = \\begin{pmatrix} 9 & 7 \\\\ 7 & 9 \\end{pmatrix},\\] one has \\(\\operatorname{cpr}(A) = 4\\), \\(\\operatorname{cpr}(B) = 2\\) and \\(\\operatorname{cpr}(A \\otimes B) = 7 < 8\\).\nBoth directions are exact: an explicit seven-column nonnegative factor with algebraic entries, and a lower bound from the kernel of \\(A\\), the zero pattern of \\(A \\otimes B\\) and a small positive-semidefinite block argument that uses the actual entries of \\(B\\). Taking \\(C = A \\oplus B\\) gives \\(\\operatorname{cpr}(C^{\\otimes 2}) \\le 34 < 36 = \\operatorname{cpr}(C)^2\\), so the asymptotic cp-rank of \\(C\\) is at most \\(\\sqrt{34} < 6\\). The manuscript also discusses the link to strong graph products and Shannon capacity.\nRead the PDF (7 pages)"
+  },
+  {
     "objectID": "slop/pcp-no-sdp-lift.html",
     "href": "slop/pcp-no-sdp-lift.html",
     "title": "PCP\\(_3\\) and PCP\\(_4\\) have no finite SDP lift",
