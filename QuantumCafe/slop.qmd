@@ -20,6 +20,8 @@ listing:
 
 This is a collection of undigested slop proofs and ideas that are free to use. I also provide the main idea of the prompt used to generate this proof. In general, there is no need to cite this. If you are able to derive _any_ interesting insights from anything, please shoot me an email at aabhasgulati7 AT gmail.com.
 
+I see these results as mathematical experiments with intuition.
+
 ::: {#slop-list}
 :::
 
